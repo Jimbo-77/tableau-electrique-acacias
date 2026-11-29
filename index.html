@@ -173,7 +173,7 @@ const E = {
 
   ID3: id(40, "ID3 – Éclairage séjour, entrée, circulations et ventilation"),
   E1A: dj(10, "E1a – Éclairage séjour 1 et 2", ["Séjour 1", "Séjour 2"], { note: "Lampes Hue : circuit sous tension permanente. Deux lignes maximum : une par trou de la double borne automatique de sortie." }),
-  E1B: dj(10, "E1b – Éclairage séjour 3 et entrée", ["Séjour 3", "Entrée"], { note: "Deux lignes maximum : une par trou de la double borne automatique de sortie." }),
+  E1B: dj(10, "E1b – Éclairage séjour 3 et entrée", ["Séjour 3", "Entrée (allumage par détecteur de mouvement 0 648 75)"], { note: "Deux lignes maximum : une par trou de la double borne automatique de sortie." }),
   E2A: dj(10, "E2a – Éclairage dégagement et escalier RDC", ["Dégagement", "Escalier (RDC)"], { note: "Deux lignes maximum : une par trou de la double borne automatique de sortie." }),
   E2B: dj(10, "E2b – Éclairage WC et cellier", ["WC", "Cellier (détecteur de présence)"], { note: "Deux lignes maximum : une par trou de la double borne automatique de sortie." }),
   E3A: dj(10, "E3a – Éclairage cuisine 1 et 2", ["Cuisine 1", "Cuisine 2"], { note: "Sur ID5 : les prises de la cuisine sont sur ID1 et ID2, un défaut ne plonge pas la cuisine dans le noir. Deux lignes maximum : une par trou de la double borne automatique de sortie." }),
@@ -197,7 +197,7 @@ const E = {
 
   /* ---------- Coffret 1 rangée : télérupteurs ---------- */
   TL1: tl("Séjour 1", "E1A"), TL2: tl("Séjour 2", "E1A"), TL3: tl("Séjour 3", "E1B"),
-  TL4: tl("Entrée", "E1B"), TL5: tl("Dégagement", "E2A"), TL6: tl("Escalier", "E2A"), TL7: tl("WC", "E2B"),
+  TL4: Object.assign(tl("Entrée", "E1B"), { usage: "Emplacement pour un télérupteur connecté qui commandera « Entrée ». Il est piloté par le détecteur de mouvement sans fil Legrand 0 648 75 (2 piles AA, portée 2 à 8 m, 140°, temporisation 15 s à 15 min, seuil 5 à 1 000 lux), en plus du bouton sans fil de l'entrée. Appairage via le Module Control." }), TL5: tl("Dégagement", "E2A"), TL6: tl("Escalier", "E2A"), TL7: tl("WC", "E2B"),
   TL8: tl("Cellier", "E2B"), TL9: tl("Façade (rue)", "EEXT"),
   TL11: tl("Cuisine 1", "E3A"), TL12: tl("Cuisine 2", "E3A"), TL13: tl("Cuisine 3", "E3B"),
   TL14: tl("Chambre 01", "E4"), TL15: tl("Bureau", "E4"),
@@ -913,6 +913,7 @@ const LEGRAND_URL = {
   "4 011 81": "https://www.legrand.fr/pro/catalogue/platine-disjoncteur-branchement-et-compteur-pour-drivia-13-et-18-225x250x45mm",
   "4 011 91": "https://www.legrand.fr/pro/catalogue/platine-pour-disjoncteur-de-branchement-seul-pour-drivia-13-et-18-225x250x45mm",
   "4 011 89": "https://www.legrand.fr/pro/catalogue/32062-habillage-drivia-18-modules-pour-platine-13-modules/habillage-drivia-18-modules-pour-platine-13-ref-4-011-81-91",
+  "0 648 75": "https://www.legrand.fr/pro/catalogue/detecteur-de-mouvement-infrarouge-140deg-sans-fils-connecte-pour-installation-with-netatmo-portee-8m-ip44-blanc",
   "4 132 10": "https://www.legrand.fr/pro/catalogue/coffret-de-communication-equipe-de-6-connecteurs-rj45-pour-application-grade-3-tv",
   "4 182 62": "https://www.legrand.fr/pro/catalogue/32094-pret-a-poser-triple-playgigabit-tv-sur-rj-ready/pret-a-poser-coffret-multimedia-triple-play-gigabit-drivia-18-tv-sur-rj-ready",
   "4 067 82": "https://www.legrand.fr/pro/catalogue/disjoncteur-phaseneutre-dnx34500-6ka-arrivee-et-sortie-borne-automatique-1pn-230v-10a-courbe-c-1-module",
