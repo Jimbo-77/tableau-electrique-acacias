@@ -230,7 +230,7 @@ const E = {
 
   /* ---------- Combles : arrivée en attente ---------- */
   GTL_ETEL: { kind: "gtl", nom: "ETEL – Espace technique électrique du logement", type: "Volume réservé, du sol au plafond",
-    infos: [["Dimensions mini", "600 mm de large × 250 mm de profondeur, sur toute la hauteur"], ["Emplacement proposé", "Placard de l'entrée (à valider avec l'architecte)"], ["Interdit", "Aucune canalisation d'eau, de gaz ou de chauffage"]],
+    infos: [["Dimensions mini", "600 mm de large × 250 mm de profondeur, sur toute la hauteur"], ["Emplacement proposé", "Placard central de l'entrée (≈ 0,72 × 0,59 m sur le plan indice B). Le premier placard, côté porte, garde la gaine technique des canalisations"], ["Interdit", "Aucune canalisation d'eau, de gaz ou de chauffage : la gaine des canalisations reste séparée, dans le placard voisin"]],
     usage: "Volume qui reçoit la GTL. Après pose, sa largeur peut se limiter à la largeur de la GTL + 100 mm.",
     note: "Garder un dégagement libre devant pour ouvrir les portes des coffrets et intervenir. Pas de porte métallique ni d'isolant à feuille alu : le Module Control communique en Wi-Fi." },
   GTL_GOUL: { kind: "gtl", nom: "Goulotte GTL Drivia 18 Premium", type: "Goulotte 65 × 355 mm, hauteur réglable 2,45 à 2,60 m, 2 couvercles",
@@ -259,7 +259,7 @@ const E = {
     note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière." },
   GTL_BAIE: { kind: "gtl", nom: "Baie réseau 10 pouces (à côté de la GTL)", type: "Baie murale 10 pouces, 9U environ, profondeur 300 mm ou plus, ventilée",
     ref: "Hors Legrand (modèle à choisir)",
-    infos: [["Position", "À droite de l'ETEL, bas à ≈ 900 mm, haut à ≈ 1 400 mm"], ["Contenu", "JimCore (reçoit la fibre opérateur), switch CSS610-8G-2S+, NAS Synology, NUC, tiroir de brassage LC"], ["Antenne TV et DAB+", "Arrivée du coaxial du toit, alimentation de l'amplificateur de mât (injecteur 12 ou 24 V selon l'ampli, sur une prise VDI), répartiteur coaxial passif 2 sorties (5 à 2 400 MHz) vers le salon : une prise TV et une prise DAB+"], ["Alimentation", "Circuit VDI : 6 prises (ou bandeau)"]],
+    infos: [["Position", "Dans le troisième placard de l'entrée (≈ 0,74 × 0,40 m), à droite de la GTL, bas à ≈ 900 mm, haut à ≈ 1 400 mm"], ["Contenu", "JimCore (reçoit la fibre opérateur), switch CSS610-8G-2S+, NAS Synology, NUC, tiroir de brassage LC"], ["Antenne TV et DAB+", "Arrivée du coaxial du toit, alimentation de l'amplificateur de mât (injecteur 12 ou 24 V selon l'ampli, sur une prise VDI), répartiteur coaxial passif 2 sorties (5 à 2 400 MHz) vers le salon : une prise TV et une prise DAB+"], ["Alimentation", "Circuit VDI : 6 prises (ou bandeau)"]],
     usage: "Ton matériel réseau ne tient pas dans un coffret Drivia (≈ 10 cm de profondeur utile, le NAS en fait ≈ 23).",
     note: "Distribution TV et DAB+ en coaxial : le DAB+ (bande III, 174 à 240 MHz) passe sans souci dans un répartiteur coaxial, ce qui n'est pas garanti avec un répartiteur TV sur RJ45. Le NAS et le NUC tournent en continu : aération haute et basse du placard, voire un petit ventilateur. Profondeur du placard à valider avec l'architecte." },
   BT: { kind: "terre", nom: "Bornier de terre du tableau principal (borne principale de terre)", type: "Borniers de répartition verts isolés IP2X, 26 + 16 départs",
@@ -297,7 +297,7 @@ const PANELS = {
   },
   gtl: {
     titre: "GTL (proposition)",
-    resume: "Proposition d'implantation de la gaine technique logement dans le placard de l'entrée, après déplacement du compteur et du disjoncteur Enedis depuis le salon. Cotes en mm depuis le sol fini.",
+    resume: "Proposition d'implantation de la gaine technique logement dans le placard central de l'entrée (le premier placard garde la gaine des canalisations), après déplacement du compteur et du disjoncteur Enedis depuis le salon. Cotes en mm depuis le sol fini.",
     vue: "gtl", source: "GTL_PC", rows: []
   }
 };
