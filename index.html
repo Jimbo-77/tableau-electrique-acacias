@@ -183,9 +183,9 @@ const E = {
   E5B: dj(10, "E5b – Éclairage salle d'eau", ["Salle d'eau"], { note: "Une seule ligne : reste un trou de sortie libre." }),
   VR: dj(16, "VR – Volets roulants", ["Volets roulants (option)"]),
   VMC: dj(10, "VMC – Ventilation", ["VMC dans les combles (option)"], { note: "Calibre usuel d'une VMC : 2 A. 10 A conservé ici par défaut, à ajuster selon la notice de la VMC." }),
-  TDC: dj(32, "TD-C – Départ tableau des combles", [], { direct: true, ref: "Legrand 4 067 77", appareil: "DNX³ 1P+N, courbe C, bornes à vis en arrivée et en sortie",
-    section: "6 mm² (câble R2V si passage apparent)", usage: "Alimente le tableau secondaire des combles. Protège la liaison contre les surcharges et les courts-circuits.", avalDirect: ["ARRC"],
-    note: "Pas de différentiel 30 mA en amont : les 30 mA sont dans le tableau des combles (ID-C1, ID-C2). Deux 30 mA en série ne sont pas sélectifs, un défaut dans les combles pourrait couper les deux. Alimenté directement par le répartiteur (d'où les bornes à vis)." }),
+  TDC: dj(32, "TD-C – Départ vers les combles (en attente)", [], { direct: true, ref: "Legrand 4 067 77", appareil: "DNX³ 1P+N, courbe C, bornes à vis en arrivée et en sortie",
+    section: "6 mm² (câble R2V si passage apparent)", usage: "Alimente la ligne en attente vers les combles. Protège la liaison contre les surcharges et les courts-circuits. L'installation des combles sera définie plus tard.", avalDirect: ["ARRC"],
+    note: "Pas de différentiel 30 mA en amont : les 30 mA seront dans le futur tableau des combles (deux 30 mA en série ne sont pas sélectifs). Tant que les combles ne sont pas équipés, laisser ce disjoncteur ouvert et repéré. Alimenté directement par le répartiteur (d'où les bornes à vis)." }),
   DJVE: dj(20, "VE – Borne de recharge", ["Borne Green'up Home 3,7 kW (0 570 03) : prise Type 2 + prise renforcée"], {
     direct: true, ref: "Legrand 4 067 75 (fourni avec la borne 0 570 03)", appareil: "DNX³ 1P+N 20 A courbe C, bornes à vis en arrivée et en sortie, 1 module",
     section: "10 mm² (prêt pour 7,4 kW, avec alors un disjoncteur 40 A et une autre borne)",
@@ -228,7 +228,7 @@ const E = {
     ref: "Legrand 4 067 87 (pas encore acheté)",
     note: "Emplacement réservé. La gaine TPC Ø 63 avec tire-fil est posée pendant le terrassement ; câble et calibre se décident avec l'usage du chalet (éclairage et prises, ou chauffage)." }),
 
-  /* ---------- Tableau des combles ---------- */
+  /* ---------- Combles : arrivée en attente ---------- */
   GTL_ETEL: { kind: "gtl", nom: "ETEL – Espace technique électrique du logement", type: "Volume réservé, du sol au plafond",
     infos: [["Dimensions mini", "600 mm de large × 250 mm de profondeur, sur toute la hauteur"], ["Emplacement proposé", "Placard de l'entrée (à valider avec l'architecte)"], ["Interdit", "Aucune canalisation d'eau, de gaz ou de chauffage"]],
     usage: "Volume qui reçoit la GTL. Après pose, sa largeur peut se limiter à la largeur de la GTL + 100 mm.",
@@ -272,22 +272,10 @@ const E = {
     infos: [["Position", "Mur extérieur, à ≈ 30 cm du sol, au-dessus de l'arrivée du câble des piquets"], ["Démontage", "Uniquement avec un outil"], ["Vers la maison", "Câble 16 mm² isolé vert/jaune, traversée du mur sous fourreau, jusqu'au bornier de terre du tableau"]],
     usage: "Se démonte pour isoler les piquets et mesurer la résistance de terre (100 ohms ou moins visés), sans entrer dans la maison.",
     note: "Sans coffret, la barrette est exposée à la pluie et au gel : le corps en laiton tient bien dehors ; protège les cosses (graisse de contact) et resserre les vis à chaque contrôle. Les modèles intérieurs en acier zingué rouillent vite dehors." },
-  BTC: { kind: "terre", nom: "Bornier de terre du tableau des combles", type: "Bornier de répartition vert, 16 départs",
-    ref: "Legrand 0 048 35 (si non fourni avec le coffret)",
-    infos: [["Arrivée", "Conducteur vert/jaune 6 mm² de la ligne TD-C"]],
-    usage: "Réunit les conducteurs de protection des circuits des combles, dont la liaison équipotentielle de la salle de bain." },
-  ARRC: { kind: "arr", nom: "Arrivée depuis le tableau principal", type: "Liaison TD-C",
-    infos: [["Protection amont", "Disjoncteur TD-C 32 A, alimenté directement par le répartiteur"], ["Section", "6 mm²"]],
-    usage: "Alimente les deux interrupteurs différentiels du tableau des combles." },
-  IDC1: id(40, "ID-C1 – Chambre parentale"),
-  EC1: dj(10, "E-C1 – Éclairage chambre parentale et dressing", ["Chambre parentale", "Dressing"], { note: "Deux lignes maximum : une par trou de la double borne automatique de sortie." }),
-  EC2: dj(10, "E-C2 – Éclairage salle de bain et escalier haut", ["Salle de bain", "Escalier (haut)"], { note: "Sur ID-C1 : les prises de la salle de bain sont sur ID-C2. Deux lignes maximum : une par trou de la double borne automatique de sortie." }),
-  PC1: dj(16, "P-C1 – Prises chambre parentale", ["6 prises de la chambre"]),
-  PC2: dj(16, "P-C2 – Prises dressing et palier", ["Prises du dressing et du palier des combles"]),
-  IDC2: id(40, "ID-C2 – Salle de bain"),
-  PSB: dj(16, "P-SB – Prises salle de bain", ["2 prises hors volumes"], { note: "Liaison équipotentielle locale de la salle de bain à prévoir." }),
-  SSC: dj(16, "SS-C – Sèche-serviettes", ["Sèche-serviettes électrique (option)"], { note: "Seulement si le sèche-serviettes est électrique." }),
-  TLC1: tl("Chambre parentale", "EC1"), TLC2: tl("Dressing", "EC1"), TLC3: tl("Salle de bain", "EC2"), TLC4: tl("Escalier (haut)", "EC2")
+  ARRC: { kind: "arr", nom: "Arrivée en attente dans les combles", type: "Boîte de connexion en attente",
+    infos: [["Protection amont", "Disjoncteur TD-C 32 A, alimenté directement par le répartiteur"], ["Câble", "R2V 3G6 mm² (ou H07V-R 6 mm² sous gaine Ø 25 mm)"], ["Extrémité", "Phase, neutre et terre isolés sur bornes dans une boîte de connexion fermée, repérée « TD-C »"]],
+    usage: "Point d'arrivée de l'électricité dans les combles. Le tableau et les circuits des combles seront définis dans un second temps.",
+    note: "Prévoir assez de longueur de câble pour atteindre l'emplacement du futur tableau." }
 };
 
 // Libellé court affiché sur l'étiquette de chaque appareil
@@ -305,15 +293,6 @@ const PANELS = {
       { label: "Rangée 3 · répartiteur, départs directs et extérieur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
       { label: "Rangée 4 · éclairage RDC (E1a à E3b), au plus près des télérupteurs", items: ["ID3", "E1A", "E1B", "E2A", "E2B", "VR", "VMC", "ID5", "P5", "P6", "P7", "SS", "E3A", "E3B"] },
       { label: "Coffret 1 rangée · télérupteurs connectés", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL7","TL8","TL9","TL11","TL12","TL13","TL14","TL15","TL16","TL17","TL18","TL19"] }
-    ]
-  },
-  combles: {
-    titre: "Tableau des combles",
-    resume: "Drivia 13, 2 rangées de 13 modules (4 012 12), alimenté par le départ TD-C du tableau principal.",
-    source: "ARRC", modules: 13,
-    rows: [
-      { label: "Rangée 1", items: ["IDC1", "EC1", "EC2", "PC1", "PC2", "IDC2", "PSB", "SSC"] },
-      { label: "Rangée 2 · télérupteurs connectés et réserve", items: ["TLC1", "TLC2", "TLC3", "TLC4"] }
     ]
   },
   gtl: {
@@ -360,7 +339,7 @@ E.AGCP.aval = ["REPART"]; E.REPART.amont = "AGCP";
 E.REPART.aval = PANELS.principal.rows.flatMap(r => r.items).filter(k => (E[k].kind === "id" || E[k].kind === "spd" || E[k].direct) && !E[k].via);
 for (const [k, m] of Object.entries(E)) if (m.via) (E[m.via].aval = E[m.via].aval || []).push(k);
 E.ARRC.amont = "TDC";
-E.ARRC.aval = PANELS.combles.rows.flatMap(r => r.items).filter(k => E[k].kind === "id");
+E.ARRC.aval = [];
 E.TDC.aval = ["ARRC"];
 
 // Télérupteurs commandés par chaque circuit d'éclairage
@@ -876,7 +855,7 @@ function dessiner(pk) {
       const gk = groupes[f.k] || (groupes[f.k] = fil("FIL-" + f.k, pk, "Répartiteur → " + (LABEL[f.k] || f.k), "10 mm²", "REPART", f.k, {
         type: "Alimentation d'un départ direct",
         infos: [["Section", "10 mm²"], ["Conducteur", SOUPLE], ["Côté appareil", "Bornes à vis"], ["Longueur", "Courte : l'appareil est sur la même rangée que le répartiteur"]],
-        note: "Pas de 30 mA en amont : protection différentielle assurée en aval (tableau des combles, ou borne de recharge)." }));
+        note: "Pas de 30 mA en amont : protection différentielle assurée en aval (futur tableau des combles, ou borne de recharge)." }));
       const yb = t + H + 60 + w * 6, xc = xd + 8 + w * 6, yh = t - 10 - w * 6;
       trace(gk, `M${f.x0} ${t + H - 14}V${yb}H${xc}V${yh}H${f.x1}V${t + 14}`, f.c);
     });
