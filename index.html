@@ -17,11 +17,12 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
-  header { padding: 20px 20px 8px; max-width: 1240px; margin: 0 auto; }
+  header { padding: 20px 28px 8px; max-width: 2400px; margin: 0 auto; }
   h1 { font-size: 20px; margin: 0 0 4px; }
   header p { margin: 0; color: var(--muted); font-size: 14px; }
-  main { max-width: 1240px; margin: 0 auto; padding: 12px 20px 40px; display: grid; gap: 20px; }
-  @media (min-width: 980px) { main { grid-template-columns: 1fr 340px; align-items: start; } .fiche { position: sticky; top: 16px; } }
+  main { max-width: 2400px; margin: 0 auto; padding: 12px 28px 40px; display: grid; gap: 20px; }
+  @media (min-width: 980px) { main { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } .fiche { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; } }
+  @media (min-width: 1600px) { main { grid-template-columns: minmax(0, 1fr) 400px; } }
 
   .onglets { display: flex; gap: 8px; flex-wrap: wrap; }
   .onglets button, .zoom button {
@@ -35,7 +36,7 @@
 
   .coffret { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; }
   .resume { color: var(--muted); font-size: 13px; margin: 8px 0 10px; }
-  .scroll { overflow: auto; border-radius: 10px; background: #e8e6df; max-height: 78vh; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .scroll { overflow: auto; border-radius: 10px; background: #e8e6df; max-height: calc(100vh - 210px); min-height: 420px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
   @media (prefers-color-scheme: dark) { .scroll { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 0 0 4px #2f2e2a; } }
   .scroll svg { display: block; }
 
@@ -988,7 +989,7 @@ for (const [pk, p] of Object.entries(PANELS)) {
   onglets.appendChild(b);
 }
 function appliquerZoom() { svg.style.width = vbW * zoom + "px"; svg.style.height = vbH * zoom + "px"; }
-function ajuster() { zoom = Math.max(0.55, Math.min(1.4, (scroll.clientWidth - 2) / vbW)); appliquerZoom(); }
+function ajuster() { zoom = Math.max(0.55, Math.min(2.2, (scroll.clientWidth - 2) / vbW)); appliquerZoom(); }
 document.getElementById("zPlus").onclick = () => { zoom = Math.min(2.5, zoom * 1.2); appliquerZoom(); };
 document.getElementById("zMoins").onclick = () => { zoom = Math.max(0.3, zoom / 1.2); appliquerZoom(); };
 document.getElementById("zAjuster").onclick = ajuster;
