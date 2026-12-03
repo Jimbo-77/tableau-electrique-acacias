@@ -35,7 +35,8 @@
 
   .coffret { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; }
   .resume { color: var(--muted); font-size: 13px; margin: 8px 0 10px; }
-  .scroll { overflow: auto; border-radius: 10px; background: var(--plate); max-height: 78vh; }
+  .scroll { overflow: auto; border-radius: 10px; background: #e8e6df; max-height: 78vh; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  @media (prefers-color-scheme: dark) { .scroll { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 0 0 4px #2f2e2a; } }
   .scroll svg { display: block; }
 
   .hit { cursor: pointer; }
@@ -44,7 +45,17 @@
   .hit:hover .body, .hit:focus-visible .body { stroke: var(--accent); stroke-width: 2.5; }
   .hit.active .body { stroke: var(--sel); stroke-width: 3; }
   .hit .wire-hit { stroke: transparent; stroke-width: 12; fill: none; }
-  .hit:hover .wire, .hit.active .wire { filter: drop-shadow(0 0 3px var(--sel)); }
+  .wire { filter: drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff); }
+  .hit:hover .wire { stroke-width: 3.2; }
+  /* Suivi d'un élément : ce qui lui est relié reste net, le reste s'efface */
+  #schema.focus .hit { opacity: .16; transition: opacity .18s ease; }
+  #schema.focus .decor { opacity: .35; }
+  #schema.focus .hit.lien { opacity: .75; }
+  #schema.focus .hit.active { opacity: 1; }
+  #schema.focus .hit.active .wire { stroke-width: 3.6; }
+  @media (prefers-reduced-motion: reduce) { #schema.focus .hit { transition: none; } }
+  .suivi { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; min-height: 1.2em; }
+  .suivi button { font: inherit; font-size: 12.5px; border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
 
   .legende { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--muted); }
   .legende i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
@@ -89,8 +100,10 @@
       <span><i style="background:#c0392b"></i>Phase</span>
       <span><i style="background:#2e6fd1"></i>Neutre</span>
       <span><i style="background:#3f9a4b"></i>Terre</span>
+      <span><i style="background:#8e44ad"></i>Sortie commutée (télérupteur)</span>
       <span><b></b>Emplacement réservé ou libre</span>
     </div>
+    <p class="suivi" id="suivi">Clique sur un élément pour suivre ses liaisons ; Échap pour tout réafficher.</p>
   </section>
 
   <aside class="fiche" id="fiche" aria-live="polite">
@@ -422,15 +435,15 @@ function dessinerModule(k, x, top) {
   const g = hitGroup(k);
   if (m.kind === "tl") {
     const pt = polesTL(x), yb = top + H - 14;
-    el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "rgba(255,255,255,.55)", stroke: "#9a9890", "stroke-dasharray": "4 3" }, g);
+    el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "#fbfaf7", stroke: "#8f8c83", "stroke-dasharray": "4 3" }, g);
     // bornes du haut C1, C2 (commande filaire) : inutilisées avec des boutons sans fil
     [x + 10, x + 24].forEach((bx, i) => { el("rect", { x: bx - 4, y: top + 4, width: 8, height: 8, rx: 2, fill: "#e2e0d9", stroke: "#a9a69c" }, g); });
     el("text", { x: cx, y: top + 22, "text-anchor": "middle", "font-size": 6.5, fill: "#9a9890" }, g, "C1 C2");
     // bouton ON/OFF et voyant en face avant
     el("rect", { x: cx - 7, y: top + 28, width: 14, height: 10, rx: 2, fill: "#d8d6cf", stroke: "#a9a69c" }, g);
     el("circle", { cx, cy: top + 44, r: 2, fill: "#7fbf7f" }, g);
-    el("text", { "text-anchor": "middle", "font-size": 8.5, fill: "#55534d", transform: `translate(${cx + 3},${top + 84}) rotate(-90)` }, g, m.point);
-    el("text", { x: cx, y: top + H - 24, "text-anchor": "middle", "font-size": 7.5, fill: "#8a887f" }, g, LABEL[m.circuit] || m.circuit);
+    el("text", { "text-anchor": "middle", "font-size": 9.5, "font-weight": 600, fill: "#2f2e2a", transform: `translate(${cx + 3.5},${top + 86}) rotate(-90)` }, g, m.point);
+    el("text", { x: cx, y: top + H - 24, "text-anchor": "middle", "font-size": 8, "font-weight": 700, fill: "#6b4f9e" }, g, LABEL[m.circuit] || m.circuit);
     // bornes du bas : N, L, sortie (Load)
     [[pt.N, BLEU], [pt.L, ROUGE], [pt.S, "#8e44ad"]].forEach(([bx, c]) => el("rect", { x: bx - 3.5, y: yb - 4, width: 7, height: 8, rx: 1.5, fill: c }, g));
     // départ vers le point lumineux (fil après contact, violet sur la notice)
@@ -748,10 +761,11 @@ function dessiner(pk) {
   const pos = {};
   P.rows.forEach((r, i) => {
     const top = TOP + i * PITCH;
-    el("text", { x: RAIL_X, y: top - 66, "font-size": 11, "font-weight": 600, fill: "#6b6a64" }, svg, r.label);
+    el("text", { x: RAIL_X, y: top - 66, "font-size": 12.5, "font-weight": 650, fill: "#2f2e2a" }, svg, r.label);
     const railW = P.modules * U + 16;
-    el("rect", { x: RAIL_X - 8, y: top + H / 2 - 11, width: railW, height: 22, rx: 2, fill: "url(#gRail)" });
-    for (let x = RAIL_X; x < RAIL_X + railW - 20; x += 22) el("rect", { x, y: top + H / 2 - 3, width: 12, height: 6, rx: 3, fill: "#8d8c86" });
+    const gr = el("g", { class: "decor" });
+    el("rect", { x: RAIL_X - 8, y: top + H / 2 - 11, width: railW, height: 22, rx: 2, fill: "url(#gRail)" }, gr);
+    for (let x = RAIL_X; x < RAIL_X + railW - 20; x += 22) el("rect", { x, y: top + H / 2 - 3, width: 12, height: 6, rx: 3, fill: "#8d8c86" }, gr);
     let x = RAIL_X, used = 0;
     r.items.forEach(k => { pos[k] = { x, top, n: E[k].n }; dessinerModule(k, x, top); x += E[k].n * U; used += E[k].n; });
     for (let j = Math.ceil(used); j < P.modules; j++)
@@ -988,7 +1002,37 @@ function ouvrir(pk) {
   dessiner(pk); ajuster();
   if (selection) marquer(selection);
 }
-function marquer(k) { svg.querySelectorAll(".hit").forEach(g => g.classList.toggle("active", g.dataset.id === k)); }
+function relies(k) {
+  const m = E[k], rel = new Set([k]), liste = v => (Array.isArray(v) ? v : v ? [v] : []);
+  const ajout = x => { if (!x || !E[x]) return; rel.add(x); };
+  liste(m.amont).forEach(ajout); liste(m.aval).forEach(ajout); liste(m.avalDirect).forEach(ajout); liste(m.tls).forEach(ajout);
+  for (const [f, mf] of Object.entries(E)) {
+    if (mf.kind !== "fil") continue;
+    const bouts = [...liste(mf.amont), ...liste(mf.aval)];
+    if (f === k || bouts.includes(k)) { rel.add(f); bouts.forEach(ajout); }
+  }
+  if (E["DEP-" + k]) rel.add("DEP-" + k);
+  // les bornes Wago ne sont qu'un relais : on suit le circuit jusqu'au bout
+  [...rel].filter(x => E[x] && E[x].kind === "wago").forEach(w => {
+    for (const [f, mf] of Object.entries(E)) {
+      if (mf.kind !== "fil") continue;
+      const bouts = [...liste(mf.amont), ...liste(mf.aval)];
+      if (bouts.includes(w)) { rel.add(f); bouts.forEach(ajout); }
+    }
+  });
+  return rel;
+}
+function marquer(k) {
+  if (!k) selection = null;
+  const rel = k ? relies(k) : new Set();
+  svg.classList.toggle("focus", !!k);
+  svg.querySelectorAll(".hit").forEach(g => { g.classList.toggle("active", g.dataset.id === k); g.classList.toggle("lien", g.dataset.id !== k && rel.has(g.dataset.id)); });
+  const suivi = document.getElementById("suivi");
+  if (suivi) suivi.innerHTML = k ? `Suivi : ${esc(E[k].nom)} et ce qui lui est relié. <button type="button" id="voirTout">Tout afficher</button>` : "Clique sur un élément pour suivre ses liaisons ; Échap pour tout réafficher.";
+  const vt = document.getElementById("voirTout"); if (vt) vt.onclick = () => marquer(null);
+}
+svg.addEventListener("click", ev => { if (!ev.target.closest(".hit")) marquer(null); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") marquer(null); });
 
 const fiche = document.getElementById("fiche");
 const LEGRAND_URL = {
