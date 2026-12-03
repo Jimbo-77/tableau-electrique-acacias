@@ -466,7 +466,7 @@ function dessinerModule(k, x, top) {
   el("rect", { x: x + 3, y: top + 109, width: w - 6, height: 14, rx: 2, fill: "#fffef8", stroke: "#cfccc2" }, g);
   const lab = LABEL[k] || k;
   el("text", { x: cx, y: top + 119.5, "text-anchor": "middle", "font-size": lab.length > 3 && n === 1 ? 7 : 8.5, "font-weight": 700, fill: "#2b2a27" }, g, lab);
-  if (m.kind === "dj") {
+  if (m.kind === "dj" && !E["WAGO_" + k]) {
     const p = poles(x, n), yb = top + H - 14;
     const sec = m.section || "—";
     const ext = m.conducteur || (/^10 mm²/.test(sec) ? "Câble U-1000 R2V 3G10, sous gaine TPC à l'extérieur" : null) || (/R2V|câble/i.test(sec) ? "Câble U-1000 R2V (ou fil sous gaine selon le passage)" : /6 mm²/.test(sec) ? "Fil rigide H07V-R sous gaine ICTA Ø 25" : /2,5/.test(sec) ? "Gaine ICTA préfilée 3G2,5 (Ø 20)" : "Gaine ICTA préfilée 3G1,5 (Ø 16)");
@@ -479,6 +479,62 @@ function dessinerModule(k, x, top) {
     el("path", { d: `M${p.L} ${yb}V${yb + 22}`, stroke: ROUGE, "stroke-width": 2.5 }, gd);
     el("rect", { x: cx - 11, y: yb + 18, width: 22, height: 22, rx: 7, fill: "#9a9890", opacity: .85 }, gd);
   }
+}
+function WAGO_H(P) { return P.rows.some(r => r.wago) ? 120 : 0; }
+// Bornes Wago 2273-208 sur adaptateur 2273-500 : une pour la phase, une pour le neutre, par circuit d'éclairage
+function dessinerWago(r, top, pos, P) {
+  const groupes = [];
+  r.items.forEach(k => { const c = E[k].circuit, last = groupes.at(-1); if (last && last.c === c) last.ks.push(k); else groupes.push({ c, ks: [k] }); });
+  const yw = top + H + 50, BW = 50, BH = 24;
+  const entree = (bx, e) => ({ x: bx + 8 + (e % 4) * 11.3, y: yw + 7 + Math.floor(e / 4) * 10 });
+  // ordre des entrées : 0 à 3 en haut, puis 5 à 7 en bas pour les télérupteurs ; 4 (en bas à gauche) = arrivée du disjoncteur
+  const ordreTL = [0, 1, 2, 3, 5, 6, 7];
+  const chX = i => RAIL_X + P.modules * U + 16 + i * 6;
+  let canal = 0;
+  groupes.filter(gr => E["WAGO_" + gr.c]).forEach((gr, gi) => {
+    const a = pos[gr.ks[0]], b = pos[gr.ks.at(-1)], mid = (a.x + b.x + b.n * U) / 2;
+    const gw = b.x + b.n * U - a.x, blocs = { N: a.x + gw * 0.3 - BW / 2, L: a.x + gw * 0.72 - BW / 2 };
+    const gW = hitGroup("WAGO_" + gr.c);
+    // fils télérupteurs → bornes
+    gr.ks.forEach((t, i) => {
+      const tx = pos[t].x + (U - 2) / 2;
+      ["N", "L"].forEach((pol, pi) => {
+        const e = ordreTL[i], en = entree(blocs[pol], e), x0 = tx + (pol === "N" ? -6 : 6), ylev = top + H + 6 + pi * 20 + i * 3.2;
+        const d = e < 4 ? `M${x0} ${top + H}V${ylev}H${en.x}V${en.y}` : `M${x0} ${top + H}V${ylev}H${en.x - 5.6}V${en.y - 4}H${en.x}V${en.y}`;
+        const gf = fil(`FIL-W-${gr.c}-${t}-${pol}`, "principal", `${pol === "N" ? "Neutre" : "Phase"} du télérupteur ${E[t].point} depuis la borne Wago ${gr.c}`, "1,5 mm²", "WAGO_" + gr.c, t, {
+          type: "Liaison dans le coffret des télérupteurs", infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5") + (pol === "N" ? ", bleu" : ", rouge")], ["Borne Wago", `${pol === "N" ? "neutre" : "phase"} du circuit ${gr.c}`]] });
+        el("path", { class: "wire-hit", d }, gf);
+        el("path", { class: "wire", d, stroke: pol === "N" ? BLEU : ROUGE, "stroke-width": 1.6, fill: "none", "stroke-linejoin": "round" }, gf);
+      });
+    });
+    // bornes
+    ["N", "L"].forEach(pol => {
+      const bx = blocs[pol];
+      el("rect", { x: bx - 4, y: yw + BH - 4, width: BW + 8, height: 10, rx: 2, fill: "#f08a24", stroke: "#b8651a" }, gW);
+      el("rect", { class: "body", x: bx, y: yw, width: BW, height: BH, rx: 4, fill: "rgba(225,236,243,.92)", stroke: "#7f98a8" }, gW);
+      el("rect", { x: bx + 2, y: yw + 2, width: BW - 4, height: 3, rx: 1, fill: "#c9ccd0" }, gW);
+      for (let e = 0; e < 8; e++) { const en = entree(bx, e); el("circle", { cx: en.x, cy: en.y, r: 3, fill: "#f5f7f8", stroke: "#6d7c86", "stroke-width": .9 }, gW); }
+      el("text", { x: bx + BW / 2, y: yw + BH + 4, "text-anchor": "middle", "font-size": 8, "font-weight": 700, fill: "#fff" }, gW, pol === "N" ? "N" : "L");
+    });
+    el("text", { x: blocs.N - 8, y: yw + 15, "text-anchor": "end", "font-size": 9.5, "font-weight": 700, fill: "#3d6b1f" }, gW, gr.c);
+    if (gi === 0) {
+      el("text", { x: RAIL_X, y: yw + BH + 60, "font-size": 9, fill: "#5a5852" }, svg, "Bornes Wago 2273-208 (8 entrées) sur adaptateur 2273-500 (orange) : une pour le neutre (N), une pour la phase (L) par circuit.");
+      el("text", { x: RAIL_X, y: yw + BH + 72, "font-size": 9, fill: "#5a5852" }, svg, "Entrée en bas à gauche : arrivée du disjoncteur (par la droite du tableau). Fils 1,5 mm² rigides ; neutres jamais mélangés entre circuits.");
+    }
+    // arrivée depuis le disjoncteur du circuit (par la droite du tableau)
+    const dj = pos[gr.c];
+    if (!dj) return;
+    const pj = poles(dj.x, dj.n), yb = dj.top + H - 14;
+    ["N", "L"].forEach(pol => {
+      const en = entree(blocs[pol], 4), xc = chX(canal), yh = dj.top + H + 30 + canal * 3, ybas = yw + BH + 30 + canal * 3;
+      canal++;
+      const d = `M${pol === "N" ? pj.N : pj.L} ${yb}V${yh}H${xc}V${ybas}H${en.x}V${en.y}`;
+      const gf = fil(`FIL-W-${gr.c}-ARR-${pol}`, "principal", `${pol === "N" ? "Neutre" : "Phase"} du disjoncteur ${gr.c} vers sa borne Wago`, "1,5 mm²", gr.c, "WAGO_" + gr.c, {
+        type: "Liaison du tableau principal vers le coffret des télérupteurs", infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5") + (pol === "N" ? ", bleu" : ", rouge")], ["Sortie du disjoncteur", "Une seule ligne : la répartition se fait dans la borne Wago"]] });
+      el("path", { class: "wire-hit", d }, gf);
+      el("path", { class: "wire", d, stroke: pol === "N" ? BLEU : ROUGE, "stroke-width": 2, fill: "none", "stroke-linejoin": "round" }, gf);
+    });
+  });
 }
 function terreSPD(k, cx, top) {
   {
@@ -659,8 +715,8 @@ function dessiner(pk) {
   const P = PANELS[pk];
   svg.innerHTML = "";
   if (P.vue === "gtl") { dessinerGTL(); return; }
-  vbW = RAIL_X + P.modules * U + 40;
-  vbH = TOP + (P.rows.length - 1) * PITCH + H + 50 + (pk === "principal" ? 200 : 110);
+  vbW = RAIL_X + P.modules * U + 70;
+  vbH = TOP + (P.rows.length - 1) * PITCH + H + 50 + WAGO_H(P) + (pk === "principal" ? 200 : 110);
   svg.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
 
   const defs = el("defs");
@@ -682,15 +738,7 @@ function dessiner(pk) {
       el("rect", { x: RAIL_X + j * U, y: top, width: U - 2, height: H, rx: 4, fill: "none", stroke: "#b9b6ad", "stroke-dasharray": "3 4" });
     el("text", { x: RAIL_X + P.modules * U - 2, y: top - 66, "text-anchor": "end", "font-size": 10, fill: "#8a887f" }, svg, `${String(used).replace(".", ",")} / ${P.modules} modules`);
 
-    if (r.wago) {
-      const groupes = [];
-      r.items.forEach(k => { const c = E[k].circuit, last = groupes.at(-1); if (last && last.c === c) last.ks.push(k); else groupes.push({ c, ks: [k] }); });
-      groupes.filter(gr => E["WAGO_" + gr.c]).forEach(gr => {
-        const a = pos[gr.ks[0]], b = pos[gr.ks.at(-1)], g = hitGroup("WAGO_" + gr.c), yw = top + H + 10;
-        el("rect", { class: "body", x: a.x + 2, y: yw, width: b.x + b.n * U - a.x - 6, height: 20, rx: 3, fill: "#e9f2e1", stroke: "#5f8f3a" }, g);
-        el("text", { x: (a.x + b.x + b.n * U) / 2, y: yw + 14, "text-anchor": "middle", "font-size": 9, "font-weight": 600, fill: "#3d6b1f" }, g, `Wago ${gr.c} · phase + neutre`);
-      });
-    }
+    if (r.wago) dessinerWago(r, top, pos, P);
     r.groupes.forEach(gp => {
       const g = hitGroup(gp.id), first = pos[gp.members[0]], last = pos[gp.members.at(-1)];
       const x1 = E[gp.members[0]].kind === "id" ? first.x + U + 2 : first.x + 4, x2 = last.x + last.n * U - 2;
@@ -727,7 +775,7 @@ function dessiner(pk) {
 
   // Terre : bornier du tableau (borne principale de terre pour le tableau principal) et barrette de coupure
   {
-    const y0 = TOP + (P.rows.length - 1) * PITCH + H + 50, principal = pk === "principal";
+    const y0 = TOP + (P.rows.length - 1) * PITCH + H + 50 + WAGO_H(P), principal = pk === "principal";
     const nb = principal ? 42 : 16, pas = 14, bx = RAIL_X, bw = nb * pas + 24, by = y0 + 40;
     const bk = principal ? "BT" : "BTC";
     el("text", { x: bx, y: y0 + 22, "font-size": 11, "font-weight": 700, fill: "#5a5852" }, svg, "Terre");
