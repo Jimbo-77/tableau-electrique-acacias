@@ -36,8 +36,9 @@
 
   .coffret { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; }
   .resume { color: var(--muted); font-size: 13px; margin: 8px 0 10px; }
-  .scroll { overflow: auto; border-radius: 10px; background: #e8e6df; max-height: calc(100vh - 210px); min-height: 420px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
-  @media (prefers-color-scheme: dark) { .scroll { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 0 0 4px #2f2e2a; } }
+  .scroll { overflow: auto; border-radius: 10px; background: var(--plate); max-height: calc(100vh - 210px); min-height: 420px; }
+  .titre-rangee { fill: #2f2e2a; }
+  @media (prefers-color-scheme: dark) { .titre-rangee { fill: #e7e5de; } .wire { filter: drop-shadow(0 0 .7px #2f2e2a) drop-shadow(0 0 .7px #2f2e2a); } }
   .scroll svg { display: block; }
 
   .hit { cursor: pointer; }
@@ -762,7 +763,7 @@ function dessiner(pk) {
   const pos = {};
   P.rows.forEach((r, i) => {
     const top = TOP + i * PITCH;
-    el("text", { x: RAIL_X, y: top - 66, "font-size": 12.5, "font-weight": 650, fill: "#2f2e2a" }, svg, r.label);
+    el("text", { class: "titre-rangee", x: RAIL_X, y: top - 66, "font-size": 12.5, "font-weight": 650 }, svg, r.label);
     const railW = P.modules * U + 16;
     const gr = el("g", { class: "decor" });
     el("rect", { x: RAIL_X - 8, y: top + H / 2 - 11, width: railW, height: 22, rx: 2, fill: "url(#gRail)" }, gr);
@@ -814,7 +815,7 @@ function dessiner(pk) {
     const y0 = TOP + (P.rows.length - 1) * PITCH + H + 50 + WAGO_H(P), principal = pk === "principal";
     const nb = principal ? 42 : 16, pas = 14, bx = RAIL_X, bw = nb * pas + 24, by = y0 + 40;
     const bk = principal ? "BT" : "BTC";
-    el("text", { x: bx, y: y0 + 22, "font-size": 11, "font-weight": 700, fill: "#5a5852" }, svg, "Terre");
+    el("text", { class: "titre-rangee", x: bx, y: y0 + 22, "font-size": 12.5, "font-weight": 650 }, svg, "Terre");
     const gb = hitGroup(bk);
     el("rect", { class: "body", x: bx, y: by, width: bw, height: 26, rx: 4, fill: "#3f9a55", stroke: "#2a6e3b" }, gb);
     el("rect", { x: bx + 6, y: by + 9, width: bw - 12, height: 8, rx: 2, fill: "#c9b458" }, gb);
