@@ -125,8 +125,9 @@ function id(cal, nom, extra = {}) {
   }, extra);
 }
 function tl(point, circuit) {
-  return { kind: "tl", n: 1, nom: "Télérupteur – " + point, type: "Emplacement réservé", point, circuit,
+  return { kind: "tl", n: 1, nom: "Télérupteur – " + point, type: "Télérupteur connecté with Netatmo 16 A, 1 module (17,8 mm), emplacement réservé", point, circuit,
     ref: "Legrand 4 121 70 (pas encore acheté)",
+    infos: [["Bornes du bas", "N, L (alimentation depuis les bornes Wago du circuit) et sortie Load vers le point lumineux : 2 × 2,5 mm² ou 1 × 6 mm² max"], ["Bornes du haut", "C1, C2 : commande par boutons filaires, inutilisées avec les boutons sans fil"], ["Charge max", "16 A ; 650 W en LED, 3 840 W en incandescent"], ["Protection", "Disjoncteur ≤ 16 A en amont (ici 10 A)"], ["Nécessite", "Le Module Control (passerelle), déjà possédé"]],
     usage: `Emplacement pour un télérupteur connecté qui commandera « ${point} ».`,
     note: "Si ce point reçoit une lampe connectée, l'emplacement reste libre ou reçoit un shunt. Le télérupteur a un bouton en face avant pour tester depuis le tableau. Un télérupteur connecté 16 A (4 121 70) est déjà en ta possession, à poser sur l’emplacement de ton choix." };
 }
@@ -383,6 +384,7 @@ function fil(id, pk, nom, section, de, vers, extra = {}) {
   return hitGroup(id);
 }
 
+function polesTL(x) { return { N: x + 7, L: x + 17, S: x + 28 }; }
 function poles(x, n) { return n === 2 ? { N: x + U * 0.5, L: x + U * 1.5 } : { N: x + 10, L: x + U - 12 }; }
 // Interrupteur différentiel : arrivée à vis (module de gauche), départ automatique vers le peigne (module de droite)
 function polesID(x) { return { arrN: x + 9, arrL: x + 25, N: x + U + 9, L: x + U + 25 }; }
@@ -419,10 +421,25 @@ function dessinerModule(k, x, top) {
   const m = E[k], n = m.n, w = n * U - 2, cx = x + w / 2;
   const g = hitGroup(k);
   if (m.kind === "tl") {
-    el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "rgba(255,255,255,.35)", stroke: "#9a9890", "stroke-dasharray": "4 3" }, g);
-    el("text", { x: cx, y: top + 20, "text-anchor": "middle", "font-size": 9, "font-weight": 700, fill: "#6b6a64" }, g, "TL");
-    el("text", { "text-anchor": "middle", "font-size": 9, fill: "#55534d", transform: `translate(${cx + 3},${top + 78}) rotate(-90)` }, g, m.point);
-    el("text", { x: cx, y: top + H - 10, "text-anchor": "middle", "font-size": 8, fill: "#8a887f" }, g, LABEL[m.circuit] || m.circuit);
+    const pt = polesTL(x), yb = top + H - 14;
+    el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "rgba(255,255,255,.55)", stroke: "#9a9890", "stroke-dasharray": "4 3" }, g);
+    // bornes du haut C1, C2 (commande filaire) : inutilisées avec des boutons sans fil
+    [x + 10, x + 24].forEach((bx, i) => { el("rect", { x: bx - 4, y: top + 4, width: 8, height: 8, rx: 2, fill: "#e2e0d9", stroke: "#a9a69c" }, g); });
+    el("text", { x: cx, y: top + 22, "text-anchor": "middle", "font-size": 6.5, fill: "#9a9890" }, g, "C1 C2");
+    // bouton ON/OFF et voyant en face avant
+    el("rect", { x: cx - 7, y: top + 28, width: 14, height: 10, rx: 2, fill: "#d8d6cf", stroke: "#a9a69c" }, g);
+    el("circle", { cx, cy: top + 44, r: 2, fill: "#7fbf7f" }, g);
+    el("text", { "text-anchor": "middle", "font-size": 8.5, fill: "#55534d", transform: `translate(${cx + 3},${top + 84}) rotate(-90)` }, g, m.point);
+    el("text", { x: cx, y: top + H - 24, "text-anchor": "middle", "font-size": 7.5, fill: "#8a887f" }, g, LABEL[m.circuit] || m.circuit);
+    // bornes du bas : N, L, sortie (Load)
+    [[pt.N, BLEU], [pt.L, ROUGE], [pt.S, "#8e44ad"]].forEach(([bx, c]) => el("rect", { x: bx - 3.5, y: yb - 4, width: 7, height: 8, rx: 1.5, fill: c }, g));
+    // départ vers le point lumineux (fil après contact, violet sur la notice)
+    const gd = fil("DEP-" + k, PANEL_OF[k], "Sortie du télérupteur " + m.point, "1,5 mm²", k, null, {
+      type: "Ligne vers le point lumineux, depuis la borne de sortie (Load) du télérupteur",
+      infos: [["Section", "1,5 mm²"], ["Conducteur", "Gaine ICTA préfilée 3G1,5 (Ø 16) : phase commutée depuis la sortie du télérupteur, neutre et terre depuis le circuit " + (LABEL[m.circuit] || m.circuit)], ["Charge max", "16 A ; 650 W en LED, 3 840 W en incandescent (notice LE12069AF)"]] });
+    el("path", { class: "wire-hit", d: `M${pt.S} ${yb}V${yb + 26}` }, gd);
+    el("path", { d: `M${pt.S} ${yb}V${yb + 22}`, stroke: "#8e44ad", "stroke-width": 2.2 }, gd);
+    el("path", { d: `M${pt.S - 3} ${yb + 19}L${pt.S} ${yb + 25}L${pt.S + 3} ${yb + 19}Z`, fill: "#8e44ad" }, gd);
     return;
   }
   if (m.kind === "repart") { dessinerRepart(g, k, x, top, w); return; }
@@ -481,7 +498,7 @@ function dessinerModule(k, x, top) {
     el("rect", { x: cx - 11, y: yb + 18, width: 22, height: 22, rx: 7, fill: "#9a9890", opacity: .85 }, gd);
   }
 }
-function WAGO_H(P) { return 0; }
+function WAGO_H(P) { return P.rows.some(r => r.items.some(k => E[k] && E[k].kind === "wago")) ? 70 : 0; }
 // Bornes Wago 2273-208 empilées sur un adaptateur 2273-500 clipsé sur le rail : neutre en haut, phase en bas
 function dessinerWagoModule(g, k, x, top, w) {
   el("rect", { class: "body", x, y: top, width: w, height: H, rx: 3, fill: "#ec8a2a", stroke: "#b3601a" }, g);
@@ -522,19 +539,18 @@ function cablerWago(pos, P) {
         trace(gf, d, col, 2);
       });
     }
-    // départs vers les télérupteurs du circuit (dessinés en nappe : un fil par télérupteur dans la réalité)
+    // départs vers les télérupteurs du circuit : par la droite, puis sous le coffret jusqu'aux bornes N et L du bas
     const tls = Object.keys(pos).filter(k => E[k].kind === "tl" && E[k].circuit === c);
     if (!tls.length) return;
     ["N", "L"].forEach(pol => {
-      const col = pol === "N" ? BLEU : ROUGE, xs = pol === "N" ? pw.N : pw.L;
-      const ybus = tlTop - 52 + (wi * 2 + (pol === "L")) * 7;
-      const xsT = tls.map(t => pos[t].x + (U - 2) / 2 + (pol === "N" ? -6 : 6));
-      let d = `M${xs} ${yw}V${wTop + H + 52 + wi * 4}H${xs + (pol === "N" ? -0 : 0)}V${ybus}`;
-      d += `M${Math.min(xs, ...xsT)} ${ybus}H${Math.max(xs, ...xsT)}`;
-      xsT.forEach(xt => { d += `M${xt} ${ybus}V${tlTop}`; });
+      const col = pol === "N" ? BLEU : ROUGE, xs = pol === "N" ? pw.N : pw.L, idx = wi * 2 + (pol === "L");
+      const xc = chX(3 + idx), ydesc = wTop + H + 54 + idx * 3.5, ybus = tlTop + H + 32 + idx * 5, ytl = tlTop + H - 14;
+      const xsT = tls.map(t => polesTL(pos[t].x)[pol]);
+      let d = `M${xs} ${yw}V${ydesc}H${xc}V${ybus}H${Math.min(...xsT)}`;
+      xsT.forEach(xt => { d += `M${xt} ${ybus}V${ytl}`; });
       const gf = fil(`FIL-W-${c}-TL-${pol}`, "principal", `${pol === "N" ? "Neutres" : "Phases"} des télérupteurs du circuit ${c}`, "1,5 mm²", w, null, {
-        type: "Un fil par télérupteur, de la borne Wago à la borne d'alimentation du télérupteur", aval: tls,
-        infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5") + (pol === "N" ? ", bleu" : ", rouge")], ["Nombre de fils", `${tls.length} (un par télérupteur), dessinés en nappe`]] });
+        type: "Un fil par télérupteur, de la borne Wago à la borne " + pol + " du bas du télérupteur", aval: tls,
+        infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5") + (pol === "N" ? ", bleu" : ", rouge")], ["Nombre de fils", `${tls.length} (un par télérupteur), dessinés en nappe`], ["Borne du télérupteur", `${pol}, en bas (2 × 2,5 mm² ou 1 × 6 mm² max)`]] });
       trace(gf, d, col, 1.8);
       xsT.forEach(xt => el("circle", { cx: xt, cy: ybus, r: 1.8, fill: col }, gf));
     });
