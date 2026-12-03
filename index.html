@@ -198,17 +198,17 @@ const E = {
   TL16: tl("Palier", "E3"), TL17: tl("Escalier étage", "E3"), TL18: tl("Salle d'eau", "E3"),
 
   WAGO_E1: { kind: "wago", amont: "E1", nom: "Bornes Wago du circuit E1", type: "2 bornes de connexion 8 entrées (phase et neutre), fixées dans le coffret des télérupteurs",
-    ref: "Wago 2273-208 (×2), support de fixation à confirmer", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E1 (1,5 mm² rigide)"], ["Départs", "Phase et neutre des 6 télérupteurs : séjour 1, 2, 3, entrée, dégagement, escalier"]],
+    ref: "Wago 2273-208 (×2) + adaptateurs de fixation Wago 2273-500 (×2)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E1 (1,5 mm² rigide)"], ["Départs", "Phase et neutre des 6 télérupteurs : séjour 1, 2, 3, entrée, dégagement, escalier"]],
     usage: "Répartit un seul disjoncteur 10 A vers plusieurs télérupteurs, à la place d'un disjoncteur par paire de points.",
-    note: "Bornes fixées (pas flottantes dans le coffret), repérées E1. Ne jamais y raccorder le neutre d'un autre circuit." },
+    note: "Bornes fixées par leur adaptateur 2273-500 (rail 35 mm ou vis) : le rail du coffret étant plein, adaptateurs vissés dans la zone de câblage, ou clipsés sur les modules libres de la rangée 4 juste au-dessus. Repérées E1. Ne jamais y raccorder le neutre d'un autre circuit." },
   WAGO_E2: { kind: "wago", amont: "E2", nom: "Bornes Wago du circuit E2", type: "2 bornes de connexion 8 entrées (phase et neutre), fixées dans le coffret des télérupteurs",
-    ref: "Wago 2273-208 (×2), support de fixation à confirmer", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E2 (1,5 mm² rigide)"], ["Départs", "Phase et neutre des 6 télérupteurs : cuisine 1, 2, 3, sous meubles hauts, WC, cellier"]],
+    ref: "Wago 2273-208 (×2) + adaptateurs de fixation Wago 2273-500 (×2)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E2 (1,5 mm² rigide)"], ["Départs", "Phase et neutre des 6 télérupteurs : cuisine 1, 2, 3, sous meubles hauts, WC, cellier"]],
     usage: "Répartit un seul disjoncteur 10 A vers plusieurs télérupteurs.",
-    note: "Bornes fixées, repérées E2. Ne jamais y raccorder le neutre d'un autre circuit." },
+    note: "Bornes fixées par leur adaptateur 2273-500 (vissé, ou sur rail), repérées E2. Ne jamais y raccorder le neutre d'un autre circuit." },
   WAGO_E3: { kind: "wago", amont: "E3", nom: "Bornes Wago du circuit E3", type: "2 bornes de connexion 8 entrées (phase et neutre), fixées dans le coffret des télérupteurs",
-    ref: "Wago 2273-208 (×2), support de fixation à confirmer", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E3 (1,5 mm² rigide)"], ["Départs", "Phase et neutre des 5 télérupteurs : chambre 01, bureau, palier, escalier étage, salle d'eau"]],
+    ref: "Wago 2273-208 (×2) + adaptateurs de fixation Wago 2273-500 (×2)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E3 (1,5 mm² rigide)"], ["Départs", "Phase et neutre des 5 télérupteurs : chambre 01, bureau, palier, escalier étage, salle d'eau"]],
     usage: "Répartit un seul disjoncteur 10 A vers plusieurs télérupteurs.",
-    note: "Bornes fixées, repérées E3. Ne jamais y raccorder le neutre d'un autre circuit." },
+    note: "Bornes fixées par leur adaptateur 2273-500 (vissé, ou sur rail), repérées E3. Ne jamais y raccorder le neutre d'un autre circuit." },
 
   /* ---------- Matériel connecté déjà possédé ---------- */
   MCTRL: { kind: "gw", n: 2.5, rating: ["CTRL", "Wi-Fi"], nom: "Module Control – Passerelle Drivia with Netatmo", type: "Passerelle modulaire Wi-Fi ⇄ radio",
@@ -953,7 +953,7 @@ const LEGRAND_URL = {
   "0 570 03": "https://www.legrand.fr/pro/catalogue/borne-de-recharge-greenup-home-monophasee-ac-37kw-mode-2-mode-3-avec-inter-diff-et-declencheur-a-emission-disjoncteur-phn",
 };
 // Références Legrand cliquables vers la fiche produit legrand.fr
-const AUTRES_URL = { "Wago 2273-208": ["https://www.wago.com/2273-208", "wago.com"] };
+const AUTRES_URL = { "Wago 2273-208": ["https://www.wago.com/2273-208", "wago.com"], "Wago 2273-500": ["https://www.wago.com/fr/bornes-d-installation/adaptateur-de-fixation/p/2273-500", "wago.com"] };
 function lienRef(txt) {
   let h = esc(txt).replace(/\b\d \d{3} \d{2}\b/g, r => LEGRAND_URL[r]
     ? `<a href="${LEGRAND_URL[r]}" target="_blank" rel="noopener" title="Fiche produit sur legrand.fr">${r} ↗</a>` : r);
