@@ -185,7 +185,7 @@ const E = {
   ID4: id(63, "ID4 – Eau et PAC", { note: "63 A à cause de l'appoint électrique de 5 kW de la PAC. Type de différentiel à confirmer dans la notice Viessmann." }),
   T1: dj(16, "T1 – Nourrice et adoucisseur", ["Nourrice", "Adoucisseur"]),
   PAC1: dj(16, "PAC-1 – Unité extérieure PAC", ["Unité extérieure Viessmann Vitocal 250-A, taille 08"], { section: "2,5 mm² (câble R2V, sous gaine TPC à l'extérieur)", note: "Calibre C16 A prescrit par Viessmann pour la taille 08." }),
-  PAC2: dj(32, "PAC-2 – Unité intérieure PAC", ["Électronique de l'unité intérieure", "Appoint électrique 5 kW (variante V111, alimentation centrale)"], { note: "Calibre C32 A prescrit par Viessmann pour la variante V111." }),
+  PAC2: dj(32, "PAC-2 – Unité intérieure PAC", ["Électronique de l'unité intérieure", "Appoint électrique 5 kW (variante V111, alimentation centrale)"], { note: "Calibre C32 A prescrit par Viessmann pour la variante V111. Une prise RJ45 est prévue dans le local de la PAC (câble cuivre depuis le tableau de communication) pour la connecter en filaire via l'extension LAN Viessmann 7984901 ; sans elle, la PAC utilise son Wi-Fi intégré (One Base)." }),
 
   ID3: id(40, "ID3 – Éclairage séjour, entrée, circulations et ventilation"),
   E1: dj(10, "E1 – Éclairage RDC : séjour, entrée, dégagement, escalier", ["Séjour 1", "Séjour 2", "Séjour 3", "Entrée (détecteur de mouvement 0 648 75)", "Dégagement", "Escalier (RDC)"], { note: "6 points, sur ID3 : les prises du séjour et de l'entrée sont sur ID1. Lampes Hue du séjour : sortie permanente (télérupteur laissé en marche ou remplacé par un shunt). Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
@@ -280,7 +280,7 @@ const E = {
     usage: "Accessible sans démonter les coffrets, pour la mesure de la terre." },
   GTL_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 13 basique, 250 × 250 × 103,5 mm, 6 RJ45 grade 3 TV",
     ref: "Legrand 4 132 10 + porte blanche 4 013 31",
-    infos: [["Position", "Bas à 375 mm, haut à 625 mm"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces), 2 de réserve"]],
+    infos: [["Position", "Bas à 375 mm, haut à 625 mm"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces) + 1 vers le local de la PAC, 1 de réserve"], ["PAC", "Prise RJ45 au local PAC pour la connexion filaire de la Vitocal 250-A (extension LAN Viessmann 7984901, en option ; le Wi-Fi intégré suffit sinon)"]],
     usage: "Le minimum exigé par la norme en rénovation totale. Ton réseau en fibre LC et ton matériel sont dans la baie à côté.",
     note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière." },
   GTL_BAIE: { kind: "gtl", nom: "Baie réseau 10 pouces (à côté de la GTL)", type: "Baie murale 10 pouces, 9U environ, profondeur 300 mm ou plus, ventilée",
