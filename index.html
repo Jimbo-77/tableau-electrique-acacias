@@ -275,6 +275,9 @@ const E = {
     infos: [["Position", "Bas à 650 mm, haut à 900 mm"]],
     usage: "18 télérupteurs connectés, juste sous le tableau, jumelé avec lui (Drivia easy).",
     note: "Manettes à ≈ 0,78 m : un peu bas, sans gêne pour des télérupteurs qu'on ne manœuvre presque jamais (bouton de test en face avant)." },
+  GTL_TERRE: { kind: "gtl", nom: "Terre : barrette de coupure", type: "En pied de GTL", ref: "Legrand 0 984 47",
+    aval: ["BARR"], infos: [["Position", "100 à 200 mm du sol"], ["Arrivée", "Câble de terre des piquets, entré sous fourreau"], ["Départ", "16 mm² isolé vers le bornier de terre du tableau (borne principale de terre)"]],
+    usage: "Accessible sans démonter les coffrets, pour la mesure de la terre." },
   GTL_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 13 basique, 250 × 250 × 103,5 mm, 6 RJ45 grade 3 TV",
     ref: "Legrand 4 132 10 + porte blanche 4 013 31",
     infos: [["Position", "Bas à 375 mm, haut à 625 mm"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces), 2 de réserve"]],
@@ -287,14 +290,14 @@ const E = {
     note: "Distribution TV et DAB+ en coaxial : le DAB+ (bande III, 174 à 240 MHz) passe sans souci dans un répartiteur coaxial, ce qui n'est pas garanti avec un répartiteur TV sur RJ45. Le NAS et le NUC tournent en continu : aération haute et basse du placard, voire un petit ventilateur. Profondeur du placard à valider avec l'architecte." },
   BT: { kind: "terre", nom: "Bornier de terre du tableau principal (borne principale de terre)", type: "Borniers de répartition verts isolés IP2X, 26 + 16 départs",
     ref: "Legrand 4 048 39 + 0 048 35 (si non fournis avec le coffret)",
-    infos: [["Arrivée", "Conducteur de terre 16 mm² isolé depuis la barrette de coupure (mur extérieur), sur la borne d'arrivée 6 à 25 mm² du 4 048 39"], ["Départs", "Terres de tous les circuits et du parafoudre, liaison équipotentielle principale (6 mm²), liaisons équipotentielles des salles de bain (2,5 mm²), mât de l'antenne TV/DAB+ (vert/jaune, section selon la notice de l'antenne, 6 mm² prévus)"]],
+    infos: [["Arrivée", "Conducteur de terre 16 mm² isolé depuis la barrette de coupure (pied de GTL), sur la borne d'arrivée 6 à 25 mm² du 4 048 39"], ["Départs", "Terres de tous les circuits et du parafoudre, liaison équipotentielle principale (6 mm²), liaisons équipotentielles des salles de bain (2,5 mm²), mât de l'antenne TV/DAB+ (vert/jaune, section selon la notice de l'antenne, 6 mm² prévus)"]],
     usage: "Sert aussi de borne principale de terre : pas de bornier séparé en pied de GTL.",
     note: "Si le bornier est trop chargé le jour J, ajouter un bornier 0 048 35 sur un bout de rail en pied de GTL comme borne principale séparée." },
-  BARR: { kind: "terre", nom: "Barrette de coupure de terre (mur extérieur)", type: "Barrette démontable 10 à 35 mm², modèle pour l'extérieur, sans coffret",
+  BARR: { kind: "terre", nom: "Barrette de coupure de terre (pied de GTL)", type: "Barrette démontable 10 à 35 mm², à l'intérieur",
     ref: "Legrand 0 984 47 (laiton, 2 bornes 10 à 35 mm², platine plastique 95 × 20 mm, fixation par vis Ø 5 mm)",
-    infos: [["Position", "Mur extérieur, à ≈ 30 cm du sol, au-dessus de l'arrivée du câble des piquets"], ["Démontage", "Uniquement avec un outil"], ["Vers la maison", "Câble 16 mm² isolé vert/jaune, traversée du mur sous fourreau, jusqu'au bornier de terre du tableau"]],
-    usage: "Se démonte pour isoler les piquets et mesurer la résistance de terre (100 ohms ou moins visés), sans entrer dans la maison.",
-    note: "Sans coffret, la barrette est exposée à la pluie et au gel : le corps en laiton tient bien dehors ; protège les cosses (graisse de contact) et resserre les vis à chaque contrôle. Les modèles intérieurs en acier zingué rouillent vite dehors." },
+    infos: [["Position", "En pied de GTL, entre 100 et 200 mm du sol, accessible sans démonter les coffrets"], ["Démontage", "Uniquement avec un outil"], ["Côté piquets", "Câble de terre entré dans la maison sous fourreau, jusqu'à la barrette"], ["Côté tableau", "Conducteur 16 mm² isolé vert/jaune jusqu'à la borne d'arrivée du bornier de terre du tableau"]],
+    usage: "Se démonte pour isoler les piquets et mesurer la résistance de terre (100 ohms ou moins visés).",
+    note: "À l'intérieur, au sec : pas de protection particulière. Repérer « terre – barrette de mesure »." },
   ARRC: { kind: "arr", nom: "Arrivée en attente dans les combles", type: "Boîte de connexion en attente",
     infos: [["Protection amont", "Disjoncteur TD-C 32 A, alimenté directement par le répartiteur"], ["Câble", "R2V 3G6 mm² (ou H07V-R 6 mm² sous gaine Ø 25 mm)"], ["Extrémité", "Phase, neutre et terre isolés sur bornes dans une boîte de connexion fermée, repérée « TD-C »"]],
     usage: "Point d'arrivée de l'électricité dans les combles. Le tableau et les circuits des combles seront définis dans un second temps.",
@@ -701,6 +704,7 @@ function dessinerGTL() {
     }
   };
   bloc("GTL_COM", 375, 625, "#eef3fa", "Communication", "1 rangée · DTIo, 6 RJ45", rangees(1));
+  bloc("GTL_TERRE", 100, 200, "#d7e8c6", "Barrette de terre", "", () => {});
   // baie réseau, à côté de l'ETEL
   {
     const g = hitGroup("GTL_BAIE"), bx = 580, bw = larg(300), by = mm(1400), bh = larg(500);
@@ -836,15 +840,13 @@ function dessiner(pk) {
       const px = 12;
       const gc = hitGroup("BARR"), cy = by + 70;
       el("rect", { class: "body", x: px + 6, y: cy, width: 80, height: 26, rx: 4, fill: "#b9864a", stroke: "#7d5528" }, gc);
-      el("text", { x: px + 46, y: cy + 17, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: "#fff" }, gc, "Barrette ext.");
-      el("path", { d: `M${px} ${cy - 12}H${px + 92}`, stroke: "#8a877d", "stroke-width": 1.2, "stroke-dasharray": "4 3" }, svg);
-      el("text", { x: px + 52, y: cy - 15, "font-size": 8, fill: "#8a877d" }, svg, "mur extérieur");
-      vj(fil("FIL-BARR", pk, "Barrette (mur extérieur) → bornier de terre du tableau", "16 mm²", "BARR", "BT", {
-        type: "Conducteur de terre", infos: [["Section", "16 mm²"], ["Conducteur", "Cuivre isolé vert/jaune"], ["Cheminement", "Traversée du mur sous fourreau, montée dans la GTL jusqu'à la borne d'arrivée du bornier"]] }),
+      el("text", { x: px + 46, y: cy + 17, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: "#fff" }, gc, "Barrette");
+      vj(fil("FIL-BARR", pk, "Barrette (pied de GTL) → bornier de terre du tableau", "16 mm²", "BARR", "BT", {
+        type: "Conducteur de terre", infos: [["Section", "16 mm²"], ["Conducteur", "Cuivre isolé vert/jaune"], ["Cheminement", "Dans la GTL, du pied jusqu'à la borne d'arrivée du bornier"]] }),
         `M${px + 46} ${cy}V${by + 13}H${bx}`, 4);
       const gpq = fil("FIL-PIQUETS", pk, "Piquets de terre → barrette de coupure", "25 mm² cuivre nu", null, "BARR", {
         type: "Conducteur de terre enterré",
-        infos: [["Section", "25 mm² cuivre nu (16 mm² s'il est isolé et protégé)"], ["Piquets", "2 piquets de 1,5 m, espacés d'au moins 3 m"], ["Remontée", "Le long du mur jusqu'à la barrette, sous tube de protection mécanique"], ["Mesure visée", "100 ohms ou moins"]] });
+        infos: [["Section", "25 mm² cuivre nu (16 mm² s'il est isolé et protégé)"], ["Piquets", "2 piquets de 1,5 m, espacés d'au moins 3 m"], ["Entrée dans la maison", "Sortie du sol sous tube de protection, traversée du mur sous fourreau, puis jusqu'à la barrette en pied de GTL"], ["Mesure visée", "100 ohms ou moins"]] });
       // terre du parafoudre jusqu'au bornier
       if (pos.SPD) {
         const sp = pos.SPD, scx = sp.x + (sp.n * U - 2) / 2 + 16, syb = sp.top + H - 14 + 26, yh = sp.top + H + 76, xg = RAIL_X - 100, sx = bx + 12;
