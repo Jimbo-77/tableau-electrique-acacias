@@ -147,7 +147,7 @@
    après un interrupteur différentiel est alimenté par le peigne de cet ID.
    ===================================================================== */
 const REF = {
-  dj10: "Legrand 4 067 82", dj16: "Legrand 4 067 83", dj20: "Legrand 4 067 84", dj32: "Legrand 4 067 87",
+  dj2: "Legrand 4 067 80", dj10: "Legrand 4 067 82", dj16: "Legrand 4 067 83", dj20: "Legrand 4 067 84", dj32: "Legrand 4 067 87",
   id40: "Legrand 4 116 38", id63: "Legrand 4 116 51"
 };
 const SECTION = { 10: "1,5 mm²", 16: "1,5 mm²", 20: "2,5 mm²", 32: "6 mm²" };
@@ -218,7 +218,7 @@ const E = {
   E2: dj(10, "E2 – Éclairage RDC : cuisine, WC, cellier", ["Cuisine 1", "Cuisine 2", "Cuisine 3", "Sous meubles hauts (driver LED)", "WC", "Cellier (détecteur de présence)"], { note: "6 points, sur ID5 : les prises de la cuisine, du WC et du cellier sont sur ID1 et ID2, un défaut ne plonge pas la cuisine dans le noir. Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
   E3: dj(10, "E3 – Éclairage étage : chambre, bureau, palier, escalier, salle d'eau", ["Chambre 01", "Bureau", "Palier", "Escalier (étage)", "Salle d'eau"], { note: "5 points, sur ID1 : les prises de l'étage sont sur ID5. Chambre et bureau prévus en Hue. Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
   VR: dj(16, "VR – Volets roulants", ["Volets roulants (option)"]),
-  VMC: dj(10, "VMC – Ventilation", ["VMC dans les combles (option)"], { note: "Calibre usuel d'une VMC : 2 A. 10 A conservé ici par défaut, à ajuster selon la notice de la VMC." }),
+  VMC: dj(2, "VMC – Ventilation", ["VMC (caisson dans les combles)"], { note: "Circuit dédié, calibre 2 A : calibre usuel d'une VMC. À vérifier dans la notice du modèle retenu (certaines VMC double flux demandent plus)." }),
   TDC: dj(32, "TD-C – Départ vers les combles (en attente)", [], { direct: true, ref: "Legrand 4 067 77", appareil: "DNX³ 1P+N, courbe C, bornes à vis en arrivée et en sortie",
     section: "6 mm² (câble R2V si passage apparent)", usage: "Alimente la ligne en attente vers les combles. Protège la liaison contre les surcharges et les courts-circuits. L'installation des combles sera définie plus tard.", avalDirect: ["ARRC"],
     note: "Pas de différentiel 30 mA en amont : les 30 mA seront dans le futur tableau des combles (deux 30 mA en série ne sont pas sélectifs). Tant que les combles ne sont pas équipés, laisser ce disjoncteur ouvert et repéré. Alimenté directement par le répartiteur (d'où les bornes à vis)." }),
@@ -1087,7 +1087,7 @@ const POINTS = [
   ["Extérieur", "Éclairage façade (rue)", "EEXT", "Façade (rue)"], ["Extérieur", "Éclairage côté jardin (contacteur)", "EEXT"], ["Extérieur", "Prise extérieure", "PEXT"],
   ["Extérieur", "Pompe à chaleur, unité extérieure", "PAC1"], ["Extérieur", "Borne de recharge", "DJVE"], ["Extérieur", "Chalet (option)", "CHALET"],
   ["GTL et réseau", "Baie réseau (JimCore, switch, NAS, NUC, antenne)", "VDI"], ["GTL et réseau", "Module Control (passerelle)", "VDI"],
-  ["Toute la maison", "Volets roulants (option)", "VR"], ["Toute la maison", "VMC (option)", "VMC"], ["Combles", "Arrivée en attente des combles", "TDC"],
+  ["Toute la maison", "Volets roulants (option)", "VR"], ["Toute la maison", "VMC", "VMC"], ["Combles", "Arrivée en attente des combles", "TDC"],
 ];
 const choixPoint = document.getElementById("choixPoint"), resultat = document.getElementById("resultat");
 (() => {
@@ -1146,6 +1146,7 @@ const LEGRAND_URL = {
   "0 648 75": "https://www.legrand.fr/pro/catalogue/detecteur-de-mouvement-infrarouge-140deg-sans-fils-connecte-pour-installation-with-netatmo-portee-8m-ip44-blanc",
   "4 132 10": "https://www.legrand.fr/pro/catalogue/coffret-de-communication-equipe-de-6-connecteurs-rj45-pour-application-grade-3-tv",
   "4 182 62": "https://www.legrand.fr/pro/catalogue/32094-pret-a-poser-triple-playgigabit-tv-sur-rj-ready/pret-a-poser-coffret-multimedia-triple-play-gigabit-drivia-18-tv-sur-rj-ready",
+  "4 067 80": "https://www.legrand.fr/pro/catalogue/31309-uni-neutre-230-v-courbe-c/disjoncteur-dnx3-4500-autoauto-un-230v-2a-45ka-courbe-c-1-mod",
   "4 067 82": "https://www.legrand.fr/pro/catalogue/disjoncteur-phaseneutre-dnx34500-6ka-arrivee-et-sortie-borne-automatique-1pn-230v-10a-courbe-c-1-module",
   "4 067 83": "https://www.legrand.fr/pro/catalogue/disjoncteur-phaseneutre-dnx34500-6ka-arrivee-et-sortie-borne-automatique-1pn-230v-16a-courbe-c-1-module",
   "4 067 84": "https://www.legrand.fr/pro/catalogue/disjoncteur-phaseneutre-dnx34500-6ka-arrivee-et-sortie-borne-automatique-1pn-230v-20a-courbe-c-1-module",
