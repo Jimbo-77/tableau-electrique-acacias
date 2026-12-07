@@ -21,7 +21,7 @@
   h1 { font-size: 20px; margin: 0 0 4px; }
   header p { margin: 0; color: var(--muted); font-size: 14px; }
   main { max-width: 2400px; margin: 0 auto; padding: 12px 28px 40px; display: grid; gap: 20px; }
-  @media (min-width: 980px) { main { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } .fiche { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; } }
+  @media (min-width: 980px) { main { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } .colonne { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; } }
   @media (min-width: 1600px) { main { grid-template-columns: minmax(0, 1fr) 400px; } }
 
   .onglets { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -51,7 +51,7 @@
   .hit:hover .wire { stroke-width: 3.2; }
   /* Suivi d'un élément : ce qui lui est relié reste net, le reste s'efface */
   #schema.focus .hit { opacity: .16; transition: opacity .18s ease; }
-  #schema.focus .decor { opacity: .35; }
+  #schema.focus .decor { opacity: 0; }
   #schema.focus .hit.lien { opacity: .75; }
   #schema.focus .hit.active { opacity: 1; }
   #schema.focus .hit.active .wire { stroke-width: 3.6; }
@@ -63,7 +63,25 @@
   .legende i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
   .legende b { display: inline-block; width: 14px; height: 14px; border: 1.5px dashed #9a9890; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
 
+  .colonne { display: grid; gap: 14px; align-content: start; }
   .fiche { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .trouver { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .trouver h2 { font-size: 16px; margin: 0 0 10px; }
+  .trouver label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .trouver select { width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .trouver select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .chaine { list-style: none; margin: 14px 0 0; padding: 0; }
+  .chaine li { position: relative; padding: 0 0 12px 22px; }
+  .chaine li::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: -8px; width: 2px; background: var(--line); }
+  .chaine li:last-child { padding-bottom: 0; }
+  .chaine li:last-child::before { display: none; }
+  .chaine li::after { content: ""; position: absolute; left: 1px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--panel); border: 2px solid var(--muted); box-sizing: border-box; }
+  .chaine li.cle::after { background: var(--sel); border-color: var(--sel); }
+  .chaine .role { font-size: 12px; color: var(--muted); display: block; }
+  .chaine button { font: inherit; font-size: 15px; font-weight: 650; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  .chaine button:hover, .chaine button:focus-visible { color: var(--accent); text-decoration: underline; }
+  .chaine .detail { font-size: 13px; color: var(--muted); }
+  .chaine li.cle button { font-size: 18px; }
   .fiche .vide { color: var(--muted); margin: 0; }
   .fiche h3 { margin: 0 0 2px; font-size: 18px; }
   .fiche .type { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
@@ -108,9 +126,17 @@
     <p class="suivi" id="suivi">Clique sur un élément pour suivre ses liaisons ; Échap pour tout réafficher.</p>
   </section>
 
-  <aside class="fiche" id="fiche" aria-live="polite">
-    <p class="vide">Sélectionne un élément du tableau.</p>
-  </aside>
+  <div class="colonne">
+    <section class="trouver" aria-labelledby="trouverTitre">
+      <h2 id="trouverTitre">Quel disjoncteur ?</h2>
+      <label for="choixPoint">Prise, lumière ou appareil</label>
+      <select id="choixPoint"><option value="">Choisir dans la liste…</option></select>
+      <div id="resultat" aria-live="polite"></div>
+    </section>
+    <aside class="fiche" id="fiche" aria-live="polite">
+      <p class="vide">Sélectionne un élément du tableau.</p>
+    </aside>
+  </div>
 </main>
 
 <script>
@@ -167,7 +193,7 @@ const E = {
   P2: dj(16, "P2 – Prises entrée, WC, cellier", ["Prises de l'entrée, du WC et du cellier"]),
   P4: dj(16, "P4 – Frigo et hotte", ["Réfrigérateur", "Hotte"]),
   VDI: dj(16, "VDI – Baie réseau et domotique", ["6 prises dans la baie réseau (JimCore, switch, NAS, NUC, alimentation de l'antenne TV/DAB+, réserve)", "Module Control (passerelle Netatmo) au tableau"], { note: "16 A en 1,5 mm² : 8 prises au plus, 6 prévues." }),
-  ID5: id(40, "ID5 – Prises étage et éclairage cuisine"),
+  ID5: id(40, "ID5 – Prises étage et éclairage cuisine, WC, cellier"),
   P5: dj(16, "P5 – Prises chambre 01", ["5 prises de la chambre 01"]),
   P6: dj(16, "P6 – Prises bureau", ["6 prises du bureau"]),
   P7: dj(16, "P7 – Prises palier et salle d'eau", ["2 prises du palier", "2 prises de la salle d'eau (hors volumes)"]),
@@ -1039,6 +1065,77 @@ svg.addEventListener("click", ev => { if (!ev.target.closest(".hit")) marquer(nu
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") marquer(null); });
 
 const fiche = document.getElementById("fiche");
+
+/* ---------- Trouver le disjoncteur d'une prise, d'une lumière ou d'un appareil ---------- */
+// [pièce, ce qu'on cherche, circuit, point du télérupteur s'il y en a un]
+const POINTS = [
+  ["Séjour", "Lumière séjour 1 (Hue)", "E1", "Séjour 1"], ["Séjour", "Lumière séjour 2 (Hue)", "E1", "Séjour 2"], ["Séjour", "Lumière séjour 3", "E1", "Séjour 3"],
+  ["Séjour", "Prises du séjour (8)", "P1"], ["Séjour", "Prises du meuble TV / home cinéma (8)", "PTV"],
+  ["Entrée", "Lumière de l'entrée (détecteur de mouvement)", "E1", "Entrée"], ["Entrée", "Prise de l'entrée", "P2"],
+  ["Dégagement et escalier", "Lumière du dégagement", "E1", "Dégagement"], ["Dégagement et escalier", "Lumière de l'escalier (RDC)", "E1", "Escalier"],
+  ["WC", "Lumière du WC", "E2", "WC"], ["WC", "Prise du WC", "P2"],
+  ["Cuisine", "Lumière cuisine 1", "E2", "Cuisine 1"], ["Cuisine", "Lumière cuisine 2", "E2", "Cuisine 2"], ["Cuisine", "Lumière cuisine 3", "E2", "Cuisine 3"],
+  ["Cuisine", "Éclairage sous meubles hauts", "E2", "Sous meubles hauts"], ["Cuisine", "Prises du plan de travail et de l'îlot (6)", "P3"],
+  ["Cuisine", "Plaque de cuisson", "S1"], ["Cuisine", "Four", "S2"], ["Cuisine", "Lave-vaisselle", "S3"], ["Cuisine", "Réfrigérateur", "P4"], ["Cuisine", "Hotte", "P4"],
+  ["Cellier", "Lumière du cellier (détecteur)", "E2", "Cellier"], ["Cellier", "Prise du cellier", "P2"], ["Cellier", "Lave-linge", "S4"], ["Cellier", "Sèche-linge", "S5"],
+  ["Cellier", "Nourrice et adoucisseur", "T1"],
+  ["Local PAC", "Pompe à chaleur, unité intérieure", "PAC2"],
+  ["Chambre 01", "Lumière de la chambre (Hue)", "E3", "Chambre 01"], ["Chambre 01", "Prises de la chambre (5)", "P5"],
+  ["Bureau", "Lumière du bureau (Hue)", "E3", "Bureau"], ["Bureau", "Prises du bureau (6)", "P6"],
+  ["Palier et escalier (étage)", "Lumière du palier", "E3", "Palier"], ["Palier et escalier (étage)", "Lumière de l'escalier (étage)", "E3", "Escalier étage"], ["Palier et escalier (étage)", "Prises du palier (2)", "P7"],
+  ["Salle d'eau", "Lumière de la salle d'eau", "E3", "Salle d'eau"], ["Salle d'eau", "Prises de la salle d'eau (2)", "P7"], ["Salle d'eau", "Sèche-serviettes", "SS"],
+  ["Extérieur", "Éclairage façade (rue)", "EEXT", "Façade (rue)"], ["Extérieur", "Éclairage côté jardin (contacteur)", "EEXT"], ["Extérieur", "Prise extérieure", "PEXT"],
+  ["Extérieur", "Pompe à chaleur, unité extérieure", "PAC1"], ["Extérieur", "Borne de recharge", "DJVE"], ["Extérieur", "Chalet (option)", "CHALET"],
+  ["GTL et réseau", "Baie réseau (JimCore, switch, NAS, NUC, antenne)", "VDI"], ["GTL et réseau", "Module Control (passerelle)", "VDI"],
+  ["Toute la maison", "Volets roulants (option)", "VR"], ["Toute la maison", "VMC (option)", "VMC"], ["Combles", "Arrivée en attente des combles", "TDC"],
+];
+const choixPoint = document.getElementById("choixPoint"), resultat = document.getElementById("resultat");
+(() => {
+  const pieces = [...new Set(POINTS.map(p => p[0]))];
+  pieces.forEach(pc => {
+    const og = document.createElement("optgroup"); og.label = pc;
+    POINTS.forEach((p, i) => { if (p[0] === pc && E[p[2]]) { const o = document.createElement("option"); o.value = i; o.textContent = p[1]; og.appendChild(o); } });
+    choixPoint.appendChild(og);
+  });
+})();
+function differentielDe(k) {
+  const a = E[k] && E[k].amont;
+  if (a && E[a] && E[a].kind === "peigne") return E[a].amont;
+  return null;
+}
+function trouverPoint(i) {
+  if (i === "") { resultat.innerHTML = ""; return; }
+  const [piece, quoi, c, pointTL] = POINTS[+i], dj = E[c];
+  const tl = pointTL && Object.keys(E).find(k => E[k].kind === "tl" && E[k].point === pointTL);
+  const wago = E["WAGO_" + c] ? "WAGO_" + c : null;
+  const id = differentielDe(c);
+  const calibre = (dj.nom.match(/^\S+/) || [""])[0];
+  const etapes = [];
+  if (tl) etapes.push(["Télérupteur", tl, "Coffret des télérupteurs"]);
+  if (wago) etapes.push(["Bornes Wago", wago, "Rangée 4, à côté de E2"]);
+  etapes.push(["Disjoncteur", c, (dj.cal ? dj.cal + " A · " : "") + "rangée " + rangeeDe(c), true]);
+  if (id) etapes.push(["Différentiel 30 mA", id, "rangée " + rangeeDe(id)]);
+  else if (dj.direct) etapes.push(["Alimenté directement par", "REPART", "Aucun 30 mA au tableau : protection en aval (" + (c === "DJVE" ? "dans la borne" : "futur tableau des combles") + ")"]);
+  resultat.innerHTML = `<ol class="chaine">${etapes.map(([role, k, det, cle]) =>
+    `<li class="${cle ? "cle" : ""}"><span class="role">${role}</span><button type="button" data-k="${k}">${esc(cle ? (LABEL[k] || k) + " – " + (dj.nom.split(" – ")[1] || dj.nom) : E[k].nom)}</button><div class="detail">${esc(det)}</div></li>`).join("")}</ol>`;
+  resultat.querySelectorAll("button[data-k]").forEach(b => b.onclick = () => { afficher(b.dataset.k); montrer(b.dataset.k); });
+  afficher(c); montrer(tl || c);
+  if (tl) { const g = svg.querySelector(`.hit[data-id="${CSS.escape(tl)}"]`); if (g) { g.classList.add("active"); g.classList.remove("lien"); } }
+}
+function rangeeDe(k) {
+  const p = PANELS[PANEL_OF[k]]; if (!p) return "?";
+  const i = p.rows.findIndex(r => r.items.includes(k));
+  return i < 0 ? "?" : (i === p.rows.length - 1 && p.rows[i].items.some(x => E[x].kind === "tl") ? "TL" : i + 1);
+}
+// amène l'élément au centre de la zone visible du schéma
+function montrer(k) {
+  requestAnimationFrame(() => {
+    const g = svg.querySelector(`.hit[data-id="${CSS.escape(k)}"]`); if (!g) return;
+    const rs = scroll.getBoundingClientRect(), rg = g.getBoundingClientRect();
+    scroll.scrollBy({ top: rg.top - rs.top - rs.height / 2 + rg.height / 2, left: rg.left - rs.left - rs.width / 2 + rg.width / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+}
+choixPoint.addEventListener("change", () => trouverPoint(choixPoint.value));
 const LEGRAND_URL = {
   "4 012 24": "https://www.legrand.fr/pro/catalogue/coffret-drivia-18-modules-4-rangees-ip30-ik05-blanc-ral9003",
   "4 012 21": "https://www.legrand.fr/pro/catalogue/coffret-drivia-18-modules-1-rangee-ip30-ik05-blanc-ral9003",
