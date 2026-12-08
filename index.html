@@ -282,7 +282,7 @@ const E = {
 
   /* ---------- Combles : arrivée en attente ---------- */
   GTL_ETEL: { kind: "gtl", nom: "ETEL – Espace technique électrique du logement", type: "Volume réservé, du sol au plafond",
-    infos: [["Dimensions mini", "600 mm de large × 250 mm de profondeur, sur toute la hauteur"], ["Emplacement proposé", "Placard central de l'entrée (≈ 0,72 × 0,59 m sur le plan indice B). Le premier placard contient la gaine des canalisations (carré d'environ 25 cm dans son angle) : il ne reste à côté qu'environ 0,47 m de large, trop peu pour l'ETEL"], ["Interdit", "Aucune canalisation d'eau, de gaz ou de chauffage : la gaine des canalisations reste séparée, dans le placard voisin"]],
+    infos: [["Dimensions mini", "600 mm de large × 250 mm de profondeur, sur toute la hauteur"], ["Emplacement proposé", "Contre le mur gauche de l'entrée, à l'emplacement du tableau sur le plan indice C (les placards de l'entrée ont disparu)"], ["Interdit", "Aucune canalisation d'eau, de gaz ou de chauffage dans l'ETEL"]],
     usage: "Volume qui reçoit la GTL. Après pose, sa largeur peut se limiter à la largeur de la GTL + 100 mm.",
     note: "Garder un dégagement libre devant pour ouvrir les portes des coffrets et intervenir. Pas de porte métallique ni d'isolant à feuille alu : le Module Control communique en Wi-Fi." },
   GTL_GOUL: { kind: "gtl", nom: "Goulotte GTL Drivia 18 Premium", type: "Goulotte 65 × 355 mm, hauteur réglable 2,45 à 2,60 m, 3 couvercles",
@@ -314,9 +314,29 @@ const E = {
     note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière." },
   GTL_BAIE: { kind: "gtl", nom: "Baie réseau 10 pouces (à côté de la GTL)", type: "Baie murale 10 pouces, 9U environ, profondeur 300 mm ou plus, ventilée",
     ref: "Hors Legrand (modèle à choisir)",
-    infos: [["Position", "Dans le troisième placard de l'entrée (≈ 0,74 × 0,40 m), à droite de la GTL, bas à ≈ 900 mm, haut à ≈ 1 400 mm"], ["Contenu", "JimCore (reçoit la fibre opérateur), switch CSS610-8G-2S+, NAS Synology, NUC, tiroir de brassage LC"], ["Antenne TV et DAB+", "Arrivée du coaxial du toit, alimentation de l'amplificateur de mât (injecteur 12 ou 24 V selon l'ampli, sur une prise VDI), répartiteur coaxial passif 2 sorties (5 à 2 400 MHz) vers le salon : une prise TV et une prise DAB+"], ["Alimentation", "Circuit VDI : 6 prises (ou bandeau)"]],
+    infos: [["Position", "À côté de la GTL dans l'entrée (aménagement à prévoir), bas à ≈ 900 mm, haut à ≈ 1 400 mm"], ["Contenu", "JimCore (reçoit la fibre opérateur), switch CSS610-8G-2S+, NAS Synology, NUC, tiroir de brassage LC"], ["Antenne TV et DAB+", "Arrivée du coaxial du toit, alimentation de l'amplificateur de mât (injecteur 12 ou 24 V selon l'ampli, sur une prise VDI), répartiteur coaxial passif 2 sorties (5 à 2 400 MHz) vers le salon : une prise TV et une prise DAB+"], ["Alimentation", "Circuit VDI : 6 prises (ou bandeau)"]],
     usage: "Ton matériel réseau ne tient pas dans un coffret Drivia (≈ 10 cm de profondeur utile, le NAS en fait ≈ 23).",
-    note: "Distribution TV et DAB+ en coaxial : le DAB+ (bande III, 174 à 240 MHz) passe sans souci dans un répartiteur coaxial, ce qui n'est pas garanti avec un répartiteur TV sur RJ45. Le NAS et le NUC tournent en continu : aération haute et basse du placard, voire un petit ventilateur. Profondeur du placard à valider avec l'architecte." },
+    note: "Distribution TV et DAB+ en coaxial : le DAB+ (bande III, 174 à 240 MHz) passe sans souci dans un répartiteur coaxial, ce qui n'est pas garanti avec un répartiteur TV sur RJ45. Le NAS et le NUC tournent en continu : prévoir une aération haute et basse dans l'aménagement, voire un petit ventilateur." },
+  GTL2_PC: { kind: "gtl", nom: "Panneau de contrôle Enedis (en bas)", type: "Linky et disjoncteur de branchement côte à côte : platine 225 × 250 mm dans un habillage Drivia 18 de 250 × 355 mm",
+    ref: "Platine de branchement 13 modules Legrand 4 011 81 ou 4 011 91 + habillage Drivia 18 4 011 89",
+    infos: [["Position", "Bas à 825 mm, haut à 1 075 mm"], ["Hauteur de la manette", "≈ 0,95 m : dans la plage imposée 0,90 m – 1,80 m, et aussi sous la limite de 1,30 m des logements accessibles"], ["Linky", "Axe de lecture ≈ 0,95 m (plage Enedis : 0,70 à 1,80 m)"], ["Arrivée", "Par le bas de la GTL : naturel si le câble Enedis arrive en souterrain depuis la limite de propriété"]],
+    usage: "Arrivée de l'énergie, aujourd'hui dans le salon, à déplacer dans la GTL de l'entrée.",
+    note: "Marge faible sur le minimum de 0,90 m : caler le panneau sur la cote du sol fini, pas de la dalle brute. La liaison disjoncteur → répartiteur (rangée 3) monte de quelques dizaines de centimètres seulement. Le déplacement du compteur se fait par Enedis, sur devis." },
+  GTL2_TAB: { kind: "gtl", nom: "Tableau principal (4 rangées)", type: "Coffret Drivia 18, 625 × 355 mm",
+    ref: "Legrand 4 012 24", aval: ["REPART"],
+    infos: [["Position", "Bas à 1 100 mm, haut à 1 725 mm"], ["Manettes", "Rangée haute ≈ 1,65 m, rangée basse ≈ 1,18 m"]],
+    usage: "Répartiteur, parafoudre, différentiels et disjoncteurs. Voir l'onglet « Tableau principal ».",
+    note: "Tout le tableau est à hauteur d'homme. Les lignes de l'étage et des combles sortent juste au-dessus : environ 75 cm de goulotte libre jusqu'au plafond pour les courbures." },
+  GTL2_TL: { kind: "gtl", nom: "Coffret des télérupteurs (1 rangée)", type: "Coffret Drivia 18, 250 × 355 mm",
+    ref: "Legrand 4 012 21", aval: ["TL1"],
+    infos: [["Position", "Bas à 550 mm, haut à 800 mm"], ["Manettes", "≈ 0,68 m"]],
+    usage: "18 télérupteurs connectés, sous le panneau Enedis.",
+    note: "Plus éloigné du tableau qu'en proposition 1 : les liaisons Wago → télérupteurs passent derrière le panneau Enedis, dans la goulotte (≈ 40 cm de plus). Sous 0,90 m, ajouter la porte Drivia du coffret par précaution, comme le prévoit la norme pour les appareils de protection (référence à confirmer)." },
+  GTL2_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 13 basique, 250 × 250 × 103,5 mm, 6 RJ45 grade 3 TV",
+    ref: "Legrand 4 132 10 + porte blanche 4 013 31",
+    infos: [["Position", "Bas à 275 mm, haut à 525 mm"], ["Arrivée", "Fibre opérateur (DTIo)"], ["Départs", "4 RJ45 vers les pièces + 1 vers le local de la PAC, 1 de réserve"]],
+    usage: "Identique à la proposition 1, descendu de 10 cm.",
+    note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière." },
   BT: { kind: "terre", nom: "Bornier de terre du tableau principal (borne principale de terre)", type: "Borniers de répartition verts isolés IP2X, 26 + 16 départs",
     ref: "Legrand 4 048 39 + 0 048 35 (si non fournis avec le coffret)",
     infos: [["Arrivée", "Conducteur de terre 16 mm² isolé depuis la barrette de coupure (pied de GTL), sur la borne d'arrivée 6 à 25 mm² du 4 048 39"], ["Départs", "Terres de tous les circuits et du parafoudre, liaison équipotentielle principale (6 mm²), liaisons équipotentielles des salles de bain (2,5 mm²), mât de l'antenne TV/DAB+ (vert/jaune, section selon la notice de l'antenne, 6 mm² prévus)"]],
@@ -351,9 +371,14 @@ const PANELS = {
     ]
   },
   gtl: {
-    titre: "GTL (proposition)",
-    resume: "Proposition d'implantation de la gaine technique logement dans le placard central de l'entrée (le premier placard garde la gaine des canalisations), après déplacement du compteur et du disjoncteur Enedis depuis le salon. Cotes en mm depuis le sol fini.",
-    vue: "gtl", source: "GTL_PC", rows: []
+    titre: "GTL (proposition 1)",
+    resume: "Proposition 1 : panneau Enedis en haut de la GTL, contre le mur gauche de l'entrée (plan indice C), après déplacement du compteur et du disjoncteur Enedis depuis le salon. Cotes en mm depuis le sol fini.",
+    vue: "gtl", variante: "A", source: "GTL_PC", rows: []
+  },
+  gtl2: {
+    titre: "GTL (proposition 2 : Enedis en bas)",
+    resume: "Proposition 2 : panneau Enedis sous le tableau principal, manette du disjoncteur à ≈ 0,95 m. L'arrivée Enedis entre par le bas de la GTL, et la liaison vers le répartiteur, juste au-dessus, est très courte. Cotes en mm depuis le sol fini.",
+    vue: "gtl", variante: "B", source: "GTL2_PC", rows: []
   }
 };
 
@@ -684,7 +709,12 @@ function dessinerRepart(g, k, x, top, w) {
   }
 }
 
-function dessinerGTL() {
+const GTL_VARIANTES = {
+  A: { PC: "GTL_PC", TAB: "GTL_TAB", TL: "GTL_TL", COM: "GTL_COM", pc: [1575, 1825], tab: [925, 1550], tl: [650, 900], com: [375, 625], manette: 1700, haut: 1860, bas: 365 },
+  B: { PC: "GTL2_PC", TAB: "GTL2_TAB", TL: "GTL2_TL", COM: "GTL2_COM", pc: [825, 1075], tab: [1100, 1725], tl: [550, 800], com: [275, 525], manette: 950, haut: 1760, bas: 265 }
+};
+function dessinerGTL(variante) {
+  const V = GTL_VARIANTES[variante || "A"];
   const S = 0.36, X0 = 230, Y0 = 60, HAUT = 2500, mm = v => Y0 + (HAUT - v) * S, larg = v => v * S;
   vbW = 900; vbH = Y0 + HAUT * S + 70;
   svg.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
@@ -708,7 +738,7 @@ function dessinerGTL() {
   el("line", { x1: gx + larg(220), x2: gx + larg(220), y1: plafond, y2: sol, stroke: "#d4d1c8" }, gg);
   // lignes : haut (étage, combles) et bas (RDC)
   const gaines = (y1, y2) => { for (let i = 0; i < 9; i++) el("line", { x1: gx + 10 + i * 8, x2: gx + 10 + i * 8, y1, y2, stroke: "#9fb7d6", "stroke-width": 2.2 }, gg); };
-  gaines(plafond, mm(1860)); gaines(mm(365), sol);
+  gaines(plafond, mm(V.haut)); gaines(mm(V.bas), sol);
   el("text", { x: gx + gw + 8, y: plafond + 34, "font-size": 10, fill: "#4a6f9e" }, gg, "↑ lignes étage et combles");
   el("text", { x: gx + gw + 8, y: sol - 10, "font-size": 10, fill: "#4a6f9e" }, gg, "↓ lignes RDC, fibre, terre");
   // coffrets
@@ -719,9 +749,9 @@ function dessinerGTL() {
     el("text", { x: gx + gw / 2, y: y + 16, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#2b2a27" }, g, titre);
     if (sous) el("text", { x: gx + gw / 2, y: y + 30, "text-anchor": "middle", "font-size": 9.5, fill: "#55534d" }, g, sous);
     // cotes à gauche
-    [[bas, y + h], [haut, y]].forEach(([v, yy]) => {
+    [[bas, y + h, -3], [haut, y, 11]].forEach(([v, yy, dy]) => {
       el("line", { x1: gx - 40, x2: gx - 4, y1: yy, y2: yy, stroke: "#9a988f", "stroke-dasharray": "3 3" });
-      el("text", { x: gx - 44, y: yy + 4, "text-anchor": "end", "font-size": 10, fill: "#6b6a64" }, svg, v.toLocaleString("fr-FR"));
+      el("text", { x: gx - 44, y: yy + dy, "text-anchor": "end", "font-size": 10, fill: "#6b6a64" }, svg, v.toLocaleString("fr-FR"));
     });
     return g;
   };
@@ -732,7 +762,10 @@ function dessinerGTL() {
       for (let m = 0; m < 18; m++) el("rect", { x: gx + 13 + m * ((gw - 26) / 18), y: ry + 3, width: (gw - 26) / 18 - 1.5, height: (h - 46) / n - 14, rx: 1, fill: "#ffffff", stroke: "#cfccc2", "stroke-width": .6 }, g);
     }
   };
-  bloc("GTL_COM", 375, 625, "#eef3fa", "Communication", "1 rangée · DTIo, 6 RJ45", rangees(1));
+  if (variante === "B") {
+    el("path", { d: `M${gx + gw - 30} ${sol}V${mm(V.pc[0])}`, stroke: "#2b2a27", "stroke-width": 3, fill: "none" });
+  }
+  bloc(V.COM, V.com[0], V.com[1], "#eef3fa", "Communication", "1 rangée · DTIo, 6 RJ45", rangees(1));
   bloc("GTL_TERRE", 100, 200, "#d7e8c6", "Barrette de terre", "", () => {});
   // baie réseau, à côté de l'ETEL
   {
@@ -748,13 +781,13 @@ function dessinerGTL() {
     el("text", { x: bx + bw / 2, y: by - 8, "text-anchor": "middle", "font-size": 9.5, fill: "#55534d" }, g, "hors ETEL, ventilée");
     [[1400, by], [900, by + bh]].forEach(([v, yy]) => el("text", { x: bx + bw + 6, y: yy + 4, "font-size": 10, fill: "#6b6a64" }, svg, v.toLocaleString("fr-FR")));
     // jarretière fibre opérateur : DTIo → JimCore
-    const yc = mm(500), xc = gx + gw;
+    const yc = mm((V.com[0] + V.com[1]) / 2), xc = gx + gw;
     el("path", { d: `M${xc} ${yc}H${bx - 20}V${by + 22}H${bx + 8}`, stroke: "#e0a21b", "stroke-width": 2, fill: "none", "stroke-dasharray": "6 3" });
     el("text", { x: xc + 10, y: yc - 6, "font-size": 9.5, fill: "#9a6c0b" }, svg, "fibre opérateur → JimCore");
   }
-  bloc("GTL_TL", 650, 900, "#ffffff", "Télérupteurs connectés", "1 rangée · 4 012 21", rangees(1));
-  bloc("GTL_TAB", 925, 1550, "#ffffff", "Tableau principal", "4 rangées · 4 012 24", rangees(4));
-  bloc("GTL_PC", 1575, 1825, "#fbf6ea", "", null, (g, y, h) => {
+  bloc(V.TL, V.tl[0], V.tl[1], "#ffffff", "Télérupteurs connectés", "1 rangée · 4 012 21", rangees(1));
+  bloc(V.TAB, V.tab[0], V.tab[1], "#ffffff", "Tableau principal", "4 rangées · 4 012 24", rangees(4));
+  bloc(V.PC, V.pc[0], V.pc[1], "#fbf6ea", "", null, (g, y, h) => {
     // Linky à gauche, disjoncteur à droite, côte à côte
     el("rect", { x: gx + 6, y: y + 6, width: gw * .55, height: h - 12, rx: 6, fill: "#c9e265", stroke: "#7f9a2a", "stroke-dasharray": "5 3" }, g);
     el("rect", { x: gx + 14, y: y + 18, width: gw * .55 - 16, height: 26, rx: 3, fill: "#eef3e0", stroke: "#7f9a2a" }, g);
@@ -770,19 +803,24 @@ function dessinerGTL() {
   el("text", { x: zx + 16, y: mm(900) + 4, "font-size": 10, fill: "#a3392b" }, svg, "900");
   el("text", { x: zx + 16, y: mm(1350), "font-size": 10, fill: "#a3392b" }, svg, "zone de la manette");
   el("text", { x: zx + 16, y: mm(1350) + 13, "font-size": 10, fill: "#a3392b" }, svg, "du disjoncteur Enedis");
-  el("line", { x1: gx + gw * .78 + 10, x2: zx, y1: mm(1700), y2: mm(1700), stroke: "#d03a2c", "stroke-dasharray": "4 3" });
-  el("text", { x: zx + 16, y: mm(1700) + 4, "font-size": 10, "font-weight": 700, fill: "#a3392b" }, svg, "≈ 1 700 : manette");
+  el("line", { x1: gx + gw * .78 + 10, x2: zx, y1: mm(V.manette), y2: mm(V.manette), stroke: "#d03a2c", "stroke-dasharray": "4 3" });
+  el("text", { x: zx + 16, y: mm(V.manette) + (variante === "B" ? -6 : 4), "font-size": 10, "font-weight": 700, fill: "#a3392b" }, svg, "≈ " + V.manette.toLocaleString("fr-FR") + " : manette");
   // arrivée Enedis
-  el("path", { d: `M${gx + gw - 30} ${plafond}V${mm(1825)}`, stroke: "#2b2a27", "stroke-width": 3, fill: "none" });
-  el("text", { x: gx + gw + 8, y: plafond + 50, "font-size": 10, fill: "#2b2a27" }, svg, "↓ arrivée Enedis (depuis le salon");
-  el("text", { x: gx + gw + 8, y: plafond + 63, "font-size": 10, fill: "#2b2a27" }, svg, "ou la limite de propriété)");
+  if (variante === "B") {
+    el("text", { x: gx + gw + 8, y: sol - 38, "font-size": 10, fill: "#2b2a27" }, svg, "↑ arrivée Enedis (limite de propriété");
+    el("text", { x: gx + gw + 8, y: sol - 25, "font-size": 10, fill: "#2b2a27" }, svg, "ou salon), par le bas");
+  } else {
+    el("path", { d: `M${gx + gw - 30} ${plafond}V${mm(V.pc[1])}`, stroke: "#2b2a27", "stroke-width": 3, fill: "none" });
+    el("text", { x: gx + gw + 8, y: plafond + 50, "font-size": 10, fill: "#2b2a27" }, svg, "↓ arrivée Enedis (depuis le salon");
+    el("text", { x: gx + gw + 8, y: plafond + 63, "font-size": 10, fill: "#2b2a27" }, svg, "ou la limite de propriété)");
+  }
   el("text", { x: 44, y: vbH - 14, "font-size": 10.5, fill: "#6b6a64" }, svg, "Vue de face, échelle 1/1000 environ. Clique sur un élément pour sa fiche.");
 }
 
 function dessiner(pk) {
   const P = PANELS[pk];
   svg.innerHTML = "";
-  if (P.vue === "gtl") { dessinerGTL(); return; }
+  if (P.vue === "gtl") { dessinerGTL(P.variante); return; }
   vbW = RAIL_X + P.modules * U + 70;
   vbH = TOP + (P.rows.length - 1) * PITCH + H + 50 + WAGO_H(P) + (pk === "principal" ? 200 : 110);
   svg.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
