@@ -197,7 +197,7 @@ const E = {
   P5: dj(16, "P5 – Prises chambre 01", ["5 prises de la chambre 01"]),
   P6: dj(16, "P6 – Prises bureau", ["6 prises du bureau"]),
   P7: dj(16, "P7 – Prises palier et salle d'eau", ["2 prises du palier", "2 prises de la salle d'eau (hors volumes)"]),
-  SS: dj(16, "SS – Sèche-serviettes salle d'eau", ["Sèche-serviettes électrique (option)"], { note: "À supprimer si le sèche-serviettes est raccordé au chauffage." }),
+  SS: dj(16, "SS – Sèche-serviettes salle d'eau", ["Sèche-serviettes électrique"], { note: "Circuit dédié, conservé : sèche-serviettes électrique confirmé." }),
 
   ID2: id(63, "ID2 – Cuisine et électroménager", { note: "Type A obligatoire pour la plaque de cuisson et le lave-linge." }),
   P3: dj(20, "P3 – Prises plan de travail", ["4 prises au plan de travail", "2 prises sur l'îlot"]),
@@ -217,7 +217,7 @@ const E = {
   E1: dj(10, "E1 – Éclairage RDC : séjour, entrée, dégagement, escalier", ["Séjour 1", "Séjour 2", "Séjour 3", "Entrée (détecteur de mouvement 0 648 75)", "Dégagement", "Escalier (RDC)"], { note: "6 points, sur ID3 : les prises du séjour et de l'entrée sont sur ID1. Lampes Hue du séjour : sortie permanente (télérupteur laissé en marche ou remplacé par un shunt). Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
   E2: dj(10, "E2 – Éclairage RDC : cuisine, WC, cellier", ["Cuisine 1", "Cuisine 2", "Cuisine 3", "Sous meubles hauts (driver LED)", "WC", "Cellier (détecteur de présence)"], { note: "6 points, sur ID5 : les prises de la cuisine, du WC et du cellier sont sur ID1 et ID2, un défaut ne plonge pas la cuisine dans le noir. Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
   E3: dj(10, "E3 – Éclairage étage : chambre, bureau, palier, escalier, salle d'eau", ["Chambre 01", "Bureau", "Palier", "Escalier (étage)", "Salle d'eau"], { note: "5 points, sur ID1 : les prises de l'étage sont sur ID5. Chambre et bureau prévus en Hue. Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
-  VR: dj(16, "VR – Volets roulants", ["Volets roulants (option)"]),
+  VR: dj(16, "VR – Volets roulants", ["Volets roulants électriques"]),
   VMC: dj(2, "VMC – Ventilation", ["VMC (caisson dans les combles)"], { note: "Circuit dédié, calibre 2 A : calibre usuel d'une VMC. À vérifier dans la notice du modèle retenu (certaines VMC double flux demandent plus)." }),
   TDC: dj(32, "TD-C – Départ vers les combles (en attente)", [], { direct: true, ref: "Legrand 4 067 77", appareil: "DNX³ 1P+N, courbe C, bornes à vis en arrivée et en sortie",
     section: "6 mm² (câble R2V si passage apparent)", usage: "Alimente la ligne en attente vers les combles. Protège la liaison contre les surcharges et les courts-circuits. L'installation des combles sera définie plus tard.", avalDirect: ["ARRC"],
@@ -1087,7 +1087,7 @@ const POINTS = [
   ["Extérieur", "Éclairage façade (rue)", "EEXT", "Façade (rue)"], ["Extérieur", "Éclairage côté jardin (contacteur)", "EEXT"], ["Extérieur", "Prise extérieure", "PEXT"],
   ["Extérieur", "Pompe à chaleur, unité extérieure", "PAC1"], ["Extérieur", "Borne de recharge", "DJVE"], ["Extérieur", "Chalet (option)", "CHALET"],
   ["GTL et réseau", "Baie réseau (JimCore, switch, NAS, NUC, antenne)", "VDI"], ["GTL et réseau", "Module Control (passerelle)", "VDI"],
-  ["Toute la maison", "Volets roulants (option)", "VR"], ["Toute la maison", "VMC", "VMC"], ["Combles", "Arrivée en attente des combles", "TDC"],
+  ["Toute la maison", "Volets roulants", "VR"], ["Toute la maison", "VMC", "VMC"], ["Combles", "Arrivée en attente des combles", "TDC"],
 ];
 const choixPoint = document.getElementById("choixPoint"), resultat = document.getElementById("resultat");
 (() => {
