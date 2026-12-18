@@ -606,13 +606,16 @@ function dessinerWagoModule(g, k, x, top, w) {
 // Câblage : disjoncteur → bornes Wago (sous la rangée 4), bornes Wago → télérupteurs (au-dessus du coffret)
 function cablerWago(pos, P) {
   const wagos = Object.keys(pos).filter(k => E[k].kind === "wago");
-  if (!wagos.length) return;
+  // circuits sans bornes Wago qui alimentent quand même des télérupteurs : départ direct depuis le disjoncteur (2 fils par pôle admis)
+  const directs = Object.keys(pos).filter(k => E[k].kind === "dj" && !wagos.some(w => E[w].amont === k) && Object.keys(pos).some(t => E[t].kind === "tl" && E[t].circuit === k));
+  if (!wagos.length && !directs.length) return;
   const trace = (gf, d, c, w) => { el("path", { class: "wire-hit", d }, gf); el("path", { class: "wire", d, stroke: c, "stroke-width": w, fill: "none", "stroke-linejoin": "round" }, gf); };
   const tlTop = Math.max(...Object.keys(pos).filter(k => E[k].kind === "tl").map(k => pos[k].top));
   const chX = i => RAIL_X + P.modules * U + 14 + i * 6;
   let canal = 0;
-  wagos.forEach((w, wi) => {
-    const c = E[w].amont, pw = poles(pos[w].x, 1), wTop = pos[w].top, yw = wTop + H - 14, dj = pos[c];
+  [...wagos, ...directs].forEach((w, wi) => {
+    const direct = E[w].kind === "dj";
+    const c = direct ? w : E[w].amont, pw = poles(pos[w].x, direct ? pos[w].n : 1), wTop = pos[w].top, yw = wTop + H - 14, dj = direct ? null : pos[c];
     // arrivée du disjoncteur
     if (dj) {
       const pj = poles(dj.x, dj.n), yb = dj.top + H - 14, memeRangee = dj.top === wTop;
@@ -636,8 +639,8 @@ function cablerWago(pos, P) {
       const xsT = tls.map(t => polesTL(pos[t].x)[pol]);
       let d = `M${xs} ${yw}V${ydesc}H${xc}V${ybus}H${Math.min(...xsT)}`;
       xsT.forEach(xt => { d += `M${xt} ${ybus}V${ytl}`; });
-      const gf = fil(`FIL-W-${c}-TL-${pol}`, "principal", `${pol === "N" ? "Neutres" : "Phases"} des télérupteurs du circuit ${c}`, "1,5 mm²", w, null, {
-        type: "Un fil par télérupteur, de la borne Wago à la borne " + pol + " du bas du télérupteur", aval: tls,
+      const gf = fil(`FIL-W-${c}-TL-${pol}`, "principal", `${pol === "N" ? "Neutres" : "Phases"} des télérupteurs du circuit ${LABEL[c] || c}`, "1,5 mm²", w, null, {
+        type: direct ? "Second fil sous la borne " + pol + " du disjoncteur (le premier va au contacteur), jusqu'à la borne " + pol + " du bas du télérupteur" : "Un fil par télérupteur, de la borne Wago à la borne " + pol + " du bas du télérupteur", aval: tls,
         infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5") + (pol === "N" ? ", bleu" : ", rouge")], ["Nombre de fils", `${tls.length} (un par télérupteur), dessinés en nappe`], ["Borne du télérupteur", `${pol}, en bas (2 × 2,5 mm² ou 1 × 6 mm² max)`]] });
       trace(gf, d, col, 1.8);
       xsT.forEach(xt => el("circle", { cx: xt, cy: ybus, r: 1.8, fill: col }, gf));
