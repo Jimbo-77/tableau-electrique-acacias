@@ -251,10 +251,6 @@ const E = {
     ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E2 (1,5 mm² rigide)"], ["Départs", "Phase et neutre des 6 télérupteurs : cuisine 1, 2, 3, sous meubles hauts, WC, cellier"]],
     usage: "Répartit un seul disjoncteur 10 A vers plusieurs télérupteurs.",
     note: "Adaptateur 2273-500 clipsé sur le rail de la rangée 4. Repérées E2. Ne jamais y raccorder le neutre d'un autre circuit." },
-  WAGO_EEXT: { kind: "wago", n: 1, amont: "EEXT", nom: "Bornes Wago du circuit E-EXT", type: "2 bornes de connexion 4 entrées (neutre en haut, phase en bas) empilées sur un adaptateur clipsé sur le rail, rangée 3",
-    ref: "Wago 2273-204 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "4 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E-EXT (1,5 mm² rigide)"], ["Départs", "Contacteur de l'éclairage du jardin (juste à droite) et télérupteur de la façade côté rue (coffret des télérupteurs)"]],
-    usage: "Le disjoncteur E-EXT alimente deux appareils : le contacteur du jardin et le télérupteur de la façade. Ses bornes automatiques ne prennent qu'un fil : la répartition se fait ici.",
-    note: "Adaptateur 2273-500 clipsé sur le rail de la rangée 3, entre le disjoncteur E-EXT et le contacteur. Repérées E-EXT. Ne jamais y raccorder le neutre d'un autre circuit." },
   WAGO_E3: { kind: "wago", n: 1, amont: "E3", nom: "Bornes Wago du circuit E3", type: "2 bornes de connexion 8 entrées (neutre en haut, phase en bas) empilées sur un adaptateur clipsé sur le rail, rangée 4",
     ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E3 (1,5 mm² rigide)"], ["Départs", "Phase et neutre des 5 télérupteurs : chambre 01, bureau, palier, escalier étage, salle d'eau"]],
     usage: "Répartit un seul disjoncteur 10 A vers plusieurs télérupteurs.",
@@ -267,8 +263,8 @@ const E = {
     usage: "Relie les télérupteurs, le contacteur et les commandes sans fil « with Netatmo » à l'App Home + Control (et à HomeKit).",
     note: "Déjà en ta possession : rien à acheter. Placé à côté du circuit VDI qui l'alimente, près du coffret réseau. Le Wi-Fi doit bien couvrir la GTL." },
   CT20: { kind: "ct", n: 1, rating: ["CT", "20A"], nom: "Contacteur connecté 20 A – Éclairage jardin", type: "Contacteur connecté multifonction silencieux 1P 20 AX",
-    ref: "Legrand 4 121 71 (déjà possédé)", feed: "WAGO_EEXT",
-    infos: [["Bornes de puissance", "L et N : alimentation depuis les bornes Wago du circuit E-EXT ; Load : départ vers l'éclairage du jardin"], ["Bornes de commande", "C1 / C2 non utilisées (commande par l'App et la programmation)"], ["Sections", "Puissance 0,75 à 6 mm² (1 fil) ; commande 0,75 à 2,5 mm²"], ["Serrage", "1 N·m conseillé, dénudage 9 mm"], ["Notice", "Legrand F03037FR-08"]],
+    ref: "Legrand 4 121 71 (déjà possédé)", feed: "EEXT",
+    infos: [["Bornes de puissance", "L et N : alimentation depuis E-EXT ; Load : départ vers l'éclairage du jardin"], ["Bornes de commande", "C1 / C2 non utilisées (commande par l'App et la programmation)"], ["Sections", "Puissance 0,75 à 6 mm² (1 fil) ; commande 0,75 à 2,5 mm²"], ["Serrage", "1 N·m conseillé, dénudage 9 mm"], ["Notice", "Legrand F03037FR-08"]],
     usage: "Commande l'éclairage du jardin, à la place d'un télérupteur. Placé à côté du disjoncteur E-EXT qui l'alimente.",
     note: "Déjà en ta possession. Le neutre ne doit jamais être câblé sur C1 ou C2. Protection en amont ≤ 20 A : le disjoncteur E-EXT 10 A convient. Pilotage par les commandes sans fil non décrit dans la notice : à tester à la mise en service." },
 
@@ -380,7 +376,7 @@ const PANELS = {
     rows: [
       { label: "Rangée 1", items: ["ID2", "P3", "S1", "S2", "S3", "S4", "S5", "PTV", "ID4", "T1", "PAC1", "PAC2"] },
       { label: "Rangée 2 · éclairage étage (E3)", items: ["ID1", "P1", "P2", "P4", "VDI", "E3", "MCTRL"] },
-      { label: "Rangée 3 · répartiteur, départs directs et extérieur", items: ["REPART", "SPD", "IDEXT", "PEXT", "CHALET", "EEXT", "WAGO_EEXT", "CT20", "TDC", "DJVE"] },
+      { label: "Rangée 3 · répartiteur, départs directs et extérieur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
       { label: "Rangée 4 · éclairage RDC (E1, E2), au plus près des télérupteurs", items: ["ID3", "E1", "VR", "VMC", "ID5", "P5", "P6", "P7", "SS", "E2", "WAGO_E1", "WAGO_E2", "WAGO_E3"] },
       { label: "Coffret 1 rangée · télérupteurs connectés", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL11","TL12","TL13","TL19","TL7","TL8","TL14","TL15","TL16","TL17","TL18","TL9"] }
     ]
@@ -602,7 +598,7 @@ function dessinerWagoModule(g, k, x, top, w) {
     el("text", { x: x + w - 4, y: y0 + 26, "text-anchor": "end", "font-size": 8, "font-weight": 700, fill: c }, g, pol);
   });
   el("rect", { x: x + 3, y: top + 109, width: w - 6, height: 14, rx: 2, fill: "#fffef8", stroke: "#cfccc2" }, g);
-  el("text", { x: x + w / 2, y: top + 119.5, "text-anchor": "middle", "font-size": 7, "font-weight": 700, fill: "#2b2a27" }, g, "W " + (LABEL[E[k].amont] || E[k].amont));
+  el("text", { x: x + w / 2, y: top + 119.5, "text-anchor": "middle", "font-size": 7, "font-weight": 700, fill: "#2b2a27" }, g, "W " + E[k].amont);
   const p = poles(x, 1), yb = top + H - 14;
   el("rect", { x: p.N - 4, y: yb - 4, width: 8, height: 8, rx: 2, fill: BLEU }, g);
   el("rect", { x: p.L - 4, y: yb - 4, width: 8, height: 8, rx: 2, fill: ROUGE }, g);
@@ -842,7 +838,7 @@ function dessiner(pk) {
   const P = PANELS[pk];
   svg.innerHTML = "";
   if (P.vue === "gtl") { dessinerGTL(P.variante); return; }
-  vbW = RAIL_X + P.modules * U + 90;
+  vbW = RAIL_X + P.modules * U + 70;
   vbH = TOP + (P.rows.length - 1) * PITCH + H + 50 + WAGO_H(P) + (pk === "principal" ? 200 : 110);
   svg.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
 
@@ -1231,7 +1227,7 @@ const LEGRAND_URL = {
   "0 570 03": "https://www.legrand.fr/pro/catalogue/borne-de-recharge-greenup-home-monophasee-ac-37kw-mode-2-mode-3-avec-inter-diff-et-declencheur-a-emission-disjoncteur-phn",
 };
 // Références Legrand cliquables vers la fiche produit legrand.fr
-const AUTRES_URL = { "Wago 2273-208": ["https://www.wago.com/2273-208", "wago.com"], "Wago 2273-204": ["https://www.wago.com/2273-204", "wago.com"], "Wago 2273-500": ["https://www.wago.com/fr/bornes-d-installation/adaptateur-de-fixation/p/2273-500", "wago.com"] };
+const AUTRES_URL = { "Wago 2273-208": ["https://www.wago.com/2273-208", "wago.com"], "Wago 2273-500": ["https://www.wago.com/fr/bornes-d-installation/adaptateur-de-fixation/p/2273-500", "wago.com"] };
 function lienRef(txt) {
   let h = esc(txt).replace(/\b\d \d{3} \d{2}\b/g, r => LEGRAND_URL[r]
     ? `<a href="${LEGRAND_URL[r]}" target="_blank" rel="noopener" title="Fiche produit sur legrand.fr">${r} ↗</a>` : r);
