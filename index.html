@@ -169,7 +169,7 @@ function id(cal, nom, extra = {}) {
 function tl(point, circuit) {
   return { kind: "tl", n: 1, nom: "Télérupteur – " + point, type: "Télérupteur connecté with Netatmo 16 A, 1 module (17,8 mm), emplacement réservé", point, circuit,
     ref: "Legrand 4 121 70 (pas encore acheté)",
-    infos: [["Bornes du bas", "N, L (alimentation depuis les bornes Wago du circuit) et sortie Load vers le point lumineux : 2 × 2,5 mm² ou 1 × 6 mm² max"], ["Bornes du haut", "C1, C2 : commande par boutons filaires, inutilisées avec les boutons sans fil"], ["Charge max", "16 A ; 650 W en LED, 3 840 W en incandescent"], ["Protection", "Disjoncteur ≤ 16 A en amont (ici 10 A)"], ["Nécessite", "Le Module Control (passerelle), déjà possédé"]],
+    infos: [["Alimentation", circuit === "EEXT" ? "Directe depuis le disjoncteur E-EXT (second fil sous chaque pôle)" : "Bornes Wago du circuit " + circuit + " (rangée 4)"], ["Borne N", "2 fils : neutre d'alimentation + neutre du point lumineux"], ["Borne L", "1 fil : phase d'alimentation"], ["Borne Load", "1 fil : phase commutée vers le point lumineux"], ["Capacité des bornes", "2 × 2,5 mm² ou 1 × 6 mm² max : N est complète, ne pas y chaîner un autre télérupteur"], ["Terre du point", "Bornier de terre du tableau"], ["Bornes du haut", "C1, C2 : commande par boutons filaires, inutilisées avec les boutons sans fil"], ["Charge max", "16 A ; 650 W en LED, 3 840 W en incandescent"], ["Protection", "Disjoncteur ≤ 16 A en amont (ici 10 A)"], ["Nécessite", "Le Module Control (passerelle), déjà possédé"]],
     usage: `Emplacement pour un télérupteur connecté qui commandera « ${point} ».`,
     note: "Si ce point reçoit une lampe connectée, l'emplacement reste libre ou reçoit un shunt. Le télérupteur a un bouton en face avant pour tester depuis le tableau. Un télérupteur connecté 16 A (4 121 70) est déjà en ta possession, à poser sur l’emplacement de ton choix." };
 }
@@ -264,7 +264,7 @@ const E = {
     note: "Déjà en ta possession : rien à acheter. Placé à côté du circuit VDI qui l'alimente, près du coffret réseau. Le Wi-Fi doit bien couvrir la GTL." },
   CT20: { kind: "ct", n: 1, rating: ["CT", "20A"], nom: "Contacteur connecté 20 A – Éclairage jardin", type: "Contacteur connecté multifonction silencieux 1P 20 AX",
     ref: "Legrand 4 121 71 (déjà possédé)", feed: "EEXT",
-    infos: [["Bornes de puissance", "L et N : alimentation depuis E-EXT ; Load : départ vers l'éclairage du jardin"], ["Bornes de commande", "C1 / C2 non utilisées (commande par l'App et la programmation)"], ["Sections", "Puissance 0,75 à 6 mm² (1 fil) ; commande 0,75 à 2,5 mm²"], ["Serrage", "1 N·m conseillé, dénudage 9 mm"], ["Notice", "Legrand F03037FR-08"]],
+    infos: [["Alimentation", "L et N depuis le disjoncteur E-EXT (premier fil sous chaque pôle)"], ["Départ jardin", "Phase commutée sur Load ; neutre du jardin en second fil sous la borne N ; terre au bornier de terre"], ["Bornes de commande", "C1 / C2 non utilisées (commande par l'App et la programmation)"], ["Sections", "N, L, Load : 2 × 2,5 mm² ou 1 × 6 mm² max ; commande : 2 × 1,5 mm² ou 1 × 2,5 mm² max"], ["Serrage", "1 N·m conseillé, dénudage 9 mm"], ["Notice", "Legrand F03037FR-08"]],
     usage: "Commande l'éclairage du jardin, à la place d'un télérupteur. Placé à côté du disjoncteur E-EXT qui l'alimente.",
     note: "Déjà en ta possession. Le neutre ne doit jamais être câblé sur C1 ou C2. Protection en amont ≤ 20 A : le disjoncteur E-EXT 10 A convient. Pilotage par les commandes sans fil non décrit dans la notice : à tester à la mise en service." },
 
@@ -273,7 +273,7 @@ const E = {
     usage: "Différentiel 30 mA réservé à l'extérieur. Un défaut dehors (humidité) ne coupe que l'extérieur : frigo, réseau et domotique restent alimentés.",
     note: "Obligatoire dès qu'un circuit alimente du matériel non fixé au bâtiment (chalet, bornes ou spots de jardin, prise sur potelet). 63 A pour encaisser le futur départ du chalet." }),
   EEXT: dj(10, "E-EXT – Éclairage extérieur", ["Éclairage façade (côté rue)", "Éclairage côté jardin"],
-    { note: "Luminaires IP44 au minimum. Une boîte en attente côté jardin permet d'ajouter des spots plus tard." }),
+    { infos: [["Sortie, fil 1", "Contacteur connecté de l'éclairage du jardin (rangée 3)"], ["Sortie, fil 2", "Télérupteur connecté de la façade (coffret des télérupteurs)"], ["Bornes de sortie", "0,75 à 4 mm², fil rigide ou souple sans embout, dénudage 12 mm. La fiche Legrand F01291FR/04 n'indique ni le nombre de fils par pôle ni si le repiquage est permis : vérifier les deux entrées par pôle sur l'appareil avant câblage"]], note: "Aucune ligne ne part directement du disjoncteur vers un luminaire : tout passe par le contacteur ou le télérupteur. Luminaires IP44 au minimum. Une boîte en attente côté jardin permet d'ajouter des spots plus tard." }),
   PEXT: dj(16, "P-EXT – Prise extérieure", ["Prise étanche Plexo IP55 (0 697 31) en façade"],
     { section: "2,5 mm² (préfilé 3G2,5 sous gaine Ø 20)", note: "2,5 mm² pour les outils de jardin sur rallonge. Ajouter une prise par point souhaité (8 maximum sur le circuit)." }),
   CHALET: dj(32, "CHALET – Départ chalet (option)", ["Futur chalet : petit tableau sur place"], {
@@ -524,7 +524,7 @@ function dessinerModule(k, x, top) {
     // départ vers le point lumineux (fil après contact, violet sur la notice)
     const gd = fil("DEP-" + k, PANEL_OF[k], "Sortie du télérupteur " + m.point, "1,5 mm²", k, null, {
       type: "Ligne vers le point lumineux, depuis la borne de sortie (Load) du télérupteur",
-      infos: [["Section", "1,5 mm²"], ["Conducteur", "Gaine ICTA préfilée 3G1,5 (Ø 16) : phase commutée depuis la sortie du télérupteur, neutre et terre depuis le circuit " + (LABEL[m.circuit] || m.circuit)], ["Charge max", "16 A ; 650 W en LED, 3 840 W en incandescent (notice LE12069AF)"]] });
+      infos: [["Section", "1,5 mm²"], ["Conducteur", "Gaine ICTA préfilée 3G1,5 (Ø 16) : phase commutée depuis la borne Load, neutre depuis la borne N du télérupteur (second fil), terre depuis le bornier de terre du tableau"], ["Charge max", "16 A ; 650 W en LED, 3 840 W en incandescent (notice LE12069AF)"]] });
     el("path", { class: "wire-hit", d: `M${pt.S} ${yb}V${yb + 26}` }, gd);
     el("path", { d: `M${pt.S} ${yb}V${yb + 22}`, stroke: "#8e44ad", "stroke-width": 2.2 }, gd);
     el("path", { d: `M${pt.S - 3} ${yb + 19}L${pt.S} ${yb + 25}L${pt.S + 3} ${yb + 19}Z`, fill: "#8e44ad" }, gd);
@@ -572,7 +572,17 @@ function dessinerModule(k, x, top) {
   el("rect", { x: x + 3, y: top + 109, width: w - 6, height: 14, rx: 2, fill: "#fffef8", stroke: "#cfccc2" }, g);
   const lab = LABEL[k] || k;
   el("text", { x: cx, y: top + 119.5, "text-anchor": "middle", "font-size": lab.length > 3 && n === 1 ? 7 : 8.5, "font-weight": 700, fill: "#2b2a27" }, g, lab);
-  if (m.kind === "dj" && !E["WAGO_" + k]) {
+  if (m.kind === "ct") {
+    const yb = top + H - 14, xs = cx;
+    const gd = fil("DEP-" + k, PANEL_OF[k], "Sortie du contacteur : éclairage du jardin", "1,5 mm²", k, null, {
+      type: "Ligne vers l'éclairage du jardin, depuis la borne Load du contacteur",
+      infos: [["Section", "1,5 mm²"], ["Conducteurs", "Phase commutée depuis Load, neutre depuis la borne N du contacteur (second fil), terre depuis le bornier de terre"], ["En extérieur", "Câble U-1000 R2V 3G1,5, sous gaine TPC si enterré"]] });
+    el("rect", { x: xs - 3, y: yb - 4, width: 6, height: 8, rx: 1.5, fill: "#8e44ad" }, gd);
+    el("path", { class: "wire-hit", d: `M${xs} ${yb}V${yb + 28}` }, gd);
+    el("path", { d: `M${xs} ${yb}V${yb + 24}`, stroke: "#8e44ad", "stroke-width": 2.2 }, gd);
+    el("path", { d: `M${xs - 3} ${yb + 21}L${xs} ${yb + 27}L${xs + 3} ${yb + 21}Z`, fill: "#8e44ad" }, gd);
+  }
+  if (m.kind === "dj" && !E["WAGO_" + k] && !Object.values(E).some(t => t.kind === "tl" && t.circuit === k)) {
     const p = poles(x, n), yb = top + H - 14;
     const sec = m.section || "—";
     const ext = m.conducteur || (/^10 mm²/.test(sec) ? "Câble U-1000 R2V 3G10, sous gaine TPC à l'extérieur" : null) || (/R2V|câble/i.test(sec) ? "Câble U-1000 R2V (ou fil sous gaine selon le passage)" : /6 mm²/.test(sec) ? "Fil rigide H07V-R sous gaine ICTA Ø 25" : /2,5/.test(sec) ? "Gaine ICTA préfilée 3G2,5 (Ø 20)" : "Gaine ICTA préfilée 3G1,5 (Ø 16)");
@@ -841,7 +851,7 @@ function dessiner(pk) {
   const P = PANELS[pk];
   svg.innerHTML = "";
   if (P.vue === "gtl") { dessinerGTL(P.variante); return; }
-  vbW = RAIL_X + P.modules * U + 70;
+  vbW = RAIL_X + P.modules * U + 90;
   vbH = TOP + (P.rows.length - 1) * PITCH + H + 50 + WAGO_H(P) + (pk === "principal" ? 200 : 110);
   svg.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
 
@@ -1145,7 +1155,7 @@ const POINTS = [
   ["Bureau", "Lumière du bureau (Hue)", "E3", "Bureau"], ["Bureau", "Prises du bureau (6)", "P6"],
   ["Palier et escalier (étage)", "Lumière du palier", "E3", "Palier"], ["Palier et escalier (étage)", "Lumière de l'escalier (étage)", "E3", "Escalier étage"], ["Palier et escalier (étage)", "Prises du palier (2)", "P7"],
   ["Salle d'eau", "Lumière de la salle d'eau", "E3", "Salle d'eau"], ["Salle d'eau", "Prises de la salle d'eau (2)", "P7"], ["Salle d'eau", "Sèche-serviettes", "SS"],
-  ["Extérieur", "Éclairage façade (rue)", "EEXT", "Façade (rue)"], ["Extérieur", "Éclairage côté jardin (contacteur)", "EEXT"], ["Extérieur", "Prise extérieure", "PEXT"],
+  ["Extérieur", "Éclairage façade (rue)", "EEXT", "Façade (rue)"], ["Extérieur", "Éclairage côté jardin", "EEXT", null, "CT20"], ["Extérieur", "Prise extérieure", "PEXT"],
   ["Extérieur", "Pompe à chaleur, unité extérieure", "PAC1"], ["Extérieur", "Borne de recharge", "DJVE"], ["Extérieur", "Chalet (option)", "CHALET"],
   ["GTL et réseau", "Baie réseau (JimCore, switch, NAS, NUC, antenne)", "VDI"], ["GTL et réseau", "Module Control (passerelle)", "VDI"],
   ["Toute la maison", "Volets roulants", "VR"], ["Toute la maison", "VMC", "VMC"], ["Combles", "Arrivée en attente des combles", "TDC"],
@@ -1166,13 +1176,14 @@ function differentielDe(k) {
 }
 function trouverPoint(i) {
   if (i === "") { resultat.innerHTML = ""; return; }
-  const [piece, quoi, c, pointTL] = POINTS[+i], dj = E[c];
+  const [piece, quoi, c, pointTL, relais] = POINTS[+i], dj = E[c];
   const tl = pointTL && Object.keys(E).find(k => E[k].kind === "tl" && E[k].point === pointTL);
   const wago = E["WAGO_" + c] ? "WAGO_" + c : null;
   const id = differentielDe(c);
   const calibre = (dj.nom.match(/^\S+/) || [""])[0];
   const etapes = [];
   if (tl) etapes.push(["Télérupteur", tl, "Coffret des télérupteurs"]);
+  if (relais) etapes.push(["Contacteur", relais, "Rangée " + rangeeDe(relais)]);
   if (wago) etapes.push(["Bornes Wago", wago, "Rangée 4, à côté de E2"]);
   etapes.push(["Disjoncteur", c, (dj.cal ? dj.cal + " A · " : "") + "rangée " + rangeeDe(c), true]);
   if (id) etapes.push(["Différentiel 30 mA", id, "rangée " + rangeeDe(id)]);
