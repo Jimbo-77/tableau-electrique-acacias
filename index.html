@@ -224,7 +224,7 @@ const E = {
   PAC2: dj(32, "PAC-2 – Unité intérieure PAC", ["Électronique de l'unité intérieure", "Appoint électrique 5 kW (variante V111, alimentation centrale)"], { note: "Calibre C32 A prescrit par Viessmann pour la variante V111. Une prise RJ45 est prévue dans le local de la PAC (câble cuivre depuis le tableau de communication) pour la connecter en filaire via l'extension LAN Viessmann 7984901 ; sans elle, la PAC utilise son Wi-Fi intégré (One Base)." }),
 
   ID3: id(40, "ID3 – Éclairage séjour, entrée, circulations et ventilation"),
-  E1: dj(10, "E1 – Éclairage RDC : séjour, entrée, dégagement, escalier", ["Séjour 1", "Séjour 2", "Séjour 3", "Entrée (détecteur de mouvement 0 648 75)", "Dégagement", "Escalier (RDC)"], { note: "6 points, sur ID3 : les prises du séjour et de l'entrée sont sur ID1. Lampes Hue du séjour : sortie permanente (télérupteur laissé en marche ou remplacé par un shunt). Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
+  E1: dj(10, "E1 – Éclairage RDC : séjour, entrée, dégagement, escalier", ["Séjour 1 (lampes Hue)", "Séjour 2", "Séjour 3", "Entrée (détecteur de mouvement 0 648 75)", "Dégagement", "Escalier (RDC)"], { note: "6 points, sur ID3 : les prises du séjour et de l'entrée sont sur ID1. Séjour 1 en lampes connectées Hue : ligne sous tension permanente, pas de télérupteur. Séjour 2 et 3 : commande à choisir. Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
   E2: dj(10, "E2 – Éclairage RDC : cuisine, WC, cellier", ["Cuisine 1", "Cuisine 2", "Cuisine 3", "Sous meubles hauts (driver LED)", "WC", "Cellier (détecteur de présence)"], { note: "6 points, sur ID5 : les prises de la cuisine, du WC et du cellier sont sur ID1 et ID2, un défaut ne plonge pas la cuisine dans le noir. Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
   E3: dj(10, "E3 – Éclairage étage : chambre, bureau, palier, escalier, salle d'eau", ["Chambre 01", "Bureau", "Palier", "Escalier (étage)", "Salle d'eau"], { note: "5 points, sur ID1 : les prises de l'étage sont sur ID5. Chambre et bureau prévus en Hue. Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
   VR: dj(16, "VR – Volets roulants", ["Volets roulants électriques"]),
@@ -242,7 +242,7 @@ const E = {
   TL19: tl("Sous meubles hauts", "E2"),
 
   /* ---------- Coffret 1 rangée : télérupteurs ---------- */
-  TL1: tl("Séjour 1", "E1"), TL2: tl("Séjour 2", "E1"), TL3: tl("Séjour 3", "E1"),
+  TL1: Object.assign(tl("Séjour 1", "E1"), { nom: "Séjour 1 – lampes Hue (sans télérupteur)", usage: "Lampes connectées Hue, commandées par l'App ou un bouton sans fil Hue.", note: "Ligne sous tension permanente : un télérupteur couperait les lampes Hue du réseau. Emplacement libre." }), TL2: tl("Séjour 2", "E1"), TL3: tl("Séjour 3", "E1"),
   TL4: Object.assign(tl("Entrée", "E1"), { note: "Le détecteur de mouvement sans fil Legrand 0 648 75 prévu dans l'entrée devait piloter ce télérupteur. Sans lui, il faut un autre appareil with Netatmo sur ce point, ou renoncer à ce détecteur." }),
   TL5: tl("Dégagement", "E1"), TL6: tl("Escalier", "E1"), TL7: tl("WC", "E2"),
   TL8: tl("Cellier", "E2"), TL9: tl("Façade (rue)", "EEXT"),
@@ -1156,7 +1156,7 @@ const fiche = document.getElementById("fiche");
 /* ---------- Trouver le disjoncteur d'une prise, d'une lumière ou d'un appareil ---------- */
 // [pièce, ce qu'on cherche, circuit, point du télérupteur s'il y en a un]
 const POINTS = [
-  ["Séjour", "Lumière séjour 1 (Hue)", "E1", "Séjour 1"], ["Séjour", "Lumière séjour 2 (Hue)", "E1", "Séjour 2"], ["Séjour", "Lumière séjour 3", "E1", "Séjour 3"],
+  ["Séjour", "Lumière séjour 1 (Hue)", "E1", "Séjour 1"], ["Séjour", "Lumière séjour 2", "E1", "Séjour 2"], ["Séjour", "Lumière séjour 3", "E1", "Séjour 3"],
   ["Séjour", "Prises du séjour (8)", "P1"], ["Séjour", "Prises du meuble TV / home cinéma (8)", "PTV"],
   ["Entrée", "Lumière de l'entrée (détecteur de mouvement)", "E1", "Entrée"], ["Entrée", "Prise de l'entrée", "P2"],
   ["Dégagement et escalier", "Lumière du dégagement", "E1", "Dégagement"], ["Dégagement et escalier", "Lumière de l'escalier (RDC)", "E1", "Escalier"],
