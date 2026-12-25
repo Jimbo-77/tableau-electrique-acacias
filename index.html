@@ -166,12 +166,18 @@ function id(cal, nom, extra = {}) {
     ref: REF["id" + cal], appareil: "DX³-ID 2P, 30 mA, type A, arrivée haute à vis, départ haut automatique vers le peigne"
   }, extra);
 }
+const TL_RETENUS = ["Dégagement", "Escalier", "Palier", "Escalier étage", "Cellier"];
 function tl(point, circuit) {
-  return { kind: "tl", n: 1, nom: "Télérupteur – " + point, type: "Télérupteur connecté with Netatmo 16 A, 1 module (17,8 mm), emplacement réservé", point, circuit,
-    ref: "Legrand 4 121 70 (pas encore acheté)",
+  if (!TL_RETENUS.includes(point)) return { kind: "tl", n: 1, option: true, nom: "Télérupteur – " + point + " (option)", type: "Emplacement libre pour un télérupteur connecté with Netatmo 16 A, 1 module", point, circuit,
+    ref: "Legrand 4 121 70 (non retenu pour l'instant)",
+    infos: [["Sans télérupteur", (circuit === "EEXT" ? "Phase et neutre de la ligne viennent directement du disjoncteur E-EXT" : "Phase et neutre de la ligne vont directement dans les bornes Wago " + circuit) + " : le point est sous tension en permanence"], ["Commande à prévoir", "Lampe connectée, ou autre commande locale à définir"], ["Ajout plus tard", "Poser le module ici et l'intercaler sur la ligne existante"]],
+    usage: `Emplacement gardé pour commander « ${point} » par un télérupteur, si besoin.`,
+    note: "Laisser assez de longueur de fil dans le coffret pour ajouter le module plus tard. Obturer l'emplacement en attendant." };
+  return { kind: "tl", n: 1, nom: "Télérupteur – " + point, type: "Télérupteur connecté with Netatmo 16 A, 1 module (17,8 mm), retenu", point, circuit,
+    ref: "Legrand 4 121 70",
     infos: [["Alimentation", circuit === "EEXT" ? "Directe depuis le disjoncteur E-EXT (second fil sous chaque pôle)" : "Bornes Wago du circuit " + circuit + " (rangée 4)"], ["Borne N", "2 fils : neutre d'alimentation + neutre du point lumineux"], ["Borne L", "1 fil : phase d'alimentation"], ["Borne Load", "1 fil : phase commutée vers le point lumineux"], ["Capacité des bornes", "2 × 2,5 mm² ou 1 × 6 mm² max : N est complète, ne pas y chaîner un autre télérupteur"], ["Terre du point", "Bornier de terre du tableau"], ["Bornes du haut", "C1, C2 : commande par boutons filaires, inutilisées avec les boutons sans fil"], ["Charge max", "16 A ; 650 W en LED, 3 840 W en incandescent"], ["Protection", "Disjoncteur ≤ 16 A en amont (ici 10 A)"], ["Nécessite", "Le Module Control (passerelle), déjà possédé"]],
-    usage: `Emplacement pour un télérupteur connecté qui commandera « ${point} ».`,
-    note: "Si ce point reçoit une lampe connectée, l'emplacement reste libre ou reçoit un shunt. Le télérupteur a un bouton en face avant pour tester depuis le tableau. Un télérupteur connecté 16 A (4 121 70) est déjà en ta possession, à poser sur l’emplacement de ton choix." };
+    usage: `Commande l'éclairage « ${point} ».`,
+    note: "Un des 5 télérupteurs retenus (dégagement, escalier, palier, escalier étage, cellier). Il a un bouton en face avant pour tester depuis le tableau. Un télérupteur connecté 16 A (4 121 70) est déjà en ta possession : 4 à acheter." };
 }
 
 const E = {
@@ -222,7 +228,7 @@ const E = {
   E2: dj(10, "E2 – Éclairage RDC : cuisine, WC, cellier", ["Cuisine 1", "Cuisine 2", "Cuisine 3", "Sous meubles hauts (driver LED)", "WC", "Cellier (détecteur de présence)"], { note: "6 points, sur ID5 : les prises de la cuisine, du WC et du cellier sont sur ID1 et ID2, un défaut ne plonge pas la cuisine dans le noir. Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
   E3: dj(10, "E3 – Éclairage étage : chambre, bureau, palier, escalier, salle d'eau", ["Chambre 01", "Bureau", "Palier", "Escalier (étage)", "Salle d'eau"], { note: "5 points, sur ID1 : les prises de l'étage sont sur ID5. Chambre et bureau prévus en Hue. Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
   VR: dj(16, "VR – Volets roulants", ["Volets roulants électriques"]),
-  VMC: dj(2, "VMC – Ventilation", ["VMC (caisson dans les combles)"], { note: "Circuit dédié, calibre 2 A : calibre usuel d'une VMC. À vérifier dans la notice du modèle retenu (certaines VMC double flux demandent plus)." }),
+  VMC: dj(2, "VMC – Ventilation", ["VMC (caisson dans les combles)"], { note: "Alimentation directe et permanente depuis le disjoncteur : jamais de télérupteur sur ce circuit. Circuit dédié, calibre 2 A : calibre usuel d'une VMC. À vérifier dans la notice du modèle retenu (certaines VMC double flux demandent plus)." }),
   TDC: dj(32, "TD-C – Départ vers les combles (en attente)", [], { direct: true, ref: "Legrand 4 067 77", appareil: "DNX³ 1P+N, courbe C, bornes à vis en arrivée et en sortie",
     section: "6 mm² (câble R2V si passage apparent)", usage: "Alimente la ligne en attente vers les combles. Protège la liaison contre les surcharges et les courts-circuits. L'installation des combles sera définie plus tard.", avalDirect: ["ARRC"],
     note: "Pas de différentiel 30 mA en amont : les 30 mA seront dans le futur tableau des combles (deux 30 mA en série ne sont pas sélectifs). Tant que les combles ne sont pas équipés, laisser ce disjoncteur ouvert et repéré. Alimenté directement par le répartiteur (d'où les bornes à vis)." }),
@@ -237,23 +243,24 @@ const E = {
 
   /* ---------- Coffret 1 rangée : télérupteurs ---------- */
   TL1: tl("Séjour 1", "E1"), TL2: tl("Séjour 2", "E1"), TL3: tl("Séjour 3", "E1"),
-  TL4: Object.assign(tl("Entrée", "E1"), { usage: "Emplacement pour un télérupteur connecté qui commandera « Entrée ». Il est piloté par le détecteur de mouvement sans fil Legrand 0 648 75 (2 piles AA, portée 2 à 8 m, 140°, temporisation 15 s à 15 min, seuil 5 à 1 000 lux), en plus du bouton sans fil de l'entrée. Appairage via le Module Control." }), TL5: tl("Dégagement", "E1"), TL6: tl("Escalier", "E1"), TL7: tl("WC", "E2"),
+  TL4: Object.assign(tl("Entrée", "E1"), { note: "Le détecteur de mouvement sans fil Legrand 0 648 75 prévu dans l'entrée devait piloter ce télérupteur. Sans lui, il faut un autre appareil with Netatmo sur ce point, ou renoncer à ce détecteur." }),
+  TL5: tl("Dégagement", "E1"), TL6: tl("Escalier", "E1"), TL7: tl("WC", "E2"),
   TL8: tl("Cellier", "E2"), TL9: tl("Façade (rue)", "EEXT"),
   TL11: tl("Cuisine 1", "E2"), TL12: tl("Cuisine 2", "E2"), TL13: tl("Cuisine 3", "E2"),
   TL14: tl("Chambre 01", "E3"), TL15: tl("Bureau", "E3"),
   TL16: tl("Palier", "E3"), TL17: tl("Escalier étage", "E3"), TL18: tl("Salle d'eau", "E3"),
 
   WAGO_E1: { kind: "wago", n: 1, amont: "E1", nom: "Bornes Wago du circuit E1", type: "2 bornes de connexion 8 entrées (neutre en haut, phase en bas) empilées sur un adaptateur clipsé sur le rail, rangée 4",
-    ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E1 (1,5 mm² rigide)"], ["Départs", "Phase et neutre des 6 télérupteurs : séjour 1, 2, 3, entrée, dégagement, escalier"]],
-    usage: "Répartit un seul disjoncteur 10 A vers plusieurs télérupteurs, à la place d'un disjoncteur par paire de points.",
+    ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E1 (1,5 mm² rigide)"], ["Départs", "Phase et neutre de 2 télérupteurs (dégagement, escalier) et 4 lignes directes (séjour 1, 2, 3, entrée)"]],
+    usage: "Répartit un seul disjoncteur 10 A vers plusieurs points, avec ou sans télérupteur, à la place d'un disjoncteur par paire de points.",
     note: "Adaptateur 2273-500 clipsé sur le rail de la rangée 4, à côté du disjoncteur E2 (≈ 1 module). Repérées E1. Ne jamais y raccorder le neutre d'un autre circuit." },
   WAGO_E2: { kind: "wago", n: 1, amont: "E2", nom: "Bornes Wago du circuit E2", type: "2 bornes de connexion 8 entrées (neutre en haut, phase en bas) empilées sur un adaptateur clipsé sur le rail, rangée 4",
-    ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E2 (1,5 mm² rigide)"], ["Départs", "Phase et neutre des 6 télérupteurs : cuisine 1, 2, 3, sous meubles hauts, WC, cellier"]],
-    usage: "Répartit un seul disjoncteur 10 A vers plusieurs télérupteurs.",
+    ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E2 (1,5 mm² rigide)"], ["Départs", "Phase et neutre de 1 télérupteur (cellier) et 5 lignes directes (cuisine 1, 2, 3, sous meubles hauts, WC)"]],
+    usage: "Répartit un seul disjoncteur 10 A vers plusieurs points, avec ou sans télérupteur.",
     note: "Adaptateur 2273-500 clipsé sur le rail de la rangée 4. Repérées E2. Ne jamais y raccorder le neutre d'un autre circuit." },
   WAGO_E3: { kind: "wago", n: 1, amont: "E3", nom: "Bornes Wago du circuit E3", type: "2 bornes de connexion 8 entrées (neutre en haut, phase en bas) empilées sur un adaptateur clipsé sur le rail, rangée 4",
-    ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E3 (1,5 mm² rigide)"], ["Départs", "Phase et neutre des 5 télérupteurs : chambre 01, bureau, palier, escalier étage, salle d'eau"]],
-    usage: "Répartit un seul disjoncteur 10 A vers plusieurs télérupteurs.",
+    ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E3 (1,5 mm² rigide)"], ["Départs", "Phase et neutre de 2 télérupteurs (palier, escalier étage) et 3 lignes directes (chambre 01, bureau, salle d'eau)"]],
+    usage: "Répartit un seul disjoncteur 10 A vers plusieurs points, avec ou sans télérupteur.",
     note: "Adaptateur 2273-500 clipsé sur le rail de la rangée 4 ; le disjoncteur E3 (rangée 2) y descend par la droite du tableau. Repérées E3. Ne jamais y raccorder le neutre d'un autre circuit." },
 
   /* ---------- Matériel connecté déjà possédé ---------- */
@@ -273,7 +280,7 @@ const E = {
     usage: "Différentiel 30 mA réservé à l'extérieur. Un défaut dehors (humidité) ne coupe que l'extérieur : frigo, réseau et domotique restent alimentés.",
     note: "Obligatoire dès qu'un circuit alimente du matériel non fixé au bâtiment (chalet, bornes ou spots de jardin, prise sur potelet). 63 A pour encaisser le futur départ du chalet." }),
   EEXT: dj(10, "E-EXT – Éclairage extérieur", ["Éclairage façade (côté rue)", "Éclairage côté jardin"],
-    { infos: [["Sortie, fil 1", "Contacteur connecté de l'éclairage du jardin (rangée 3)"], ["Sortie, fil 2", "Télérupteur connecté de la façade (coffret des télérupteurs)"], ["Bornes de sortie", "0,75 à 4 mm², fil rigide ou souple sans embout, dénudage 12 mm. 2 entrées par pôle (vérifié sur l'appareil) : un seul fil par entrée"]], note: "Aucune ligne ne part directement du disjoncteur vers un luminaire : tout passe par le contacteur ou le télérupteur. Luminaires IP44 au minimum. Une boîte en attente côté jardin permet d'ajouter des spots plus tard." }),
+    { infos: [["Sortie, fil 1", "Contacteur connecté de l'éclairage du jardin (rangée 3)"], ["Sortie, fil 2", "Ligne de la façade, directe et sous tension permanente (télérupteur en option : commande à prévoir)"], ["Bornes de sortie", "0,75 à 4 mm², fil rigide ou souple sans embout, dénudage 12 mm. 2 entrées par pôle (vérifié sur l'appareil) : un seul fil par entrée"]], note: "Le jardin passe par le contacteur ; la façade part directement du disjoncteur tant que son télérupteur n'est pas posé. Luminaires IP44 au minimum. Une boîte en attente côté jardin permet d'ajouter des spots plus tard." }),
   PEXT: dj(16, "P-EXT – Prise extérieure", ["Prise étanche Plexo IP55 (0 697 31) en façade"],
     { section: "2,5 mm² (préfilé 3G2,5 sous gaine Ø 20)", note: "2,5 mm² pour les outils de jardin sur rallonge. Ajouter une prise par point souhaité (8 maximum sur le circuit)." }),
   CHALET: dj(32, "CHALET – Départ chalet (option)", ["Futur chalet : petit tableau sur place"], {
@@ -303,7 +310,7 @@ const E = {
   GTL_TL: { kind: "gtl", nom: "Coffret des télérupteurs (1 rangée)", type: "Coffret Drivia 18, 250 × 355 mm",
     ref: "Legrand 4 012 21", aval: ["TL1"],
     infos: [["Position", "Bas à 650 mm, haut à 900 mm"]],
-    usage: "18 télérupteurs connectés, juste sous le tableau, jumelé avec lui (Drivia easy).",
+    usage: "5 télérupteurs connectés retenus et 13 emplacements en option, juste sous le tableau, jumelé avec lui (Drivia easy).",
     note: "Manettes à ≈ 0,78 m : un peu bas, sans gêne pour des télérupteurs qu'on ne manœuvre presque jamais (bouton de test en face avant)." },
   GTL_TERRE: { kind: "gtl", nom: "Terre : barrette de coupure", type: "En pied de GTL", ref: "Legrand 0 984 47",
     aval: ["BARR"], infos: [["Position", "100 à 200 mm du sol"], ["Arrivée", "Câble de terre des piquets, entré sous fourreau"], ["Départ", "16 mm² isolé vers le bornier de terre du tableau (borne principale de terre)"]],
@@ -331,7 +338,7 @@ const E = {
   GTL2_TL: { kind: "gtl", nom: "Coffret des télérupteurs (1 rangée)", type: "Coffret Drivia 18, 250 × 355 mm",
     ref: "Legrand 4 012 21", aval: ["TL1"],
     infos: [["Position", "Bas à 550 mm, haut à 800 mm"], ["Manettes", "≈ 0,68 m"]],
-    usage: "18 télérupteurs connectés, sous le panneau Enedis.",
+    usage: "5 télérupteurs connectés retenus et 13 emplacements en option, sous le panneau Enedis.",
     note: "Plus éloigné du tableau qu'en proposition 1 : les liaisons Wago → télérupteurs passent derrière le panneau Enedis, dans la goulotte (≈ 40 cm de plus). Sous 0,90 m, ajouter la porte Drivia du coffret par précaution, comme le prévoit la norme pour les appareils de protection (référence à confirmer)." },
   GTL2_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 13 basique, 250 × 250 × 103,5 mm, 6 RJ45 grade 3 TV",
     ref: "Legrand 4 132 10 + porte blanche 4 013 31",
@@ -346,7 +353,7 @@ const E = {
   GTL3_TL: { kind: "gtl", nom: "Coffret des télérupteurs (1 rangée, en haut)", type: "Coffret Drivia 18, 250 × 355 mm",
     ref: "Legrand 4 012 21", aval: ["TL1"],
     infos: [["Position", "Bas à 1 750 mm, haut à 2 000 mm"], ["Manettes", "≈ 1,87 m"], ["Norme", "La plage 0,90 – 1,80 m vise les organes de manœuvre des appareils de protection ; les télérupteurs n'en sont pas. À faire valider par l'électricien ou le Consuel"]],
-    usage: "18 télérupteurs connectés, au-dessus du tableau. Les départs d'éclairage, surtout ceux de l'étage, sortent directement par le haut de la GTL.",
+    usage: "5 télérupteurs connectés retenus et 13 emplacements en option, au-dessus du tableau. Les départs d'éclairage, surtout ceux de l'étage, sortent directement par le haut de la GTL.",
     note: "Hors de portée sans escabeau : sans gêne au quotidien (pilotage par Netatmo et boutons sans fil), moins pratique pour le bouton de test ou un réappairage. Environ 50 cm de goulotte libre au-dessus pour les courbures." },
   BT: { kind: "terre", nom: "Bornier de terre du tableau principal (borne principale de terre)", type: "Borniers de répartition verts isolés IP2X, 26 + 16 départs",
     ref: "Legrand 4 048 39 + 0 048 35 (si non fournis avec le coffret)",
@@ -371,14 +378,14 @@ const LABEL = { PTV: "P-TV", EC1: "E-C1", EC2: "E-C2", MCTRL: "Module Control", 
 const PANELS = {
   principal: {
     titre: "Tableau principal",
-    resume: "Drivia 18, 4 rangées de 18 modules (4 012 24) + coffret d'une rangée pour les télérupteurs (4 012 21). Les 3 disjoncteurs d'éclairage (E1, E2, E3) sont sur les rangées 4 et 2, au plus près du coffret des télérupteurs juste en dessous, des bornes Wago, sur le rail de la rangée 4, répartissant chaque circuit vers ses télérupteurs.",
+    resume: "Drivia 18, 4 rangées de 18 modules (4 012 24) + coffret d'une rangée pour les télérupteurs (4 012 21). Les 3 disjoncteurs d'éclairage (E1, E2, E3) sont sur les rangées 4 et 2, au plus près du coffret des télérupteurs juste en dessous, des bornes Wago, sur le rail de la rangée 4, répartissant chaque circuit vers ses points. 5 télérupteurs retenus (dégagement, escalier, palier, escalier étage, cellier) ; les 13 autres emplacements sont en option, leurs lignes sont directes.",
     source: "AGCP", modules: 18,
     rows: [
       { label: "Rangée 1", items: ["ID2", "P3", "S1", "S2", "S3", "S4", "S5", "PTV", "ID4", "T1", "PAC1", "PAC2"] },
       { label: "Rangée 2 · éclairage étage (E3)", items: ["ID1", "P1", "P2", "P4", "VDI", "E3", "MCTRL"] },
       { label: "Rangée 3 · répartiteur, départs directs et extérieur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
       { label: "Rangée 4 · éclairage RDC (E1, E2), au plus près des télérupteurs", items: ["ID3", "E1", "VR", "VMC", "ID5", "P5", "P6", "P7", "SS", "E2", "WAGO_E1", "WAGO_E2", "WAGO_E3"] },
-      { label: "Coffret 1 rangée · télérupteurs connectés", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL11","TL12","TL13","TL19","TL7","TL8","TL14","TL15","TL16","TL17","TL18","TL9"] }
+      { label: "Coffret 1 rangée · 5 télérupteurs retenus, 13 emplacements en option", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL11","TL12","TL13","TL19","TL7","TL8","TL14","TL15","TL16","TL17","TL18","TL9"] }
     ]
   },
   gtl: {
@@ -510,7 +517,16 @@ function dessinerModule(k, x, top) {
   const g = hitGroup(k);
   if (m.kind === "tl") {
     const pt = polesTL(x), yb = top + H - 14;
-    el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "#fbfaf7", stroke: "#8f8c83", "stroke-dasharray": "4 3" }, g);
+    if (m.option) {
+      el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "#c9c7c0", stroke: "#6b6a64", "stroke-dasharray": "4 3" }, g);
+      el("text", { x: cx, y: top + 14, "text-anchor": "middle", "font-size": 8.5, fill: "#55534d" }, g, "option");
+      el("text", { "text-anchor": "middle", "font-size": 9.5, fill: "#3a3936", transform: `translate(${cx + 3.5},${top + 68}) rotate(-90)` }, g, m.point);
+      const go = fil("DEP-" + k, PANEL_OF[k], "Ligne directe : " + m.point, "1,5 mm²", k, null, {
+        type: "Ligne du point lumineux, sans télérupteur", infos: [["Section", "1,5 mm²"], ["Conducteur", "Gaine ICTA préfilée 3G1,5 (Ø 16)"], ["Tension", "Permanente : commande par lampe connectée ou autre commande à définir"], ["Raccordement", m.circuit === "EEXT" ? "Disjoncteur E-EXT" : "Bornes Wago " + m.circuit]] });
+      el("rect", { x: cx - 11, y: yb - 20, width: 22, height: 22, rx: 7, fill: "#9a9890", opacity: .85 }, go);
+      return;
+    }
+    el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "#fbfaf7", stroke: "#6b4f9e", "stroke-width": 1.6 }, g);
     // bornes du haut C1, C2 (commande filaire) : inutilisées avec des boutons sans fil
     [x + 10, x + 24].forEach((bx, i) => { el("rect", { x: bx - 4, y: top + 4, width: 8, height: 8, rx: 2, fill: "#e2e0d9", stroke: "#a9a69c" }, g); });
     el("text", { x: cx, y: top + 22, "text-anchor": "middle", "font-size": 6.5, fill: "#9a9890" }, g, "C1 C2");
@@ -649,9 +665,9 @@ function cablerWago(pos, P) {
       const xsT = tls.map(t => polesTL(pos[t].x)[pol]);
       let d = `M${xs} ${yw}V${ydesc}H${xc}V${ybus}H${Math.min(...xsT)}`;
       xsT.forEach(xt => { d += `M${xt} ${ybus}V${ytl}`; });
-      const gf = fil(`FIL-W-${c}-TL-${pol}`, "principal", `${pol === "N" ? "Neutres" : "Phases"} des télérupteurs du circuit ${LABEL[c] || c}`, "1,5 mm²", w, null, {
-        type: direct ? "Second fil sous la borne " + pol + " du disjoncteur (le premier va au contacteur), jusqu'à la borne " + pol + " du bas du télérupteur" : "Un fil par télérupteur, de la borne Wago à la borne " + pol + " du bas du télérupteur", aval: tls,
-        infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5") + (pol === "N" ? ", bleu" : ", rouge")], ["Nombre de fils", `${tls.length} (un par télérupteur), dessinés en nappe`], ["Borne du télérupteur", `${pol}, en bas (2 × 2,5 mm² ou 1 × 6 mm² max)`]] });
+      const gf = fil(`FIL-W-${c}-TL-${pol}`, "principal", `${pol === "N" ? "Neutres" : "Phases"} des points du circuit ${LABEL[c] || c}`, "1,5 mm²", w, null, {
+        type: direct ? "Second fil sous la borne " + pol + " du disjoncteur (le premier va au contacteur), vers la ligne de la façade" : "Un fil par point : vers la borne " + pol + " du télérupteur s'il est posé, sinon directement vers la ligne du point", aval: tls,
+        infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5") + (pol === "N" ? ", bleu" : ", rouge")], ["Nombre de fils", `${tls.length} (un par point), dessinés en nappe`], ["Borne du télérupteur", `${pol}, en bas (2 × 2,5 mm² ou 1 × 6 mm² max)`]] });
       trace(gf, d, col, 1.8);
       xsT.forEach(xt => el("circle", { cx: xt, cy: ybus, r: 1.8, fill: col }, gf));
     });
@@ -1182,7 +1198,7 @@ function trouverPoint(i) {
   const id = differentielDe(c);
   const calibre = (dj.nom.match(/^\S+/) || [""])[0];
   const etapes = [];
-  if (tl) etapes.push(["Télérupteur", tl, "Coffret des télérupteurs"]);
+  if (tl) etapes.push(E[tl].option ? ["Télérupteur en option", tl, "Non posé : ligne directe, sous tension permanente"] : ["Télérupteur", tl, "Coffret des télérupteurs"]);
   if (relais) etapes.push(["Contacteur", relais, "Rangée " + rangeeDe(relais)]);
   if (wago) etapes.push(["Bornes Wago", wago, "Rangée 4, à côté de E2"]);
   etapes.push(["Disjoncteur", c, (dj.cal ? dj.cal + " A · " : "") + "rangée " + rangeeDe(c), true]);
@@ -1274,7 +1290,7 @@ function afficher(k) {
   if (m.amont) html += `<h4>${m.kind === "tl" ? "Circuit commandé" : m.kind === "fil" ? "Départ" : "Alimenté par"}</h4>${chips([m.amont])}`;
   if (m.aval && m.aval.length) html += `<h4>${m.kind === "fil" ? "Arrivée" : "Alimente"}</h4>${chips(m.aval)}`;
   if (m.kind === "id" && m.aval && E[m.aval[0]] && E[m.aval[0]].aval) html += `<h4>Circuits protégés</h4>${chips(E[m.aval[0]].aval)}`;
-  if (m.tls) html += `<h4>Télérupteurs réservés</h4>${chips(m.tls)}`;
+  if (m.tls) html += `<h4>Télérupteurs (retenus et en option)</h4>${chips(m.tls)}`;
   if (m.note) html += `<div class="note">${esc(m.note)}</div>`;
   fiche.innerHTML = html;
   fiche.querySelectorAll("[data-go]").forEach(c => c.addEventListener("click", () => afficher(c.dataset.go)));
