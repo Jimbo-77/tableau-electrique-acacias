@@ -235,7 +235,7 @@ const E = {
   DJVE: dj(20, "VE – Borne de recharge", ["Borne Green'up Home 3,7 kW (0 570 03) : prise Type 2 + prise renforcée"], {
     direct: true, ref: "Legrand 4 067 75 (fourni avec la borne 0 570 03)", appareil: "DNX³ 1P+N 20 A courbe C, bornes à vis en arrivée et en sortie, 1 module",
     section: "10 mm² (prêt pour 7,4 kW, avec alors un disjoncteur 40 A et une autre borne)",
-    infos: [["Repère sur le schéma Legrand", "Q2"], ["Intégré à la borne", "Q1 : interrupteur différentiel 4 115 54 (bornes 1 × 10 mm² max) ; KM1 : bobine à émission 4 062 76, commandée par C1 / C2 ; détection 6 mA DC"], ["Réglage de la borne", "16 A en usine, non modifiable"], ["Réseau", "RJ45 depuis le tableau de communication (catégorie 5 F/UTP minimum, 100 m max), dans une gaine séparée de la ligne 10 mm². Le Wi-Fi 2,4 GHz reste en secours"], ["Délestage", "Par le délesteur connecté 4 121 72 (rangée 2)"]],
+    infos: [["Emplacement", "Dehors, sur le mur droit de la maison (vu de la rue), au niveau du cellier"], ["Trajet", "Environ 13 m depuis la GTL : plafond de l'entrée et de l'escalier, puis traversée du mur (à métrer)"], ["Fixation", "Mur isolé par l'extérieur sur le plan de l'architecte : prévoir un support fixé dans la maçonnerie, pas dans l'isolant"], ["Repère sur le schéma Legrand", "Q2"], ["Intégré à la borne", "Q1 : interrupteur différentiel 4 115 54 (bornes 1 × 10 mm² max) ; KM1 : bobine à émission 4 062 76, commandée par C1 / C2 ; détection 6 mA DC"], ["Réglage de la borne", "16 A en usine, non modifiable"], ["Réseau", "RJ45 depuis le tableau de communication (catégorie 5 F/UTP minimum, 100 m max), dans une gaine séparée de la ligne 10 mm². Le Wi-Fi 2,4 GHz reste en secours"], ["Délestage", "Par le délesteur connecté 4 121 72 (rangée 2)"]],
     usage: "Seul appareil de la borne à installer au tableau : il protège la ligne contre les surcharges et les courts-circuits.",
     note: "Pas de différentiel 30 mA au tableau : il est dans la borne (guide installateur Legrand PRT224003). Placé en rangée 3 avec TD-C, à côté du répartiteur qui les alimente directement : ses bornes à vis reçoivent le fil souple 10 mm². Schéma de raccordement Legrand LE14647AA/08." }),
 
@@ -1182,7 +1182,7 @@ const POINTS = [
   ["Palier et escalier (étage)", "Lumière du palier", "E3", "Palier"], ["Palier et escalier (étage)", "Lumière de l'escalier (étage)", "E3", "Escalier étage"], ["Palier et escalier (étage)", "Prises du palier (2)", "P7"],
   ["Salle d'eau", "Lumière de la salle d'eau", "E3", "Salle d'eau"], ["Salle d'eau", "Prises de la salle d'eau (2)", "P7"], ["Salle d'eau", "Sèche-serviettes", "SS"],
   ["Extérieur", "Éclairage façade (rue)", "EEXT", "Façade (rue)"], ["Extérieur", "Éclairage côté jardin", "EEXT", null, "CT20"], ["Extérieur", "Prise extérieure", "PEXT"],
-  ["Extérieur", "Pompe à chaleur, unité extérieure", "PAC1"], ["Extérieur", "Borne de recharge", "DJVE"], ["Extérieur", "Chalet (option)", "CHALET"],
+  ["Extérieur", "Pompe à chaleur, unité extérieure", "PAC1"], ["Extérieur", "Borne de recharge (mur droit, niveau cellier)", "DJVE"], ["Extérieur", "Chalet (option)", "CHALET"],
   ["GTL et réseau", "Baie réseau (JimCore, switch, NAS, NUC, antenne)", "VDI"], ["GTL et réseau", "Module Control (passerelle)", "VDI"],
   ["Toute la maison", "Volets roulants", "VR"], ["Toute la maison", "VMC", "VMC"], ["Combles", "Arrivée en attente des combles", "TDC"],
 ];
