@@ -199,7 +199,7 @@ const E = {
   P1: dj(16, "P1 – Prises séjour", ["8 prises du séjour"]),
   P2: dj(16, "P2 – Prises entrée, WC, cellier", ["Prises de l'entrée, du WC et du cellier"]),
   P4: dj(16, "P4 – Frigo et hotte", ["Réfrigérateur", "Hotte"]),
-  VDI: dj(16, "VDI – Baie réseau et domotique", ["6 prises dans la baie réseau (JimCore, switch, NAS, NUC, alimentation de l'antenne TV/DAB+, réserve)", "Module Control (passerelle Netatmo) au tableau"], { note: "16 A en 1,5 mm² : 8 prises au plus, 6 prévues." }),
+  VDI: dj(16, "VDI – Baie réseau et domotique", ["6 prises dans la baie réseau (JimCore, switch, NAS, NUC, alimentation de l'antenne TV/DAB+, réserve)", "Module Control (passerelle Netatmo) et délesteur connecté au tableau"], { note: "16 A en 1,5 mm² : 8 prises au plus, 6 prévues." }),
   ID5: id(40, "ID5 – Prises étage et éclairage cuisine, WC, cellier"),
   P5: dj(16, "P5 – Prises chambre 01", ["5 prises de la chambre 01"]),
   P6: dj(16, "P6 – Prises bureau", ["6 prises du bureau"]),
@@ -235,7 +235,7 @@ const E = {
   DJVE: dj(20, "VE – Borne de recharge", ["Borne Green'up Home 3,7 kW (0 570 03) : prise Type 2 + prise renforcée"], {
     direct: true, ref: "Legrand 4 067 75 (fourni avec la borne 0 570 03)", appareil: "DNX³ 1P+N 20 A courbe C, bornes à vis en arrivée et en sortie, 1 module",
     section: "10 mm² (prêt pour 7,4 kW, avec alors un disjoncteur 40 A et une autre borne)",
-    infos: [["Repère sur le schéma Legrand", "Q2"], ["Intégré à la borne", "Q1 : interrupteur différentiel 4 115 54 (bornes 1 × 10 mm² max) ; KM1 : bobine à émission 4 062 76, commandée par C1 / C2 ; détection 6 mA DC"], ["Réglage de la borne", "16 A en usine, non modifiable"]],
+    infos: [["Repère sur le schéma Legrand", "Q2"], ["Intégré à la borne", "Q1 : interrupteur différentiel 4 115 54 (bornes 1 × 10 mm² max) ; KM1 : bobine à émission 4 062 76, commandée par C1 / C2 ; détection 6 mA DC"], ["Réglage de la borne", "16 A en usine, non modifiable"], ["Réseau", "RJ45 depuis le tableau de communication (catégorie 5 F/UTP minimum, 100 m max), dans une gaine séparée de la ligne 10 mm². Le Wi-Fi 2,4 GHz reste en secours"], ["Délestage", "Par le délesteur connecté 4 121 72 (rangée 2)"]],
     usage: "Seul appareil de la borne à installer au tableau : il protège la ligne contre les surcharges et les courts-circuits.",
     note: "Pas de différentiel 30 mA au tableau : il est dans la borne (guide installateur Legrand PRT224003). Placé en rangée 3 avec TD-C, à côté du répartiteur qui les alimente directement : ses bornes à vis reçoivent le fil souple 10 mm². Schéma de raccordement Legrand LE14647AA/08." }),
 
@@ -265,10 +265,15 @@ const E = {
 
   /* ---------- Matériel connecté déjà possédé ---------- */
   MCTRL: { kind: "gw", n: 2.5, rating: ["CTRL", "Wi-Fi"], nom: "Module Control – Passerelle Drivia with Netatmo", type: "Passerelle modulaire Wi-Fi ⇄ radio",
-    ref: "Legrand 4 121 81 (déjà possédé)", feed: "VDI",
-    infos: [["Consommation", "2 W maximum"], ["Raccordement", "Bornes à vis"], ["Réseau", "Wi-Fi 2,4 GHz"]],
+    ref: "Legrand 4 121 81 (déjà possédé)", feed: "DELEST",
+    infos: [["Consommation", "2 W maximum"], ["Raccordement", "Bornes à vis, L et N repris sur le délesteur voisin (circuit VDI)"], ["Réseau", "Wi-Fi 2,4 GHz"]],
     usage: "Relie les télérupteurs, le contacteur et les commandes sans fil « with Netatmo » à l'App Home + Control (et à HomeKit).",
     note: "Déjà en ta possession : rien à acheter. Placé à côté du circuit VDI qui l'alimente, près du coffret réseau. Le Wi-Fi doit bien couvrir la GTL." },
+  DELEST: { kind: "gw", n: 1, rating: ["DÉL.", "80A"], nom: "Délesteur connecté – Mesure du total et délestage", type: "Délesteur connecté Drivia with Netatmo, livré avec un tore de mesure 80 A, 1 module",
+    ref: "Legrand 4 121 72", feed: "VDI",
+    infos: [["Alimentation", "L et N en 1,5 mm² depuis le disjoncteur VDI (C16) : la notice demande une protection de C2 à C16"], ["Bornes", "2 × 1,5 mm² max par borne : arrivée VDI + reprise vers le Module Control"], ["Tore de mesure", "Sur la phase 16 mm² d'arrivée, entre le disjoncteur Enedis et le répartiteur (rangée 3). Câble du tore : 800 mm. Respecter le sens de la flèche"], ["Mesure", "Puissance et consommation totales de la maison dans l'App Home + Control"], ["Délestage", "Borne de recharge en priorité ; seuls les appareils connectés peuvent être délestés, pas la PAC ni la plaque"], ["Notice", "Legrand LE12747AC et F03109FR-09"]],
+    usage: "Mesure la consommation totale et coupe la recharge de la voiture avant que le disjoncteur Enedis ne déclenche.",
+    note: "Ne pas ajouter d'écocompteur : le délestage de la borne exige son absence (guide Legrand PRT224003). Ne pas activer en plus la modulation par le Linky dans la borne : un seul mode de gestion à la fois." },
   CT20: { kind: "ct", n: 1, rating: ["CT", "20A"], nom: "Contacteur connecté 20 A – Éclairage jardin", type: "Contacteur connecté multifonction silencieux 1P 20 AX",
     ref: "Legrand 4 121 71 (déjà possédé)", feed: "EEXT",
     infos: [["Alimentation", "L et N depuis le disjoncteur E-EXT (premier fil sous chaque pôle)"], ["Départ jardin", "Phase commutée sur Load ; neutre du jardin en second fil sous la borne N ; terre au bornier de terre"], ["Bornes de commande", "C1 / C2 non utilisées (commande par l'App et la programmation)"], ["Sections", "N, L, Load : 2 × 2,5 mm² ou 1 × 6 mm² max ; commande : 2 × 1,5 mm² ou 1 × 2,5 mm² max"], ["Serrage", "1 N·m conseillé, dénudage 9 mm"], ["Notice", "Legrand F03037FR-08"]],
@@ -317,7 +322,7 @@ const E = {
     usage: "Accessible sans démonter les coffrets, pour la mesure de la terre." },
   GTL_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 13 basique, 250 × 250 × 103,5 mm, 6 RJ45 grade 3 TV",
     ref: "Legrand 4 132 10 + porte blanche 4 013 31",
-    infos: [["Position", "Bas à 375 mm, haut à 625 mm"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces) + 1 vers le local de la PAC, 1 de réserve"], ["PAC", "Prise RJ45 au local PAC pour la connexion filaire de la Vitocal 250-A (extension LAN Viessmann 7984901, en option ; le Wi-Fi intégré suffit sinon)"]],
+    infos: [["Position", "Bas à 375 mm, haut à 625 mm"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces) + 1 vers le local de la PAC + 1 vers la borne de recharge : les 6 RJ45 sont utilisées"], ["PAC", "Prise RJ45 au local PAC pour la connexion filaire de la Vitocal 250-A (extension LAN Viessmann 7984901, en option ; le Wi-Fi intégré suffit sinon)"]],
     usage: "Le minimum exigé par la norme en rénovation totale. Ton réseau en fibre LC et ton matériel sont dans la baie à côté.",
     note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière." },
   GTL_BAIE: { kind: "gtl", nom: "Baie réseau 10 pouces (à côté de la GTL)", type: "Baie murale 10 pouces, 9U environ, profondeur 300 mm ou plus, ventilée",
@@ -342,7 +347,7 @@ const E = {
     note: "Plus éloigné du tableau qu'en proposition 1 : les liaisons Wago → télérupteurs passent derrière le panneau Enedis, dans la goulotte (≈ 40 cm de plus). Sous 0,90 m, ajouter la porte Drivia du coffret par précaution, comme le prévoit la norme pour les appareils de protection (référence à confirmer)." },
   GTL2_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 13 basique, 250 × 250 × 103,5 mm, 6 RJ45 grade 3 TV",
     ref: "Legrand 4 132 10 + porte blanche 4 013 31",
-    infos: [["Position", "Bas à 275 mm, haut à 525 mm"], ["Arrivée", "Fibre opérateur (DTIo)"], ["Départs", "4 RJ45 vers les pièces + 1 vers le local de la PAC, 1 de réserve"]],
+    infos: [["Position", "Bas à 275 mm, haut à 525 mm"], ["Arrivée", "Fibre opérateur (DTIo)"], ["Départs", "4 RJ45 vers les pièces + 1 vers le local de la PAC + 1 vers la borne : les 6 RJ45 sont utilisées"]],
     usage: "Identique à la proposition 1, descendu de 10 cm.",
     note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière." },
   GTL3_TAB: { kind: "gtl", nom: "Tableau principal (4 rangées)", type: "Coffret Drivia 18, 625 × 355 mm",
@@ -372,7 +377,7 @@ const E = {
 };
 
 // Libellé court affiché sur l'étiquette de chaque appareil
-const LABEL = { PTV: "P-TV", EC1: "E-C1", EC2: "E-C2", MCTRL: "Module Control", CT20: "CT 20 A", IDEXT: "ID-EXT", EEXT: "E-EXT", PEXT: "P-EXT", CHALET: "CHAL.", PAC1: "PAC-1", PAC2: "PAC-2", TDC: "TD-C", DJVE: "VE",
+const LABEL = { PTV: "P-TV", EC1: "E-C1", EC2: "E-C2", MCTRL: "Module Control", DELEST: "DÉLEST", CT20: "CT 20 A", IDEXT: "ID-EXT", EEXT: "E-EXT", PEXT: "P-EXT", CHALET: "CHAL.", PAC1: "PAC-1", PAC2: "PAC-2", TDC: "TD-C", DJVE: "VE",
   IDC1: "ID-C1", IDC2: "ID-C2", EC: "E-C", PC1: "P-C1", PC2: "P-C2", PSB: "P-SB", SSC: "SS-C" };
 
 const PANELS = {
@@ -382,7 +387,7 @@ const PANELS = {
     source: "AGCP", modules: 18,
     rows: [
       { label: "Rangée 1", items: ["ID2", "P3", "S1", "S2", "S3", "S4", "S5", "PTV", "ID4", "T1", "PAC1", "PAC2"] },
-      { label: "Rangée 2 · éclairage étage (E3)", items: ["ID1", "P1", "P2", "P4", "VDI", "E3", "MCTRL"] },
+      { label: "Rangée 2 · éclairage étage (E3)", items: ["ID1", "P1", "P2", "P4", "VDI", "E3", "DELEST", "MCTRL"] },
       { label: "Rangée 3 · répartiteur, départs directs et extérieur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
       { label: "Rangée 4 · éclairage RDC (E1, E2), au plus près des télérupteurs", items: ["ID3", "E1", "VR", "VMC", "ID5", "P5", "P6", "P7", "SS", "E2", "WAGO_E1", "WAGO_E2", "WAGO_E3"] },
       { label: "Coffret 1 rangée · 14 télérupteurs retenus, 4 emplacements en option", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL11","TL12","TL13","TL19","TL7","TL8","TL14","TL15","TL16","TL17","TL18","TL9"] }
@@ -984,13 +989,18 @@ function dessiner(pk) {
 
   // Petites alimentations repiquées en sortie d'un disjoncteur (bornes du bas -> bornes du bas)
   const parRangeeFeed = {};
+  if (pos.REPART && pos.DELEST) { // tore de mesure du délesteur sur la phase d'arrivée
+    const tx = pos.REPART.x + 48, ty = pos.REPART.top - 8, gt = hitGroup("DELEST");
+    el("rect", { x: tx - 11, y: ty - 6, width: 22, height: 12, rx: 5, fill: "#2f3338", stroke: "#e0a21b", "stroke-width": 1.8 }, gt);
+    el("text", { x: tx + 16, y: ty + 3.5, "font-size": 9, class: "gtl-ink" }, gt, "tore du délesteur");
+  }
   P.rows.flatMap(r => r.items).filter(k => E[k].feed && pos[E[k].feed]).forEach(k => {
     const src = pos[E[k].feed], dst = pos[k], ps = poles(src.x, src.n), pd = poles(dst.x, dst.n);
     const j = parRangeeFeed[dst.top] = (parRangeeFeed[dst.top] ?? -1) + 1;
     const yb = dst.top + H - 14, yN = dst.top + H + 44 + j * 12, yL = yN + 5;
     const grp = fil("FIL-" + k, pk, "Alimentation de " + (LABEL[k] || k), "1,5 mm²", E[k].feed, k, {
-      type: "Repiquage en sortie du disjoncteur " + (LABEL[E[k].feed] || E[k].feed),
-      infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5")], ["Protection", "Disjoncteur " + (LABEL[E[k].feed] || E[k].feed) + " " + E[E[k].feed].cal + " A"]] });
+      type: E[E[k].feed].kind === "dj" ? "Repiquage en sortie du disjoncteur " + (LABEL[E[k].feed] || E[k].feed) : "Reprise sur les bornes du délesteur connecté",
+      infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5")], ["Protection", E[E[k].feed].kind === "dj" ? "Disjoncteur " + (LABEL[E[k].feed] || E[k].feed) + " " + E[E[k].feed].cal + " A" : "Disjoncteur VDI 16 A"]] });
     for (const [d, c] of [[`M${ps.N} ${yb}V${yN}H${pd.N}V${yb}`, BLEU], [`M${ps.L} ${yb}V${yL}H${pd.L}V${yb}`, ROUGE]]) {
       el("path", { class: "wire-hit", d }, grp);
       el("path", { class: "wire", d, stroke: c, "stroke-width": 2.2, fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round" }, grp);
@@ -1246,6 +1256,7 @@ const LEGRAND_URL = {
   "4 116 51": "https://www.legrand.fr/pro/catalogue/interrupteur-differentiel-dx3-id-arrivee-haut-a-vis-et-depart-haut-automatique-2p-230v-63a-typea-30ma-2-modules",
   "0 039 51": "https://www.legrand.fr/pro/catalogue/parafoudre-pour-protection-tableau-dabonne-avec-protection-integree-type2-imax-12kapole-1pn-2-modules",
   "4 004 02": "https://www.legrand.fr/pro/catalogue/repartiteur-modulaire-a-barreaux-etages-bipolaire-100a-10-departs-6-modules",
+  "4 121 72": "https://www.legrand.fr/pro/catalogue/delesteur-connecte-drivia-with-netatmo-avec-1-tore-de-mesure-ferme-80a-1-module",
   "4 121 81": "https://www.legrand.fr/pro/catalogue/pack-de-demarrage-pour-installation-connectee-drivia-with-netatmo-module-control",
   "4 121 70": "https://www.legrand.fr/pro/catalogue/telerupteur-connecte-drivia-with-netatmo-silencieux-1p-16ax-230v-1-module",
   "4 121 71": "https://www.legrand.fr/pro/catalogue/contacteur-connecte-drivia-with-netatmo-multifonction-silencieux-1p-20ax-230v-1-module",
