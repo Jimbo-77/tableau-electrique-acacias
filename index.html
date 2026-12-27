@@ -220,7 +220,7 @@ const E = {
     infos: [["Pourquoi le type F", "Exigé par la NF C 15-100-1 (révision 2024, applicable depuis septembre 2025) en tête des circuits à variateur de vitesse monophasé : compresseur inverter de la Vitocal 250-A"], ["Alimentation du peigne", "Départ bas à vis : deux fils souples 10 mm² avec embouts jusqu'à une borne d'alimentation de peigne au début du groupe (référence à confirmer)"]],
     note: "63 A à cause de l'appoint électrique de 5 kW. Vérifier aussi le type demandé dans la notice d'installation Viessmann. Legrand ne propose pas, à notre connaissance, de type F 2P 63 A à départ haut automatique." }),
   T1: dj(16, "T1 – Nourrice et adoucisseur", ["Nourrice", "Adoucisseur"]),
-  PAC1: dj(16, "PAC-1 – Unité extérieure PAC", ["Unité extérieure Viessmann Vitocal 250-A, taille 08"], { section: "2,5 mm² (câble R2V, sous gaine TPC à l'extérieur)", note: "Calibre C16 A prescrit par Viessmann pour la taille 08." }),
+  PAC1: dj(16, "PAC-1 – Unité extérieure PAC", ["Unité extérieure Viessmann Vitocal 250-A, taille 08"], { section: "2,5 mm²", conducteur: "Câble U-1000 R2V 3G2,5, sous gaine TPC rouge si enterré (pas de gaine préfilée)", note: "Calibre C16 A prescrit par Viessmann pour la taille 08." }),
   PAC2: dj(32, "PAC-2 – Unité intérieure PAC", ["Électronique de l'unité intérieure", "Appoint électrique 5 kW (variante V111, alimentation centrale)"], { note: "Calibre C32 A prescrit par Viessmann pour la variante V111. Une prise RJ45 est prévue dans le local de la PAC (câble cuivre depuis le tableau de communication) pour la connecter en filaire via l'extension LAN Viessmann 7984901 ; sans elle, la PAC utilise son Wi-Fi intégré (One Base)." }),
 
   ID3: id(40, "ID3 – Éclairage séjour, entrée, circulations et ventilation"),
