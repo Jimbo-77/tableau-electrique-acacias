@@ -387,7 +387,7 @@ const PANELS = {
     source: "AGCP", modules: 18,
     rows: [
       { label: "Rangée 1", items: ["ID2", "P3", "S1", "S2", "S3", "S4", "S5", "PTV", "ID4", "T1", "PAC1", "PAC2"] },
-      { label: "Rangée 2 · éclairage étage (E3)", items: ["ID1", "P1", "P2", "P4", "VDI", "E3", "DELEST", "MCTRL"] },
+      { label: "Rangée 2 · éclairage étage (E3)", note: "P4 : frigo volontairement séparé du gros électroménager (ID2)", items: ["ID1", "P1", "P2", "P4", "VDI", "E3", "DELEST", "MCTRL"] },
       { label: "Rangée 3 · répartiteur, départs directs et extérieur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
       { label: "Rangée 4 · éclairage RDC (E1, E2), au plus près des télérupteurs", items: ["ID3", "E1", "VR", "VMC", "ID5", "P5", "P6", "P7", "SS", "E2", "WAGO_E1", "WAGO_E2", "WAGO_E3"] },
       { label: "Coffret 1 rangée · 14 télérupteurs retenus, 4 emplacements en option", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL11","TL12","TL13","TL19","TL7","TL8","TL14","TL15","TL16","TL17","TL18","TL9"] }
@@ -886,6 +886,7 @@ function dessiner(pk) {
   P.rows.forEach((r, i) => {
     const top = TOP + i * PITCH;
     el("text", { class: "titre-rangee", x: RAIL_X, y: top - 66, "font-size": 12.5, "font-weight": 650 }, svg, r.label);
+    if (r.note) el("text", { class: "titre-rangee", x: RAIL_X, y: top - 50, "font-size": 11.5 }, svg, r.note);
     const railW = P.modules * U + 16;
     const gr = el("g", { class: "decor" });
     el("rect", { x: RAIL_X - 8, y: top + H / 2 - 11, width: railW, height: 22, rx: 2, fill: "url(#gRail)" }, gr);
