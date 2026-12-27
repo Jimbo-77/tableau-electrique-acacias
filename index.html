@@ -198,7 +198,7 @@ const E = {
   ID1: id(40, "ID1 – Prises RDC et éclairage étage"),
   P1: dj(16, "P1 – Prises séjour", ["8 prises du séjour"]),
   P2: dj(16, "P2 – Prises entrée, WC, cellier", ["Prises de l'entrée, du WC et du cellier"]),
-  P4: dj(16, "P4 – Frigo et hotte", ["Réfrigérateur", "Hotte"]),
+  P4: dj(16, "P4 – Frigo et hotte", ["Réfrigérateur", "Hotte"], { note: "Volontairement sur ID1 et non sur ID2 avec le reste de la cuisine : un défaut sur la plaque, le four, le lave-vaisselle, le lave-linge ou le sèche-linge ne coupe pas le frigo. Ne pas échanger avec P-TV." }),
   VDI: dj(16, "VDI – Baie réseau et domotique", ["6 prises dans la baie réseau (JimCore, switch, NAS, NUC, alimentation de l'antenne TV/DAB+, réserve)", "Module Control (passerelle Netatmo) et délesteur connecté au tableau"], { note: "16 A en 1,5 mm² : 8 prises au plus, 6 prévues." }),
   ID5: id(40, "ID5 – Prises étage et éclairage cuisine, WC, cellier"),
   P5: dj(16, "P5 – Prises chambre 01", ["5 prises de la chambre 01"]),
