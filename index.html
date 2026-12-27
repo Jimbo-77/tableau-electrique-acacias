@@ -285,9 +285,9 @@ const E = {
     usage: "Différentiel 30 mA réservé à l'extérieur. Un défaut dehors (humidité) ne coupe que l'extérieur : frigo, réseau et domotique restent alimentés.",
     note: "Obligatoire dès qu'un circuit alimente du matériel non fixé au bâtiment (chalet, bornes ou spots de jardin, prise sur potelet). 63 A pour encaisser le futur départ du chalet." }),
   EEXT: dj(10, "E-EXT – Éclairage extérieur", ["Éclairage façade (côté rue)", "Éclairage côté jardin"],
-    { infos: [["Sortie, fil 1", "Contacteur connecté de l'éclairage du jardin (rangée 3)"], ["Sortie, fil 2", "Télérupteur connecté de la façade (coffret des télérupteurs)"], ["Bornes de sortie", "0,75 à 4 mm², fil rigide ou souple sans embout, dénudage 12 mm. 2 entrées par pôle (vérifié sur l'appareil) : un seul fil par entrée"]], note: "Le jardin passe par le contacteur, la façade par son télérupteur : aucune ligne ne va directement du disjoncteur à un luminaire. Luminaires IP44 au minimum. Une boîte en attente côté jardin permet d'ajouter des spots plus tard." }),
-  PEXT: dj(16, "P-EXT – Prise extérieure", ["Prise étanche Plexo IP55 (0 697 31) en façade"],
-    { section: "2,5 mm² (préfilé 3G2,5 sous gaine Ø 20)", note: "2,5 mm² pour les outils de jardin sur rallonge. Ajouter une prise par point souhaité (8 maximum sur le circuit)." }),
+    { infos: [["Sortie, fil 1", "Contacteur connecté de l'éclairage du jardin (rangée 3)"], ["Sortie, fil 2", "Télérupteur connecté de la façade (coffret des télérupteurs)"], ["Bornes de sortie", "0,75 à 4 mm², fil rigide ou souple sans embout, dénudage 12 mm. 2 entrées par pôle (vérifié sur l'appareil) : un seul fil par entrée"]], note: "Le jardin passe par le contacteur, la façade par son télérupteur : aucune ligne ne va directement du disjoncteur à un luminaire. Lignes en câble U-1000 R2V 3G1,5. Luminaires IP44 au minimum. Une boîte en attente côté jardin permet d'ajouter des spots plus tard." }),
+  PEXT: dj(16, "P-EXT – Prise extérieure (jardin)", ["Prise étanche Plexo IP55 (0 697 31) côté jardin"],
+    { section: "2,5 mm²", conducteur: "Câble U-1000 R2V 3G2,5, d'un seul tenant du tableau à la prise (pas de gaine préfilée)", infos: [["Emplacement", "Mur côté jardin, à droite de la baie de la cuisine vue de l'intérieur. Pas de prise côté rue"], ["Longueur", "Environ 17 m depuis la GTL par le plafond, à métrer"], ["Câble", "U-1000 R2V 3G2,5 : apparent ou à travers le mur sans gaine particulière, sous gaine TPC rouge s'il est enterré"]], note: "2,5 mm² pour les outils de jardin sur rallonge. Ajouter une prise par point souhaité (8 maximum sur le circuit)." }),
   CHALET: dj(32, "CHALET – Départ chalet (option)", ["Futur chalet : petit tableau sur place"], {
     reserve: true, section: "6 mm² en R2V sous gaine TPC Ø 63 (à confirmer selon la distance)",
     ref: "Legrand 4 067 87 (pas encore acheté)",
@@ -527,7 +527,7 @@ function dessinerModule(k, x, top) {
       el("text", { x: cx, y: top + 14, "text-anchor": "middle", "font-size": 8.5, fill: "#55534d" }, g, "option");
       el("text", { "text-anchor": "middle", "font-size": 9.5, fill: "#3a3936", transform: `translate(${cx + 3.5},${top + 68}) rotate(-90)` }, g, m.point);
       const go = fil("DEP-" + k, PANEL_OF[k], "Ligne directe : " + m.point, "1,5 mm²", k, null, {
-        type: "Ligne du point lumineux, sans télérupteur", infos: [["Section", "1,5 mm²"], ["Conducteur", "Gaine ICTA préfilée 3G1,5 (Ø 16)"], ["Tension", "Permanente : commande par lampe connectée ou autre commande à définir"], ["Raccordement", m.circuit === "EEXT" ? "Disjoncteur E-EXT" : "Bornes Wago " + m.circuit]] });
+        type: "Ligne du point lumineux, sans télérupteur", infos: [["Section", "1,5 mm²"], ["Conducteur", m.circuit === "EEXT" ? "Câble U-1000 R2V 3G1,5" : "Gaine ICTA préfilée 3G1,5 (Ø 16)"], ["Tension", "Permanente : commande par lampe connectée ou autre commande à définir"], ["Raccordement", m.circuit === "EEXT" ? "Disjoncteur E-EXT" : "Bornes Wago " + m.circuit]] });
       el("rect", { x: cx - 11, y: yb - 20, width: 22, height: 22, rx: 7, fill: "#9a9890", opacity: .85 }, go);
       return;
     }
@@ -545,7 +545,7 @@ function dessinerModule(k, x, top) {
     // départ vers le point lumineux (fil après contact, violet sur la notice)
     const gd = fil("DEP-" + k, PANEL_OF[k], "Sortie du télérupteur " + m.point, "1,5 mm²", k, null, {
       type: "Ligne vers le point lumineux, depuis la borne de sortie (Load) du télérupteur",
-      infos: [["Section", "1,5 mm²"], ["Conducteur", "Gaine ICTA préfilée 3G1,5 (Ø 16) : phase commutée depuis la borne Load, neutre depuis la borne N du télérupteur (second fil), terre depuis le bornier de terre du tableau"], ["Charge max", "16 A ; 650 W en LED, 3 840 W en incandescent (notice LE12069AF)"]] });
+      infos: [["Section", "1,5 mm²"], ["Conducteur", (m.circuit === "EEXT" ? "Câble U-1000 R2V 3G1,5 (point extérieur : pas de gaine préfilée)" : "Gaine ICTA préfilée 3G1,5 (Ø 16)") + " : phase commutée depuis la borne Load, neutre depuis la borne N du télérupteur (second fil), terre depuis le bornier de terre du tableau"], ["Charge max", "16 A ; 650 W en LED, 3 840 W en incandescent (notice LE12069AF)"]] });
     el("path", { class: "wire-hit", d: `M${pt.S} ${yb}V${yb + 26}` }, gd);
     el("path", { d: `M${pt.S} ${yb}V${yb + 22}`, stroke: "#8e44ad", "stroke-width": 2.2 }, gd);
     el("path", { d: `M${pt.S - 3} ${yb + 19}L${pt.S} ${yb + 25}L${pt.S + 3} ${yb + 19}Z`, fill: "#8e44ad" }, gd);
@@ -1181,7 +1181,7 @@ const POINTS = [
   ["Bureau", "Lumière du bureau (Hue)", "E3", "Bureau"], ["Bureau", "Prises du bureau (6)", "P6"],
   ["Palier et escalier (étage)", "Lumière du palier", "E3", "Palier"], ["Palier et escalier (étage)", "Lumière de l'escalier (étage)", "E3", "Escalier étage"], ["Palier et escalier (étage)", "Prises du palier (2)", "P7"],
   ["Salle d'eau", "Lumière de la salle d'eau", "E3", "Salle d'eau"], ["Salle d'eau", "Prises de la salle d'eau (2)", "P7"], ["Salle d'eau", "Sèche-serviettes", "SS"],
-  ["Extérieur", "Éclairage façade (rue)", "EEXT", "Façade (rue)"], ["Extérieur", "Éclairage côté jardin", "EEXT", null, "CT20"], ["Extérieur", "Prise extérieure", "PEXT"],
+  ["Extérieur", "Éclairage façade (rue)", "EEXT", "Façade (rue)"], ["Extérieur", "Éclairage côté jardin", "EEXT", null, "CT20"], ["Extérieur", "Prise extérieure (jardin)", "PEXT"],
   ["Extérieur", "Pompe à chaleur, unité extérieure", "PAC1"], ["Extérieur", "Borne de recharge (mur droit, niveau cellier)", "DJVE"], ["Extérieur", "Chalet (option)", "CHALET"],
   ["GTL et réseau", "Baie réseau (JimCore, switch, NAS, NUC, antenne)", "VDI"], ["GTL et réseau", "Module Control (passerelle)", "VDI"],
   ["Toute la maison", "Volets roulants", "VR"], ["Toute la maison", "VMC", "VMC"], ["Combles", "Arrivée en attente des combles", "TDC"],
