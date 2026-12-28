@@ -189,7 +189,7 @@ const E = {
     ref: "Legrand 4 004 02",
     infos: [["Arrivée", "6 à 16 mm² souple (10 à 25 mm² rigide)"], ["Départs", "1,5 à 10 mm² souple, bornes à vis"], ["Utilisés", "8 départs sur 9 (parafoudre, 5 interrupteurs différentiels, départ des combles TD-C, disjoncteur de la borne). ID-EXT est alimenté par peigne à travers le parafoudre"]],
     usage: "Reçoit la phase et le neutre du disjoncteur de branchement et les redistribue en fil souple 10 mm² vers le parafoudre et l'arrivée (en haut, à vis) de chaque interrupteur différentiel.",
-    note: "Préféré au peigne vertical VX³ (4 050 02) : celui-ci est limité à 12 kVA et n'alimente qu'un appareil par rangée, alors que les rangées 1, 2 et 4 ont 1 ou 2 têtes de groupe. 1 départ reste libre pour une évolution." },
+    note: "Préféré au peigne vertical VX³ (4 050 02) : celui-ci est limité à 12 kVA et n'alimente qu'un appareil par rangée, alors que les rangées 1, 2 et 4 ont 1 ou 2 têtes de groupe. 1 départ reste libre : à garder pour le photovoltaïque (gaine Ø 40 en attente vers les combles)." },
   SPD: { kind: "spd", n: 2, rating: ["SPD", "T2+T3"], nom: "Parafoudre", type: "Parafoudre type 2+3, 1P+N",
     ref: "Legrand 0 039 51", appareil: "Protection de déconnexion intégrée",
     usage: "Protège l'installation contre les surtensions (foudre, manœuvres sur le réseau).",
@@ -373,7 +373,11 @@ const E = {
   ARRC: { kind: "arr", nom: "Arrivée en attente dans les combles", type: "Boîte de connexion en attente",
     infos: [["Protection amont", "Disjoncteur TD-C 32 A, alimenté directement par le répartiteur"], ["Câble", "R2V 3G6 mm² (ou H07V-R 6 mm² sous gaine Ø 25 mm)"], ["Extrémité", "Phase, neutre et terre isolés sur bornes dans une boîte de connexion fermée, repérée « TD-C »"]],
     usage: "Point d'arrivée de l'électricité dans les combles. Le tableau et les circuits des combles seront définis dans un second temps.",
-    note: "Prévoir assez de longueur de câble pour atteindre l'emplacement du futur tableau." }
+    note: "Prévoir assez de longueur de câble pour atteindre l'emplacement du futur tableau." },
+  GPV: { kind: "gtl", nom: "Gaine en attente : photovoltaïque (option)", type: "Gaine ICTA Ø 40 mm vide, avec tire-fil",
+    infos: [["Trajet", "De la GTL aux combles, d'un seul tenant, en suivant la ligne TD-C : environ 15 m, à métrer"], ["Diamètre", "Ø 40 mm (≈ 32 mm intérieur) : le Ø 32 suffit pour des micro-onduleurs, le Ø 40 garde de la marge pour un câble plus gros"], ["Câble futur", "U-1000 R2V en courant alternatif + terre, section selon la puissance installée"], ["Pose", "Courbes larges, bouchon à chaque bout, tire-fil attaché, repérage « PV » aux deux extrémités"], ["Au tableau", "1 départ libre au répartiteur et 16,5 modules libres pour les futures protections"]],
+    usage: "Permet d'ajouter des panneaux solaires plus tard sans rouvrir les cloisons. Rien n'est raccordé aujourd'hui.",
+    note: "Réservée au photovoltaïque : ne pas y passer d'autre ligne. Prévue pour du courant alternatif (micro-onduleurs en toiture, ou onduleur dans les combles) ; un onduleur au RDC ferait descendre du courant continu, à faire valider par l'installateur. Vérifier alors que le délesteur 4 121 72 accepte l'injection de surplus." }
 };
 
 // Libellé court affiché sur l'étiquette de chaque appareil
@@ -388,7 +392,7 @@ const PANELS = {
     rows: [
       { label: "Rangée 1", items: ["ID2", "P3", "S1", "S2", "S3", "S4", "S5", "PTV", "ID4", "T1", "PAC1", "PAC2"] },
       { label: "Rangée 2 · éclairage étage (E3)", note: "P4 : frigo volontairement séparé du gros électroménager (ID2)", items: ["ID1", "P1", "P2", "P4", "VDI", "E3", "DELEST", "MCTRL"] },
-      { label: "Rangée 3 · répartiteur, départs directs et extérieur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
+      { label: "Rangée 3 · répartiteur, départs directs et extérieur", note: "Photovoltaïque (option) : 1 départ libre au répartiteur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
       { label: "Rangée 4 · éclairage RDC (E1, E2), au plus près des télérupteurs", items: ["ID3", "E1", "VR", "VMC", "ID5", "P5", "P6", "P7", "SS", "E2", "WAGO_E1", "WAGO_E2", "WAGO_E3"] },
       { label: "Coffret 1 rangée · 14 télérupteurs retenus, 4 emplacements en option", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL11","TL12","TL13","TL19","TL7","TL8","TL14","TL15","TL16","TL17","TL18","TL9"] }
     ]
@@ -791,6 +795,9 @@ function dessinerGTL(variante) {
   const gaines = (y1, y2) => { for (let i = 0; i < 9; i++) el("line", { x1: gx + 10 + i * 8, x2: gx + 10 + i * 8, y1, y2, stroke: "#9fb7d6", "stroke-width": 2.2 }, gg); };
   gaines(plafond, mm(V.haut)); gaines(mm(V.bas), sol);
   el("text", { x: gx + gw + 8, y: plafond + 34, "font-size": 10, fill: "#4a6f9e" }, gg, "↑ lignes étage et combles");
+  const gpv = hitGroup("GPV"); // gaine vide vers les combles (photovoltaïque)
+  el("rect", { class: "body", x: gx + 79, y: plafond - 22, width: 10, height: mm(V.haut) - plafond + 22, rx: 3, fill: "#fbe3b0", stroke: "#c98a12", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, gpv);
+  el("text", { x: gx + 95, y: plafond - 15, "font-size": 10, "font-weight": 600, fill: "#a86f08" }, gpv, "↑ gaine Ø 40 en attente (photovoltaïque)");
   el("text", { x: gx + gw + 8, y: sol - 10, "font-size": 10, fill: "#4a6f9e" }, gg, "↓ lignes RDC, fibre, terre");
   // coffrets
   const bloc = (k, bas, haut, couleur, titre, sous, dessinInterne) => {
