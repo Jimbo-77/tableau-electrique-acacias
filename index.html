@@ -499,7 +499,7 @@ function fil(id, pk, nom, section, de, vers, extra = {}) {
   return hitGroup(id);
 }
 
-function polesTL(x) { return { N: x + 7, L: x + 17, S: x + 28 }; }
+function polesTL(x) { return { N: x + 10, L: x + U - 12, S: x + U - 12 }; } // Load (S) au-dessus de L
 function poles(x, n) { return n === 2 ? { N: x + U * 0.5, L: x + U * 1.5 } : { N: x + 10, L: x + U - 12 }; }
 // Interrupteur différentiel : arrivée à vis (module de gauche), départ automatique vers le peigne (module de droite)
 function polesID(x, bas) { return bas ? { arrN: x + 18, arrL: x + U + 16, N: x + 18, L: x + U + 16 } : { arrN: x + 9, arrL: x + 25, N: x + U + 9, L: x + U + 25 }; }
@@ -582,15 +582,21 @@ function visser(g, cx, cy, r = 5) {
   el("circle", { cx, cy, r, fill: "#cfcdc6", stroke: "#85837c" }, g);
   el("path", { d: `M${cx - r * .62} ${cy}H${cx + r * .62}M${cx} ${cy - r * .62}V${cy + r * .62}`, stroke: "#5c5b56", "stroke-width": 1.2 }, g);
 }
-function facadeCT(g, x, top, w, m, lab) { // d'après la photo du contacteur connecté 20 AX
+function facadeCT(g, x, top, w, m, lab) { // d'après les photos du contacteur connecté 20 AX et du télérupteur connecté 16 AX
+  const tl = m.kind === "tl";
   const p = poles(x, 1), t = (tx, ty, s, txt, a = "middle", c = "#3a3936", gras) => el("text", { x: tx, y: ty, "text-anchor": a, "font-size": s, fill: c, ...(gras ? { "font-weight": 700 } : {}) }, g, txt);
   el("rect", { x: x + 2, y: top + 4, width: w - 4, height: 20, rx: 2, fill: "#dddbd4" }, g);
   visser(g, p.N, top + 16.5, 4.6); visser(g, p.L, top + 16.5, 4.6); // commande filaire : inutilisée
   t(p.N, top + 10.2, 5.2, "C1"); t(p.L, top + 10.2, 5.2, "C2");
   fenetre(g, x, top, w, lab);
   el("rect", { x: x + 2, y: top + 49, width: w - 4, height: 62, rx: 2.5, fill: "url(#gNez)", stroke: "#cfccc3", "stroke-width": .9 }, g);
-  t(x + 5, top + 59, 8.6, "20AX", "start", "#22211f", true);
-  [["I ON", "#3a3936"], ["AUTO", "#3a3936"], ["O OFF", "none"]].forEach(([txt, f], i) => { // états du voyant
+  t(x + 4.5, top + 58.8, tl ? 6.8 : 8.6, tl ? "16AX" : "20AX", "start", "#22211f", true);
+  if (tl) { // pictogramme lampe
+    const lx = x + w - 6.6, ly = top + 56.4;
+    el("circle", { cx: lx, cy: ly, r: 1.9, fill: "none", stroke: "#3a3936", "stroke-width": .7 }, g);
+    el("path", { d: [0, 60, 120, 180, 240, 300].map(a => { const c = Math.cos((a + 30) * Math.PI / 180), n = Math.sin((a + 30) * Math.PI / 180); return `M${lx + c * 2.8} ${ly + n * 2.8}L${lx + c * 4} ${ly + n * 4}`; }).join(""), stroke: "#3a3936", "stroke-width": .7 }, g);
+  }
+  (tl ? [["I ON", "#3a3936"], ["O OFF", "none"]] : [["I ON", "#3a3936"], ["AUTO", "#3a3936"], ["O OFF", "none"]]).forEach(([txt, f], j) => { const i = tl ? j + .7 : j; // états du voyant
     el("circle", { cx: x + 7, cy: top + 64.4 + i * 5.6, r: 1.5, fill: f, stroke: "#3a3936", "stroke-width": .5 }, g);
     t(x + 10.5, top + 66.2 + i * 5.6, 4.6, txt, "start");
   });
@@ -623,33 +629,29 @@ function dessinerModule(k, x, top) {
   const g = hitGroup(k);
   if (m.kind === "tl") {
     const pt = polesTL(x), yb = top + H - 14;
+    // nom du point lumineux, en biais au-dessus de l'appareil
+    el("text", { class: "titre-rangee", "font-size": 10.5, "font-weight": m.option ? 400 : 600, transform: `translate(${cx},${top - 7}) rotate(-45)`, ...(m.option ? { opacity: .7 } : {}) }, g, m.point);
     if (m.option) {
       el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "#c9c7c0", stroke: "#6b6a64", "stroke-dasharray": "4 3" }, g);
-      el("text", { x: cx, y: top + 14, "text-anchor": "middle", "font-size": 8.5, fill: "#55534d" }, g, "option");
-      el("text", { "text-anchor": "middle", "font-size": 9.5, fill: "#3a3936", transform: `translate(${cx + 3.5},${top + 68}) rotate(-90)` }, g, m.point);
+      fenetre(g, x, top, w, LABEL[m.circuit] || m.circuit);
+      el("rect", { x: x + 1, y: top + 57, width: w - 2, height: 16, rx: 3, fill: "#fffef8", stroke: "#8f8d86", "stroke-width": .9 }, g);
+      el("text", { x: cx, y: top + 68.3, "text-anchor": "middle", "font-size": 8.5, "font-weight": 600, fill: "#3a3936" }, g, "option");
       const go = fil("DEP-" + k, PANEL_OF[k], "Ligne directe : " + m.point, "1,5 mm²", k, null, {
         type: "Ligne du point lumineux, sans télérupteur", infos: [["Section", "1,5 mm²"], ["Conducteur", m.circuit === "EEXT" ? "Câble U-1000 R2V 3G1,5" : "Gaine ICTA préfilée 3G1,5 (Ø 16)"], ["Tension", "Permanente : commande par lampe connectée ou autre commande à définir"], ["Raccordement", m.circuit === "EEXT" ? "Disjoncteur E-EXT" : "Bornes Wago " + m.circuit]] });
       el("rect", { x: cx - 11, y: yb - 20, width: 22, height: 22, rx: 7, fill: "#9a9890", opacity: .85 }, go);
       return;
     }
-    el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "#fbfaf7", stroke: "#6b4f9e", "stroke-width": 1.6 }, g);
-    // bornes du haut C1, C2 (commande filaire) : inutilisées avec des boutons sans fil
-    [x + 10, x + 24].forEach((bx, i) => { el("rect", { x: bx - 4, y: top + 4, width: 8, height: 8, rx: 2, fill: "#e2e0d9", stroke: "#a9a69c" }, g); });
-    el("text", { x: cx, y: top + 22, "text-anchor": "middle", "font-size": 6.5, fill: "#9a9890" }, g, "C1 C2");
-    // bouton ON/OFF et voyant en face avant
-    el("rect", { x: cx - 7, y: top + 28, width: 14, height: 10, rx: 2, fill: "#d8d6cf", stroke: "#a9a69c" }, g);
-    el("circle", { cx, cy: top + 44, r: 2, fill: "#7fbf7f" }, g);
-    el("text", { "text-anchor": "middle", "font-size": 9.5, "font-weight": 600, fill: "#2f2e2a", transform: `translate(${cx + 3.5},${top + 86}) rotate(-90)` }, g, m.point);
-    el("text", { x: cx, y: top + H - 24, "text-anchor": "middle", "font-size": 8, "font-weight": 700, fill: "#6b4f9e" }, g, LABEL[m.circuit] || m.circuit);
-    // bornes du bas : N, L, sortie (Load)
-    [[pt.N, BLEU], [pt.L, ROUGE], [pt.S, "#8e44ad"]].forEach(([bx, c]) => el("rect", { x: bx - 3.5, y: yb - 4, width: 7, height: 8, rx: 1.5, fill: c }, g));
+    el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "url(#gBody)", stroke: "#b9b6ad" }, g);
+    facadeCT(g, x, top, w, m, LABEL[m.circuit] || m.circuit);
     // départ vers le point lumineux (fil après contact, violet sur la notice)
     const gd = fil("DEP-" + k, PANEL_OF[k], "Sortie du télérupteur " + m.point, "1,5 mm²", k, null, {
       type: "Ligne vers le point lumineux, depuis la borne de sortie (Load) du télérupteur",
       infos: [["Section", "1,5 mm²"], ["Conducteur", (m.circuit === "EEXT" ? "Câble U-1000 R2V 3G1,5 (point extérieur : pas de gaine préfilée)" : "Gaine ICTA préfilée 3G1,5 (Ø 16)") + " : phase commutée depuis la borne Load, neutre depuis la borne N du télérupteur (second fil), terre depuis le bornier de terre du tableau"], ["Charge max", "16 A ; 650 W en LED, 3 840 W en incandescent (notice LE12069AF)"]] });
-    el("path", { class: "wire-hit", d: `M${pt.S} ${yb}V${yb + 26}` }, gd);
-    el("path", { d: `M${pt.S} ${yb}V${yb + 22}`, stroke: "#8e44ad", "stroke-width": 2.2 }, gd);
-    el("path", { d: `M${pt.S - 3} ${yb + 19}L${pt.S} ${yb + 25}L${pt.S + 3} ${yb + 19}Z`, fill: "#8e44ad" }, gd);
+    const yl = top + 120;
+    el("path", { class: "wire-hit", d: `M${pt.S} ${yl}L${cx} ${yl + 7}V${yb + 26}` }, gd);
+    el("circle", { cx: pt.S, cy: yl, r: 5.4, fill: "none", stroke: "#8e44ad", "stroke-width": 1.6 }, gd);
+    el("path", { d: `M${pt.S - 1} ${yl}L${cx} ${yl + 7}V${yb + 22}`, fill: "none", stroke: "#8e44ad", "stroke-width": 2.2 }, gd);
+    el("path", { d: `M${cx - 3} ${yb + 19}L${cx} ${yb + 25}L${cx + 3} ${yb + 19}Z`, fill: "#8e44ad" }, gd);
     return;
   }
   if (m.kind === "repart") { dessinerRepart(g, k, x, top, w); return; }
@@ -1021,7 +1023,7 @@ function dessiner(pk) {
   const pos = {};
   P.rows.forEach((r, i) => {
     const top = TOP + i * PITCH;
-    el("text", { class: "titre-rangee", x: RAIL_X, y: top - 66, "font-size": 12.5, "font-weight": 650 }, svg, r.label);
+    el("text", { class: "titre-rangee", x: RAIL_X, y: top - (r.items.some(k => E[k].kind === "tl") ? 90 : 66), "font-size": 12.5, "font-weight": 650 }, svg, r.label);
     if (r.note) el("text", { class: "titre-rangee", x: RAIL_X, y: top - 50, "font-size": 11.5 }, svg, r.note);
     const railW = P.modules * U + 16;
     const gr = el("g", { class: "decor" });
