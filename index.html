@@ -256,15 +256,15 @@ const E = {
   TL16: tl("Palier", "E3"), TL17: tl("Escalier étage", "E3"), TL18: tl("Salle d'eau", "E3"),
 
   WAGO_E1: { kind: "wago", n: 1, amont: "E1", nom: "Bornes Wago du circuit E1", type: "2 bornes de connexion 8 entrées (neutre en haut, phase en bas) empilées sur un adaptateur clipsé sur le rail, rangée 4",
-    ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E1 (1,5 mm² rigide)"], ["Départs", "Phase et neutre de 5 télérupteurs (séjour 2 et 3, entrée, dégagement, escalier) et 1 ligne directe (séjour 1, lampes Hue)"]],
+    ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Entrées utilisées", "7 sur 8 dans chaque borne : 1 arrivée + 6 départs, 1 libre"], ["Arrivée", "Phase et neutre du disjoncteur E1 (1,5 mm² rigide)"], ["Départs", "Phase et neutre de 5 télérupteurs (séjour 2 et 3, entrée, dégagement, escalier) et 1 ligne directe (séjour 1, lampes Hue)"]],
     usage: "Répartit un seul disjoncteur 10 A vers plusieurs points, avec ou sans télérupteur, à la place d'un disjoncteur par paire de points.",
     note: "Adaptateur 2273-500 clipsé sur le rail de la rangée 4, à côté du disjoncteur E2 (≈ 1 module). Repérées E1. Ne jamais y raccorder le neutre d'un autre circuit." },
   WAGO_E2: { kind: "wago", n: 1, amont: "E2", nom: "Bornes Wago du circuit E2", type: "2 bornes de connexion 8 entrées (neutre en haut, phase en bas) empilées sur un adaptateur clipsé sur le rail, rangée 4",
-    ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E2 (1,5 mm² rigide)"], ["Départs", "Phase et neutre de 5 télérupteurs (cuisine 1, 2, 3, WC, cellier) et 1 ligne directe (sous meubles hauts)"]],
+    ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Entrées utilisées", "7 sur 8 dans chaque borne : 1 arrivée + 6 départs, 1 libre"], ["Arrivée", "Phase et neutre du disjoncteur E2 (1,5 mm² rigide)"], ["Départs", "Phase et neutre de 5 télérupteurs (cuisine 1, 2, 3, WC, cellier) et 1 ligne directe (sous meubles hauts)"]],
     usage: "Répartit un seul disjoncteur 10 A vers plusieurs points, avec ou sans télérupteur.",
     note: "Adaptateur 2273-500 clipsé sur le rail de la rangée 4. Repérées E2. Ne jamais y raccorder le neutre d'un autre circuit." },
   WAGO_E3: { kind: "wago", n: 1, amont: "E3", nom: "Bornes Wago du circuit E3", type: "2 bornes de connexion 8 entrées (neutre en haut, phase en bas) empilées sur un adaptateur clipsé sur le rail, rangée 4",
-    ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Arrivée", "Phase et neutre du disjoncteur E3 (1,5 mm² rigide)"], ["Départs", "Phase et neutre de 3 télérupteurs (palier, escalier étage, salle d'eau) et 2 lignes directes (chambre 01 et bureau, lampes Hue)"]],
+    ref: "Wago 2273-208 (×2) + adaptateur de fixation Wago 2273-500 (×1)", infos: [["Caractéristiques", "8 entrées, fil rigide 0,5 à 2,5 mm², 24 A, 450 V"], ["Entrées utilisées", "6 sur 8 dans chaque borne : 1 arrivée + 5 départs, 2 libres"], ["Arrivée", "Phase et neutre du disjoncteur E3 (1,5 mm² rigide)"], ["Départs", "Phase et neutre de 3 télérupteurs (palier, escalier étage, salle d'eau) et 2 lignes directes (chambre 01 et bureau, lampes Hue)"]],
     usage: "Répartit un seul disjoncteur 10 A vers plusieurs points, avec ou sans télérupteur.",
     note: "Adaptateur 2273-500 clipsé sur le rail de la rangée 4 ; le disjoncteur E3 (rangée 2) y descend par la droite du tableau. Repérées E3. Ne jamais y raccorder le neutre d'un autre circuit." },
 
@@ -403,7 +403,7 @@ const PANELS = {
       { label: "Rangée 2 · éclairage étage (E3)", note: "P4 : frigo volontairement séparé du gros électroménager (ID2)", items: ["ID1", "P1", "P2", "P4", "E3", "VDI", "MCTRL", "DELEST"] },
       { label: "Rangée 3 · répartiteur, départs directs et extérieur", note: "Photovoltaïque et batterie (option) : 2 départs libres au répartiteur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
       { label: "Rangée 4 · éclairage RDC (E1, E2), au plus près des télérupteurs", items: ["ID3", "E1", "VR", "VMC", "ID5", "P5", "P6", "P7", "SS", "E2", "WAGO_E1", "WAGO_E2", "WAGO_E3"] },
-      { label: "Coffret 1 rangée · 14 télérupteurs retenus, 4 emplacements en option", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL11","TL12","TL13","TL19","TL7","TL8","TL14","TL15","TL16","TL17","TL18","TL9"] }
+      { label: "Coffret 1 rangée · 14 télérupteurs retenus, 4 emplacements en option", note: "Un fil par point depuis la Wago : trait épais = faisceau de 5 ou 6 fils", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL11","TL12","TL13","TL19","TL7","TL8","TL14","TL15","TL16","TL17","TL18","TL9"] }
     ]
   },
   gtl: {
@@ -810,21 +810,32 @@ function dessinerModule(k, x, top) {
   }
 }
 function WAGO_H(P) { return P.rows.some(r => r.items.some(k => E[k] && E[k].kind === "wago")) ? 70 : 0; }
-// Bornes Wago 2273-208 empilées sur un adaptateur 2273-500 clipsé sur le rail : neutre en haut, phase en bas
+// Bornes Wago 2273-208 empilées sur un adaptateur 2273-500 clipsé sur le rail : neutre en haut, phase en bas.
+// 8 entrées par borne : 1 arrivée du disjoncteur + 1 fil par point. Fils du neutre rangés à gauche, de la phase à droite.
+const WAGO_Y = { N: 5, L: 54 };
+function pointsCircuit(c) { return Object.keys(E).filter(t => E[t].kind === "tl" && E[t].circuit === c).length; }
+function wagoEntree(x, top, pol, i) { // 0 = arrivée ; la première colonne est du côté des fils
+  const col = i % 2, xs = pol === "N" ? [x + 14.5, x + 21.5] : [x + 21.5, x + 14.5];
+  return { x: xs[col], y: top + WAGO_Y[pol] + 13.2 + Math.floor(i / 2) * 9, col };
+}
+function wagoSorties(x) { return { arrN: x + 2.8, N: x + 7.2, L: x + 28.8, arrL: x + 33.2 }; }
 function dessinerWagoModule(g, k, x, top, w) {
-  el("rect", { class: "body", x, y: top, width: w, height: H, rx: 3, fill: "#ec8a2a", stroke: "#b3601a" }, g);
-  [["N", top + 8, BLEU], ["L", top + 58, ROUGE]].forEach(([pol, y0, c]) => {
-    el("rect", { x: x + 5, y: y0, width: w - 10, height: 44, rx: 3, fill: "#e9ecee", stroke: "#9aa3a9" }, g);
-    el("rect", { x: x + 5, y: y0, width: 3, height: 44, fill: c }, g);
-    for (let row = 0; row < 4; row++) for (let col = 0; col < 2; col++)
-      el("rect", { x: x + 11 + col * 9, y: y0 + 4 + row * 10, width: 7, height: 7, rx: 1.5, fill: "#ffffff", stroke: "#7b858c", "stroke-width": .8 }, g);
-    el("text", { x: x + w - 4, y: y0 + 26, "text-anchor": "end", "font-size": 8, "font-weight": 700, fill: c }, g, pol);
+  const n = pointsCircuit(E[k].amont);
+  el("rect", { class: "body", x, y: top, width: w + 2, height: H, rx: 3, fill: "#ec8a2a", stroke: "#b3601a" }, g);
+  [["N", BLEU], ["L", ROUGE]].forEach(([pol, c]) => {
+    const y0 = top + WAGO_Y[pol];
+    el("rect", { x: x + 10, y: y0, width: 16, height: 45.5, rx: 2, fill: "#e9ecee", stroke: "#7f8a91", "stroke-width": .8 }, g);
+    el("rect", { x: x + 10, y: y0, width: 16, height: 8, rx: 2, fill: c }, g);
+    el("text", { x: x + 18, y: y0 + 6.7, "text-anchor": "middle", "font-size": 7, "font-weight": 700, fill: "#fff" }, g, pol);
+    for (let i = 0; i < 8; i++) {
+      const e = wagoEntree(x, top, pol, i);
+      el("rect", { x: e.x - 2.9, y: e.y - 2.9, width: 5.8, height: 5.8, rx: 1.2, fill: i <= n ? c : "#fff", stroke: i <= n ? "#2b2a27" : "#7b858c", "stroke-width": .7 }, g);
+    }
   });
-  el("rect", { x: x + 3, y: top + 109, width: w - 6, height: 14, rx: 2, fill: "#fffef8", stroke: "#cfccc2" }, g);
-  el("text", { x: x + w / 2, y: top + 119.5, "text-anchor": "middle", "font-size": 7, "font-weight": 700, fill: "#2b2a27" }, g, "W " + E[k].amont);
-  const p = poles(x, 1), yb = top + H - 14;
-  el("rect", { x: p.N - 4, y: yb - 4, width: 8, height: 8, rx: 2, fill: BLEU }, g);
-  el("rect", { x: p.L - 4, y: yb - 4, width: 8, height: 8, rx: 2, fill: ROUGE }, g);
+  el("rect", { x: x + 10, y: top + 105, width: 16, height: 14, rx: 2, fill: "#fffef8", stroke: "#cfccc2" }, g);
+  el("text", { x: x + 18, y: top + 115.3, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: "#2b2a27" }, g, E[k].amont);
+  el("text", { x: x + 18, y: top + 131, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: "#2b2a27" }, g, "×" + n);
+  el("text", { x: x + 18, y: top + 140, "text-anchor": "middle", "font-size": 7, "font-weight": 600, fill: "#2b2a27" }, g, "fils");
 }
 // Câblage : disjoncteur → bornes Wago (sous la rangée 4), bornes Wago → télérupteurs (au-dessus du coffret)
 function cablerWago(pos, P) {
@@ -838,19 +849,19 @@ function cablerWago(pos, P) {
   let canal = 0;
   [...wagos, ...directs].forEach((w, wi) => {
     const direct = E[w].kind === "dj";
-    const c = direct ? w : E[w].amont, pw = direct ? sortiesDj(w, pos[w].x, 1) : poles(pos[w].x, 1), wTop = pos[w].top, yw = wTop + H - 14, dj = direct ? null : pos[c];
+    const c = direct ? w : E[w].amont, pw = direct ? sortiesDj(w, pos[w].x, 1) : wagoSorties(pos[w].x), wTop = pos[w].top, yw = wTop + H - 14, dj = direct ? null : pos[c];
     // arrivée du disjoncteur
     if (dj) {
       const pj = sortiesDj(c, dj.x), yb = dj.top + H - 14, memeRangee = dj.top === wTop;
       ["N", "L"].forEach(pol => {
-        const xs = pol === "N" ? pj.N : pj.L, xe = pol === "N" ? pw.N : pw.L, col = pol === "N" ? BLEU : ROUGE;
+        const xs = pol === "N" ? pj.N : pj.L, xe = pol === "N" ? pw.arrN : pw.arrL, col = pol === "N" ? BLEU : ROUGE, e0 = wagoEntree(pos[w].x, wTop, pol, 0);
         const ylev = wTop + H + 30 + (wi * 2 + (pol === "L")) * 4;
         let d;
-        if (memeRangee) d = `M${xs} ${yb}V${ylev}H${xe}V${yw}`;
-        else { const xc = chX(canal++), yh = dj.top + H + 30 + (pol === "L") * 4; d = `M${xs} ${yb}V${yh}H${xc}V${ylev}H${xe}V${yw}`; }
+        if (memeRangee) d = `M${xs} ${yb}V${ylev}H${xe}V${e0.y}H${e0.x}`;
+        else { const xc = chX(canal++), yh = dj.top + H + 30 + (pol === "L") * 4; d = `M${xs} ${yb}V${yh}H${xc}V${ylev}H${xe}V${e0.y}H${e0.x}`; }
         const gf = fil(`FIL-W-${c}-ARR-${pol}`, "principal", `${pol === "N" ? "Neutre" : "Phase"} du disjoncteur ${c} vers sa borne Wago`, "1,5 mm²", c, w, {
           type: "Liaison dans le tableau principal", infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5") + (pol === "N" ? ", bleu" : ", rouge")], ["Sortie du disjoncteur", "Une seule ligne : la répartition se fait dans la borne Wago"]] });
-        trace(gf, d, col, 2);
+        trace(gf, d, col, 1.8);
       });
     }
     // départs vers les télérupteurs du circuit : par la droite, puis sous le coffret jusqu'aux bornes N et L du bas
@@ -858,15 +869,23 @@ function cablerWago(pos, P) {
     if (!tls.length) return;
     ["N", "L"].forEach(pol => {
       const col = pol === "N" ? BLEU : ROUGE, xs = pol === "N" ? pw.N : pw.L, idx = wi * 2 + (pol === "L");
-      const xc = chX(3 + idx), ydesc = wTop + H + 54 + idx * 3.5, ybus = tlTop + H + 32 + idx * 5, ytl = tlTop + H - 14;
-      const xsT = tls.map(t => polesTL(pos[t].x)[pol]);
-      let d = `M${xs} ${yw}V${ydesc}H${xc}V${ybus}H${Math.min(...xsT)}`;
-      xsT.forEach(xt => { d += `M${xt} ${ybus}V${ytl}`; });
+      const xc = chX(3 + idx), ydesc = wTop + H + 54 + idx * (direct ? 3.5 : 5.2), ybus = tlTop + H + 32 + idx * 5, ytl = tlTop + H - 14;
+      const xsT = tls.map(t => polesTL(pos[t].x)[pol]).sort((a, b) => b - a), nb = xsT.length, ep = n => 1.3 + n * .42; // épaisseur selon le nombre de fils
+      const y0 = direct ? yw : wagoEntree(pos[w].x, wTop, pol, 1).y + 4.5;
+      const d = `M${xs} ${y0}V${ydesc}H${xc}V${ybus}H${xsT[0]}`;
       const gf = fil(`FIL-W-${c}-TL-${pol}`, "principal", `${pol === "N" ? "Neutres" : "Phases"} des points du circuit ${LABEL[c] || c}`, "1,5 mm²", w, null, {
         type: direct ? "Second fil sous la borne " + pol + " du disjoncteur (le premier va au contacteur), vers le télérupteur de la façade" : "Un fil par point : vers la borne " + pol + " du télérupteur s'il est posé, sinon directement vers la ligne du point", aval: tls,
-        infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5") + (pol === "N" ? ", bleu" : ", rouge")], ["Nombre de fils", `${tls.length} (un par point), dessinés en nappe`], ["Borne du télérupteur", `${pol}, en bas (2 × 2,5 mm² ou 1 × 6 mm² max)`]] });
-      trace(gf, d, col, 1.8);
-      xsT.forEach(xt => el("circle", { cx: xt, cy: ybus, r: 1.8, fill: col }, gf));
+        infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5") + (pol === "N" ? ", bleu" : ", rouge")], ["Nombre de fils", `${tls.length} : un par point, chacun dans sa propre entrée. Trait épais = faisceau, qui s'amincit à chaque point desservi`], ["Borne du télérupteur", `${pol}, en bas (2 × 2,5 mm² ou 1 × 6 mm² max)`]] });
+      trace(gf, d, col, ep(nb));
+      if (!direct) for (let i = 1; i <= nb; i++) { // chaque fil du faisceau dans son entrée
+        const e = wagoEntree(pos[w].x, wTop, pol, i);
+        el("path", { d: e.col ? `M${e.x} ${e.y}V${e.y + 4.5}H${xs}` : `M${e.x} ${e.y}H${xs}`, stroke: col, "stroke-width": 1.1, fill: "none" }, gf);
+      }
+      xsT.forEach((xt, i) => { // un fil quitte le faisceau à chaque point
+        const q = 4;
+        if (i < nb - 1) trace(gf, `M${xt} ${ybus}H${xsT[i + 1]}`, col, ep(nb - 1 - i));
+        trace(gf, `M${xt + q} ${ybus}Q${xt} ${ybus} ${xt} ${ybus - q}V${ytl}`, col, 1.8);
+      });
     });
   });
 }
@@ -1101,8 +1120,8 @@ function dessiner(pk) {
   const pos = {};
   P.rows.forEach((r, i) => {
     const top = TOP + i * PITCH;
-    el("text", { class: "titre-rangee", x: RAIL_X, y: top - (r.items.some(k => E[k].kind === "tl") ? 90 : r.items.includes("REPART") && r.items.length > 1 ? 74 : 66), "font-size": 12.5, "font-weight": 650 }, svg, r.label);
-    if (r.note) el("text", { class: "titre-rangee", x: RAIL_X, y: top - (r.items.includes("REPART") ? 58 : 50), "font-size": 11.5 }, svg, r.note);
+    el("text", { class: "titre-rangee", x: RAIL_X, y: top - (r.items.some(k => E[k].kind === "tl") ? 105 : r.items.includes("REPART") && r.items.length > 1 ? 74 : 66), "font-size": 12.5, "font-weight": 650 }, svg, r.label);
+    if (r.note) el("text", { class: "titre-rangee", x: RAIL_X, y: top - (r.items.includes("REPART") ? 58 : r.items.some(k => E[k].kind === "tl") ? 90 : 50), "font-size": 11.5 }, svg, r.note);
     const railW = P.modules * U + 16;
     const gr = el("g", { class: "decor" });
     el("rect", { x: RAIL_X - 8, y: top + H / 2 - 11, width: railW, height: 22, rx: 2, fill: "url(#gRail)" }, gr);
