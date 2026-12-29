@@ -215,9 +215,9 @@ const E = {
   S5: dj(20, "S5 – Sèche-linge", ["Sèche-linge"]),
   PTV: dj(16, "P-TV – Prises TV / home cinéma", ["8 prises dédiées au meuble TV et au home cinéma (TV, ampli, box, lecteurs, caisson)"], {
     note: "8 prises : le maximum autorisé sur un circuit 16 A en 1,5 mm². Sur ID2 : séparé des prises du séjour (P1, ID1) et de son éclairage (ID3)." }),
-  ID4: id(63, "ID4 – Eau et PAC", { rating: ["63A", "30mA F"], ref: "Legrand 4 115 92",
+  ID4: id(63, "ID4 – Eau et PAC", { rating: ["63A", "30mA F"], ref: "Legrand 4 115 92", departBas: true, classe: "F",
     appareil: "DX³-ID 2P 63 A, 30 mA, type F, arrivée haute et départ bas à vis",
-    infos: [["Pourquoi le type F", "Exigé par la NF C 15-100-1 (révision 2024, applicable depuis septembre 2025) en tête des circuits à variateur de vitesse monophasé : compresseur inverter de la Vitocal 250-A"], ["Alimentation du peigne", "Départ bas à vis : deux fils souples 10 mm² avec embouts jusqu'à une borne d'alimentation de peigne au début du groupe (référence à confirmer)"]],
+    infos: [["Pourquoi le type F", "Exigé par la NF C 15-100-1 (révision 2024, applicable depuis septembre 2025) en tête des circuits à variateur de vitesse monophasé : compresseur inverter de la Vitocal 250-A"], ["Alimentation du peigne", "Départ bas à vis : deux fils souples 10 mm² avec embouts remontent par la droite jusqu'à la borne de raccordement 4 052 07 (1P+N, 6 à 25 mm², 63 A), enfichée sur les bornes automatiques de PAC-2 derrière le peigne. Ne pas prendre la 4 049 05 : elle ne va que sur des bornes à vis"]],
     note: "63 A à cause de l'appoint électrique de 5 kW. Vérifier aussi le type demandé dans la notice d'installation Viessmann. Legrand ne propose pas, à notre connaissance, de type F 2P 63 A à départ haut automatique." }),
   T1: dj(16, "T1 – Nourrice et adoucisseur", ["Nourrice", "Adoucisseur"]),
   PAC1: dj(16, "PAC-1 – Unité extérieure PAC", ["Unité extérieure Viessmann Vitocal 250-A, taille 08"], { section: "2,5 mm²", conducteur: "Câble U-1000 R2V 3G2,5, sous gaine TPC rouge si enterré (pas de gaine préfilée)", note: "Calibre C16 A prescrit par Viessmann pour la taille 08." }),
@@ -495,7 +495,10 @@ function fil(id, pk, nom, section, de, vers, extra = {}) {
 function polesTL(x) { return { N: x + 7, L: x + 17, S: x + 28 }; }
 function poles(x, n) { return n === 2 ? { N: x + U * 0.5, L: x + U * 1.5 } : { N: x + 10, L: x + U - 12 }; }
 // Interrupteur différentiel : arrivée à vis (module de gauche), départ automatique vers le peigne (module de droite)
-function polesID(x) { return { arrN: x + 9, arrL: x + 25, N: x + U + 9, L: x + U + 25 }; }
+function polesID(x, bas) { return bas ? { arrN: x + 18, arrL: x + U + 16, N: x + 18, L: x + U + 16 } : { arrN: x + 9, arrL: x + 25, N: x + U + 9, L: x + U + 25 }; }
+// Disjoncteurs à bornes automatiques jusqu'à 20 A : deux entrées par pôle en sortie (photo du C16) ; une seule en 32 A
+const deuxEntrees = k => E[k].kind === "dj" && !E[k].direct && E[k].cal <= 20;
+function sortiesDj(k, x, i = 0) { const p = poles(x, 1), d = deuxEntrees(k) ? (i ? 2.9 : -2.9) : 0; return { N: p.N + d, L: p.L + d }; }
 function dessinerPeigne(grp, x1, x2, top, dentsN, dentsL) {
   const yN = top - 30, yL = top - 20, h = 8;
   el("rect", { class: "body", x: x1, y: yN, width: x2 - x1 - 8, height: h, rx: 2, fill: "#d9d7d0", stroke: "#8f8d86" }, grp);
@@ -508,7 +511,7 @@ function dessinerPeigne(grp, x1, x2, top, dentsN, dentsL) {
 function polesSPD(x) { return { arrN: x + 9, arrL: x + 25, N: x + U + 9, L: x + U + 25 }; }
 function arrivee(k, p) {
   if (E[k].kind === "spd") { const q = polesSPD(p.x); return { N: q.arrN, L: q.arrL }; }
-  return E[k].kind === "id" ? (q => ({ N: q.arrN, L: q.arrL }))(polesID(p.x)) : poles(p.x, p.n);
+  return E[k].kind === "id" ? (q => ({ N: q.arrN, L: q.arrL }))(polesID(p.x, E[k].departBas)) : poles(p.x, p.n);
 }
 
 function bornes(g, x, n, y, mode) {
@@ -531,22 +534,42 @@ function fenetre(g, x, top, w, lab) { // porte-repère transparent : nom du circ
   el("text", { x: x + w / 2, y: top + 40, "text-anchor": "middle", "font-size": lab.length > 5 && w < U ? 6.4 : lab.length > 3 && w < U ? 7.6 : 9.5, "font-weight": 700, fill: "#2b2a27" }, g, lab);
   el("rect", { x: x + 3, y: top + 27, width: w - 6, height: 19, rx: 2.5, fill: "url(#gVitre)", "pointer-events": "none" }, g);
 }
-function manette(g, x, y, w) { // levier noir relevé, voyant rouge visible dessous = en service
+function manette(g, x, y, w, gris) { // levier noir relevé, voyant rouge visible dessous = en service
   el("rect", { x: x - 1, y: y - 1, width: w + 2, height: 31, rx: 2.5, fill: "#bab7ae" }, g);
   el("rect", { x, y, width: w, height: 30, rx: 2, fill: "#1f1e1c" }, g);
   el("rect", { x, y: y + 17, width: w, height: 11, fill: "url(#gOn)" }, g);
   el("text", { x: x + w / 2, y: y + 25.3, "text-anchor": "middle", "font-size": 7, "font-weight": 700, fill: "#fff" }, g, "I ON");
-  el("rect", { x: x - 1.5, y: y + 3, width: w + 3, height: 14, rx: 2.5, fill: "url(#gLevier)", stroke: "#0f0e0d", "stroke-width": .6 }, g);
-  el("path", { d: `M${x + 1} ${y + 5.5}H${x + w - 1}`, stroke: "#8b8984", "stroke-width": 1, "stroke-linecap": "round" }, g);
+  el("rect", { x: x - 1.5, y: y + 3, width: w + 3, height: 14, rx: 2.5, fill: gris ? "url(#gLevierGris)" : "url(#gLevier)", stroke: gris ? "#6d6c69" : "#0f0e0d", "stroke-width": .6 }, g);
+  el("path", { d: `M${x + 1} ${y + 5.5}H${x + w - 1}`, stroke: gris ? "#c9c8c5" : "#8b8984", "stroke-width": 1, "stroke-linecap": "round" }, g);
 }
-function leviers(g, x, n, top) { // bornes automatiques du bas : levier bleu = neutre, gris = phase
+function leviers(g, x, n, top, deux) { // bornes automatiques du bas : levier bleu = neutre, gris = phase ; une ou deux entrées par pôle
   const p = poles(x, n), y = top + H - 27;
-  [[p.N, "#2f62c9", "#1f4596"], [p.L, "#a3a19b", "#77756f"]].forEach(([px, c, f]) => {
-    el("rect", { x: px - 6, y, width: 12, height: 24, rx: 2, fill: "#efede7", stroke: "#c3c0b7", "stroke-width": .8 }, g);
-    el("rect", { x: px - 5, y: y + 1, width: 10, height: 10, rx: 1.5, fill: c, stroke: f, "stroke-width": .8 }, g);
-    el("path", { d: `M${px - 2.6} ${y + 7.5}A2.6 2.6 0 0 1 ${px + 2.6} ${y + 7.5}Z`, fill: f }, g);
-    el("rect", { x: px - 3.5, y: y + 12.5, width: 7, height: 9, rx: 1.5, fill: "#33322f" }, g);
+  [[p.N, "#2f62c9", "#1f4596"], [p.L, "#a3a19b", "#6f6d67"]].forEach(([px, c, f]) => {
+    el("rect", { x: px - 6.6, y, width: 13.2, height: 24, rx: 2, fill: "#efede7", stroke: "#c3c0b7", "stroke-width": .8 }, g);
+    (deux ? [px - 2.9, px + 2.9] : [px]).forEach(cx => {
+      const l = deux ? 5.2 : 10;
+      el("rect", { x: cx - l / 2, y: y + 1, width: l, height: 10, rx: 1.2, fill: c, stroke: f, "stroke-width": .7 }, g);
+      el("path", { d: deux ? `M${cx - 1.4} ${y + 4}H${cx + 1.2}V${y + 8}H${cx - 1.4}` : `M${cx - 2.6} ${y + 7.5}A2.6 2.6 0 0 1 ${cx + 2.6} ${y + 7.5}Z`, fill: deux ? "none" : f, stroke: deux ? f : "none", "stroke-width": .9 }, g);
+      el("rect", { x: cx - (deux ? 2.2 : 3.5), y: y + 12.5, width: deux ? 4.4 : 7, height: 9, rx: 1.3, fill: "#33322f" }, g);
+    });
   });
+}
+function facadeID(g, x, top, w, m, lab) { // d'après la photo du DX³-ID 2P : manette grise à gauche, test en bas à droite
+  fenetre(g, x, top, w, lab);
+  el("rect", { x: x + 2, y: top + 49, width: w - 4, height: 71, rx: 2.5, fill: "url(#gNez)", stroke: "#cfccc3", "stroke-width": .9 }, g);
+  manette(g, x + 6, top + 52, 29, true);
+  el("text", { x: x + w - 5, y: top + 62, "text-anchor": "end", "font-size": 9, "font-weight": 700, fill: "#22211f" }, g, "30mA");
+  const bx = x + w - 28; // pictogramme de la classe
+  el("rect", { x: bx, y: top + 67, width: 12, height: 9, rx: 1, fill: "none", stroke: "#4a4945", "stroke-width": .7 }, g);
+  el("path", { d: `M${bx + 1.5} ${top + 70}q2.2 -2.4 4.5 0t4.5 0M${bx + 1.5} ${top + 73.8}q2.2 -2.4 4.5 0t4.5 0`, fill: "none", stroke: "#4a4945", "stroke-width": .8 }, g);
+  el("text", { x: x + w - 5, y: top + 75, "text-anchor": "end", "font-size": 8, "font-weight": 700, fill: "#22211f" }, g, m.classe || "A");
+  el("text", { x: x + 6, y: top + 91, "font-size": 5.6, fill: "#55534d" }, g, "DX³-ID");
+  el("text", { x: x + 6, y: top + 103, "font-size": 12.5, "font-weight": 700, fill: "#22211f", "letter-spacing": "-.3" }, g, m.rating[0]);
+  el("rect", { x: x + 6, y: top + 106, width: 17, height: 6.5, fill: "none", stroke: "#6b6a64", "stroke-width": .6 }, g);
+  el("text", { x: x + 14.5, y: top + 111.2, "text-anchor": "middle", "font-size": 5, fill: "#3a3936" }, g, "10000");
+  el("path", { d: `M${x + 6} ${top + 116}H${x + w - 33}`, stroke: "#d2232a", "stroke-width": 1.3 }, g);
+  el("rect", { x: x + w - 30, y: top + 104, width: 25, height: 13, rx: 2, fill: "#8d8c89", stroke: "#6d6c69", "stroke-width": .7 }, g);
+  el("text", { x: x + w - 17.5, y: top + 113.8, "text-anchor": "middle", "font-size": 9, "font-weight": 700, fill: "#f4f3f0" }, g, "T");
 }
 function facadeDj(g, x, top, w, m, lab) {
   const cx = x + w / 2;
@@ -603,37 +626,34 @@ function dessinerModule(k, x, top) {
   }
   el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "url(#gBody)", stroke: "#b9b6ad" }, g);
   if (m.kind === "id") {
-    const q = polesID(x), y = top + 4;
+    const q = polesID(x, m.departBas), y = top + 4, vis = (cx, cy) => {
+      el("circle", { cx, cy, r: 5.5, fill: "#cfcdc6", stroke: "#85837c" }, g);
+      el("path", { d: `M${cx - 3.5} ${cy}H${cx + 3.5}M${cx} ${cy - 3.5}V${cy + 3.5}`, stroke: "#5c5b56", "stroke-width": 1.3 }, g);
+    };
     el("rect", { x: x + 2, y, width: w - 4, height: 20, rx: 2, fill: "#dddbd4" }, g);
-    for (const cx of [q.arrN, q.arrL]) {
-      el("circle", { cx, cy: y + 10, r: 5.5, fill: "#cfcdc6", stroke: "#85837c" }, g);
-      el("path", { d: `M${cx - 3.5} ${y + 10}H${cx + 3.5}M${cx} ${y + 6.5}V${y + 13.5}`, stroke: "#5c5b56", "stroke-width": 1.3 }, g);
-    }
-    for (const cx of [q.N, q.L]) {
+    vis(q.arrN, y + 10); vis(q.arrL, y + 10);
+    if (!m.departBas) for (const cx of [q.N, q.L]) {
       el("rect", { x: cx - 4.5, y: y + 3, width: 9, height: 14, rx: 2, fill: "#3a3936" }, g);
       el("rect", { x: cx - 2.5, y: y + 5, width: 5, height: 4, rx: 1, fill: "#f2a33a" }, g);
     }
     el("rect", { x: x + 2, y: top + H - 24, width: w - 4, height: 20, rx: 2, fill: "#e4e2dc" }, g);
+    if (m.departBas) { vis(q.N, top + H - 14); vis(q.L, top + H - 14); }
   } else {
     bornes(g, x, n, top + 4, m.kind === "dj" && !m.direct ? "auto" : "vis");
-    if (m.kind === "dj" && !m.direct) leviers(g, x, n, top); else bornes(g, x, n, top + H - 24, "vis");
+    if (m.kind === "dj" && !m.direct) leviers(g, x, n, top, deuxEntrees(k)); else bornes(g, x, n, top + H - 24, "vis");
   }
   const lab = LABEL[k] || k;
   if (m.kind === "dj") facadeDj(g, x, top, w, m, lab);
+  else if (m.kind === "id") facadeID(g, x, top, w, m, lab);
   else {
     fenetre(g, x, top, w, lab);
     el("rect", { x: x + 4, y: top + 49, width: w - 8, height: 74, rx: 3, fill: "url(#gNez)", stroke: "#d4d1c8" }, g);
     el("text", { x: cx, y: top + 61, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: "#2b2a27" }, g, m.rating[0]);
     if (m.rating[1]) el("text", { x: cx, y: top + 118, "text-anchor": "middle", "font-size": 8, fill: "#55534d" }, g, m.rating[1]);
-    if (m.kind === "id") manette(g, cx - 14, top + 67, 28);
-    else { // appareil connecté : bouton et voyant, pas de manette
+    { // appareil connecté : bouton et voyant, pas de manette
       el("circle", { cx, cy: top + 71, r: 2.4, fill: "#5fb760", stroke: "#3c8a3e", "stroke-width": .6 }, g);
       el("rect", { x: cx - 8, y: top + 80, width: 16, height: 16, rx: 3, fill: "#dcdad3", stroke: "#a9a69c" }, g);
       el("path", { d: `M${cx - 5} ${top + 82.5}H${cx + 5}`, stroke: "#fff", "stroke-width": 1, "stroke-linecap": "round" }, g);
-    }
-    if (m.kind === "id") {
-      el("circle", { cx: x + w - 13, cy: top + 58, r: 6, fill: "#e6e4dd", stroke: "#85837c" }, g);
-      el("text", { x: x + w - 13, y: top + 61, "text-anchor": "middle", "font-size": 8, "font-weight": 700, fill: "#3a3936" }, g, "T");
     }
   }
   if (m.kind === "ct") {
@@ -647,7 +667,7 @@ function dessinerModule(k, x, top) {
     el("path", { d: `M${xs - 3} ${yb + 21}L${xs} ${yb + 27}L${xs + 3} ${yb + 21}Z`, fill: "#8e44ad" }, gd);
   }
   if (m.kind === "dj" && !E["WAGO_" + k] && !Object.values(E).some(t => t.kind === "tl" && t.circuit === k)) {
-    const p = poles(x, n), yb = top + H - 14;
+    const p = m.direct ? poles(x, n) : sortiesDj(k, x), yb = top + H - 14;
     const sec = m.section || "—";
     const ext = m.conducteur || (/^10 mm²/.test(sec) ? "Câble U-1000 R2V 3G10, sous gaine TPC à l'extérieur" : null) || (/R2V|câble/i.test(sec) ? "Câble U-1000 R2V (ou fil sous gaine selon le passage)" : /6 mm²/.test(sec) ? "Fil rigide H07V-R sous gaine ICTA Ø 25" : /2,5/.test(sec) ? "Gaine ICTA préfilée 3G2,5 (Ø 20)" : "Gaine ICTA préfilée 3G1,5 (Ø 16)");
     const gd = fil("DEP-" + k, PANEL_OF[k], "Départ du circuit " + (LABEL[k] || k), sec, k, null, {
@@ -689,10 +709,10 @@ function cablerWago(pos, P) {
   let canal = 0;
   [...wagos, ...directs].forEach((w, wi) => {
     const direct = E[w].kind === "dj";
-    const c = direct ? w : E[w].amont, pw = poles(pos[w].x, direct ? pos[w].n : 1), wTop = pos[w].top, yw = wTop + H - 14, dj = direct ? null : pos[c];
+    const c = direct ? w : E[w].amont, pw = direct ? sortiesDj(w, pos[w].x, 1) : poles(pos[w].x, 1), wTop = pos[w].top, yw = wTop + H - 14, dj = direct ? null : pos[c];
     // arrivée du disjoncteur
     if (dj) {
-      const pj = poles(dj.x, dj.n), yb = dj.top + H - 14, memeRangee = dj.top === wTop;
+      const pj = sortiesDj(c, dj.x), yb = dj.top + H - 14, memeRangee = dj.top === wTop;
       ["N", "L"].forEach(pol => {
         const xs = pol === "N" ? pj.N : pj.L, xe = pol === "N" ? pw.N : pw.L, col = pol === "N" ? BLEU : ROUGE;
         const ylev = wTop + H + 30 + (wi * 2 + (pol === "L")) * 4;
@@ -932,6 +952,7 @@ function dessiner(pk) {
   degrade("gNez", true, [[0, "#e9e7e1"], [.12, "#fdfcfa"], [.8, "#f7f5f1"], [1, "#dedbd3"]]);
   degrade("gVitre", false, [[0, "#bfe0ec", .55], [.35, "#ffffff", .1], [1, "#a9cfdd", .38]]);
   degrade("gLevier", false, [[0, "#55534f"], [.35, "#2f2e2b"], [1, "#121110"]]);
+  degrade("gLevierGris", false, [[0, "#b1b0ad"], [.4, "#8d8c89"], [1, "#6f6e6b"]]);
   degrade("gOn", false, [[0, "#a3161c"], [.5, "#dc2a31"], [1, "#c51f26"]]);
   const gr = el("linearGradient", { id: "gRail", x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
   el("stop", { offset: 0, "stop-color": "#d5d4cf" }, gr); el("stop", { offset: .5, "stop-color": "#a9a8a2" }, gr); el("stop", { offset: 1, "stop-color": "#c9c8c2" }, gr);
@@ -953,9 +974,22 @@ function dessiner(pk) {
 
     r.groupes.forEach(gp => {
       const g = hitGroup(gp.id), first = pos[gp.members[0]], last = pos[gp.members.at(-1)];
-      const x1 = E[gp.members[0]].kind === "id" ? first.x + U + 2 : first.x + 4, x2 = last.x + last.n * U - 2;
-      const ps = gp.members.map(k => E[k].kind === "id" ? polesID(pos[k].x) : poles(pos[k].x, pos[k].n));
+      const tete = gp.members[0], bas = E[tete].departBas, app = bas ? gp.members.slice(1) : gp.members;
+      const x1 = bas ? pos[app[0]].x + 4 : E[tete].kind === "id" ? first.x + U + 2 : first.x + 4, x2 = last.x + last.n * U - 2;
+      const ps = app.map(k => E[k].kind === "id" ? polesID(pos[k].x) : poles(pos[k].x, pos[k].n));
       dessinerPeigne(g, x1, x2, top, ps.map(p => p.N), ps.map(p => p.L));
+      if (bas) { // départ bas à vis : deux fils souples remontent à droite du groupe jusqu'à la borne du peigne
+        const q = polesID(first.x, true), yb = top + H - 14, bx = x2 - 14;
+        const gf = fil("FIL-" + tete + "-BAS", pk, "Départ de " + (LABEL[tete] || tete) + " → peigne", "10 mm²", tete, gp.id, {
+          type: "Alimentation du peigne depuis les bornes basses de l'interrupteur différentiel",
+          infos: [["Section", "10 mm²"], ["Conducteur", SOUPLE], ["Côté différentiel", "Bornes à vis du bas"], ["Côté peigne", "Borne de raccordement Legrand 4 052 07 (1P+N, 6 à 25 mm², 63 A), enfichée sur les bornes automatiques de " + (LABEL[app.at(-1)] || app.at(-1))], ["Passage", "Sous la rangée, puis par les emplacements libres de droite"]] });
+        [[`M${q.N} ${yb}V${top + H + 44}H${x2 + 24}V${top - 26}H${bx + 10}`, BLEU], [`M${q.L} ${yb}V${top + H + 35}H${x2 + 14}V${top - 16}H${bx + 10}`, ROUGE]].forEach(([d, c]) => {
+          el("path", { class: "wire-hit", d }, gf);
+          el("path", { class: "wire", d, stroke: c, "stroke-width": 3, fill: "none", "stroke-linejoin": "round" }, gf);
+        });
+        el("rect", { class: "body", x: bx, y: top - 33, width: 15, height: 25, rx: 2, fill: "#f6f4ef", stroke: "#8f8d86" }, gf);
+        [[top - 26, BLEU], [top - 16, ROUGE]].forEach(([cy, c]) => el("circle", { cx: bx + 7.5, cy, r: 3.2, fill: "#cfcdc6", stroke: c, "stroke-width": 1.4 }, gf));
+      }
     });
   });
 
@@ -1050,7 +1084,7 @@ function dessiner(pk) {
     el("text", { x: tx + 16, y: ty + 3.5, "font-size": 9, class: "gtl-ink" }, gt, "tore du délesteur");
   }
   P.rows.flatMap(r => r.items).filter(k => E[k].feed && pos[E[k].feed]).forEach(k => {
-    const src = pos[E[k].feed], dst = pos[k], ps = poles(src.x, src.n), pd = poles(dst.x, dst.n);
+    const src = pos[E[k].feed], dst = pos[k], ps = E[E[k].feed].kind === "dj" ? sortiesDj(E[k].feed, src.x, E[k].kind === "ct" ? 0 : 1) : poles(src.x, src.n), pd = poles(dst.x, dst.n);
     const j = parRangeeFeed[dst.top] = (parRangeeFeed[dst.top] ?? -1) + 1;
     const yb = dst.top + H - 14, yN = dst.top + H + 44 + j * 12, yL = yN + 5;
     const grp = fil("FIL-" + k, pk, "Alimentation de " + (LABEL[k] || k), "1,5 mm²", E[k].feed, k, {
