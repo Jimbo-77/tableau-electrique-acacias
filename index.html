@@ -578,6 +578,34 @@ function facadeID(g, x, top, w, m, lab) { // d'après la photo du DX³-ID 2P : m
   el("rect", { x: x + w - 30, y: top + 104, width: 25, height: 13, rx: 2, fill: "#8d8c89", stroke: "#6d6c69", "stroke-width": .7 }, g);
   el("text", { x: x + w - 17.5, y: top + 113.8, "text-anchor": "middle", "font-size": 9, "font-weight": 700, fill: "#f4f3f0" }, g, "T");
 }
+function visser(g, cx, cy, r = 5) {
+  el("circle", { cx, cy, r, fill: "#cfcdc6", stroke: "#85837c" }, g);
+  el("path", { d: `M${cx - r * .62} ${cy}H${cx + r * .62}M${cx} ${cy - r * .62}V${cy + r * .62}`, stroke: "#5c5b56", "stroke-width": 1.2 }, g);
+}
+function facadeCT(g, x, top, w, m, lab) { // d'après la photo du contacteur connecté 20 AX
+  const p = poles(x, 1), t = (tx, ty, s, txt, a = "middle", c = "#3a3936", gras) => el("text", { x: tx, y: ty, "text-anchor": a, "font-size": s, fill: c, ...(gras ? { "font-weight": 700 } : {}) }, g, txt);
+  el("rect", { x: x + 2, y: top + 4, width: w - 4, height: 20, rx: 2, fill: "#dddbd4" }, g);
+  visser(g, p.N, top + 16.5, 4.6); visser(g, p.L, top + 16.5, 4.6); // commande filaire : inutilisée
+  t(p.N, top + 10.2, 5.2, "C1"); t(p.L, top + 10.2, 5.2, "C2");
+  fenetre(g, x, top, w, lab);
+  el("rect", { x: x + 2, y: top + 49, width: w - 4, height: 62, rx: 2.5, fill: "url(#gNez)", stroke: "#cfccc3", "stroke-width": .9 }, g);
+  t(x + 5, top + 59, 8.6, "20AX", "start", "#22211f", true);
+  [["I ON", "#3a3936"], ["AUTO", "#3a3936"], ["O OFF", "none"]].forEach(([txt, f], i) => { // états du voyant
+    el("circle", { cx: x + 7, cy: top + 64.4 + i * 5.6, r: 1.5, fill: f, stroke: "#3a3936", "stroke-width": .5 }, g);
+    t(x + 10.5, top + 66.2 + i * 5.6, 4.6, txt, "start");
+  });
+  const wx = x + w - 7, wy = top + 70; // connecté
+  el("circle", { cx: wx, cy: wy, r: 1, fill: "#3a3936" }, g);
+  [2.6, 4.6].forEach(d => el("path", { d: `M${wx - d * .75} ${wy - d * .66}A${d} ${d} 0 0 1 ${wx + d * .75} ${wy - d * .66}`, fill: "none", stroke: "#3a3936", "stroke-width": 1, "stroke-linecap": "round" }, g));
+  el("rect", { x: x + 4, y: top + 80, width: w - 8, height: 8.5, rx: 2, fill: "url(#gLevierGris)", stroke: "#6d6c69", "stroke-width": .5 }, g);
+  el("rect", { x: x + 7.5, y: top + 82.3, width: 8, height: 4, rx: 2, fill: "#141312" }, g);
+  el("rect", { x: x + 11, y: top + 92, width: 12, height: 10, rx: 1.8, fill: "#4a4945", stroke: "#2b2a27", "stroke-width": .6 }, g);
+  el("rect", { x: x + 12.8, y: top + 93.6, width: 8.4, height: 6, rx: 1, fill: "#77756f" }, g);
+  el("path", { d: `M${x + 4.5} ${top + 92}V${top + 105}q0 2 2 2H${x + w - 5}`, stroke: "#d2232a", "stroke-width": 1.3, fill: "none" }, g);
+  el("rect", { x: x + 2, y: top + 112, width: w - 4, height: H - 115, rx: 2, fill: "#e4e2dc" }, g);
+  visser(g, p.L, top + 120, 4.6); visser(g, p.N, top + H - 14, 4.6); visser(g, p.L, top + H - 14, 4.6);
+  t(p.L - 6, top + 119, 4.8, "Load", "end"); t(x + 3.6, top + H - 12, 4.8, "N"); t(x + w - 3.4, top + H - 12, 4.8, "L");
+}
 function facadeDj(g, x, top, w, m, lab) {
   const cx = x + w / 2;
   fenetre(g, x, top, w, lab);
@@ -663,13 +691,14 @@ function dessinerModule(k, x, top) {
     }
     el("rect", { x: x + 2, y: top + H - 24, width: w - 4, height: 20, rx: 2, fill: "#e4e2dc" }, g);
     if (m.departBas) { vis(q.N, top + H - 14); vis(q.L, top + H - 14); }
-  } else {
+  } else if (m.kind !== "ct") {
     bornes(g, x, n, top + 4, m.kind === "dj" && !m.direct ? "auto" : "vis");
     if (m.kind === "dj" && !m.direct) leviers(g, x, n, top, deuxEntrees(k)); else bornes(g, x, n, top + H - 24, "vis");
   }
   const lab = LABEL[k] || k;
   if (m.kind === "dj") facadeDj(g, x, top, w, m, lab);
   else if (m.kind === "id") facadeID(g, x, top, w, m, lab);
+  else if (m.kind === "ct") facadeCT(g, x, top, w, m, lab);
   else {
     fenetre(g, x, top, w, lab);
     el("rect", { x: x + 4, y: top + 49, width: w - 8, height: 74, rx: 3, fill: "url(#gNez)", stroke: "#d4d1c8" }, g);
@@ -688,13 +717,13 @@ function dessinerModule(k, x, top) {
     el("text", { x: cx, y: top + 68.3, "text-anchor": "middle", "font-size": 8.5, "font-weight": 600, fill: "#3a3936" }, g, "option");
   }
   if (m.kind === "ct") {
-    const yb = top + H - 14, xs = cx;
+    const yb = top + H - 14, xs = cx, yl = top + 120, xl = poles(x, 1).L;
     const gd = fil("DEP-" + k, PANEL_OF[k], "Sortie du contacteur : éclairage du jardin", "1,5 mm²", k, null, {
       type: "Ligne vers l'éclairage du jardin, depuis la borne Load du contacteur",
       infos: [["Section", "1,5 mm²"], ["Conducteurs", "Phase commutée depuis Load, neutre depuis la borne N du contacteur (second fil), terre depuis le bornier de terre"], ["En extérieur", "Câble U-1000 R2V 3G1,5, sous gaine TPC si enterré"]] });
-    el("rect", { x: xs - 3, y: yb - 4, width: 6, height: 8, rx: 1.5, fill: "#8e44ad" }, gd);
-    el("path", { class: "wire-hit", d: `M${xs} ${yb}V${yb + 28}` }, gd);
-    el("path", { d: `M${xs} ${yb}V${yb + 24}`, stroke: "#8e44ad", "stroke-width": 2.2 }, gd);
+    el("circle", { cx: xl, cy: yl, r: 5.4, fill: "none", stroke: "#8e44ad", "stroke-width": 1.6 }, gd);
+    el("path", { class: "wire-hit", d: `M${xl} ${yl}L${xs} ${yl + 7}V${yb + 28}` }, gd);
+    el("path", { d: `M${xl - 1} ${yl}L${xs} ${yl + 7}V${yb + 24}`, fill: "none", stroke: "#8e44ad", "stroke-width": 2.2 }, gd);
     el("path", { d: `M${xs - 3} ${yb + 21}L${xs} ${yb + 27}L${xs + 3} ${yb + 21}Z`, fill: "#8e44ad" }, gd);
   }
   if (m.kind === "dj" && !E["WAGO_" + k] && !Object.values(E).some(t => t.kind === "tl" && t.circuit === k)) {
