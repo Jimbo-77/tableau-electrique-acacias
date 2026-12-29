@@ -275,7 +275,7 @@ const E = {
     note: "Déjà en ta possession : rien à acheter. Placé à côté du circuit VDI qui l'alimente, près du coffret réseau. Le Wi-Fi doit bien couvrir la GTL." },
   DELEST: { kind: "gw", n: 1, rating: ["DÉL.", "80A"], nom: "Délesteur connecté – Mesure du total et délestage", type: "Délesteur connecté Drivia with Netatmo, livré avec un tore de mesure 80 A, 1 module",
     ref: "Legrand 4 121 72", feed: "VDI",
-    infos: [["Alimentation", "L et N en 1,5 mm² depuis le disjoncteur VDI (C16) : la notice demande une protection de C2 à C16"], ["Bornes", "2 × 1,5 mm² max par borne : arrivée VDI + reprise vers le Module Control"], ["Tore de mesure", "Sur la phase 16 mm² d'arrivée, entre le disjoncteur Enedis et le répartiteur (rangée 3). Câble du tore : 800 mm. Respecter le sens de la flèche"], ["Mesure", "Puissance et consommation totales de la maison dans l'App Home + Control"], ["Délestage", "Borne de recharge en priorité ; seuls les appareils connectés peuvent être délestés, pas la PAC ni la plaque"], ["Notice", "Legrand LE12747AC et F03109FR-09"]],
+    infos: [["Alimentation", "L et N en 1,5 mm² depuis le disjoncteur VDI (C16) : la notice demande une protection de C2 à C16"], ["Bornes", "2 × 1,5 mm² max par borne : arrivée VDI + reprise vers le Module Control. Non visibles de face : dessinées sous l'appareil, position à confirmer sur la notice papier"], ["Connecteur COIL", "En haut : câble noir du tore, simplement enfiché"], ["Tore de mesure", "Sur la phase 16 mm² d'arrivée, entre le disjoncteur Enedis et le répartiteur (rangée 3). Câble du tore : 800 mm. Respecter le sens de la flèche"], ["Mesure", "Puissance et consommation totales de la maison dans l'App Home + Control"], ["Délestage", "Borne de recharge en priorité ; seuls les appareils connectés peuvent être délestés, pas la PAC ni la plaque"], ["Notice", "Legrand LE12747AC et F03109FR-09"]],
     usage: "Mesure la consommation totale et coupe la recharge de la voiture avant que le disjoncteur Enedis ne déclenche.",
     note: "Ne pas ajouter d'écocompteur : le délestage de la borne exige son absence (guide Legrand PRT224003). Ne pas activer en plus la modulation par le Linky dans la borne : un seul mode de gestion à la fois." },
   CT20: { kind: "ct", n: 1, rating: ["CT", "20A"], nom: "Contacteur connecté 20 A – Éclairage jardin", type: "Contacteur connecté multifonction silencieux 1P 20 AX",
@@ -612,6 +612,45 @@ function facadeCT(g, x, top, w, m, lab) { // d'après les photos du contacteur c
   visser(g, p.L, top + 120, 4.6); visser(g, p.N, top + H - 14, 4.6); visser(g, p.L, top + H - 14, 4.6);
   t(p.L - 6, top + 119, 4.8, "Load", "end"); t(x + 3.6, top + H - 12, 4.8, "N"); t(x + w - 3.4, top + H - 12, 4.8, "L");
 }
+function facadeDelest(g, x, top, w, m, lab) { // d'après les photos du délesteur connecté 4 121 72
+  const enc = "#3a4048";
+  el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "url(#gBody)", stroke: "#b9b6ad" }, g);
+  el("path", { d: `M${x + 3} ${top + 2}H${x + w - 3}V${top + 21}H${x + 3}Z`, fill: "#cfcdc6" }, g);
+  el("text", { x: x + w - 4, y: top + 9.5, "text-anchor": "end", "font-size": 5.4, fill: enc }, g, "COIL");
+  el("rect", { x: x + 8, y: top + 16, width: 11, height: 5, rx: 1, fill: "#f4f3ef", stroke: "#8f8d86", "stroke-width": .6 }, g);
+  fenetre(g, x, top, w, lab);
+  el("rect", { x: x + 2, y: top + 49, width: w - 4, height: 62, rx: 2.5, fill: "url(#gNez)", stroke: "#cfccc3", "stroke-width": .9 }, g);
+  [[52, 1], [60, 0]].forEach(([dy, off]) => { // pictogrammes : appareil délesté / autorisé
+    el("rect", { x: x + 5.5, y: top + dy, width: 13, height: 6.4, rx: 3.2, fill: "none", stroke: enc, "stroke-width": .7 }, g);
+    el("circle", { cx: x + (off ? 15.2 : 8.8), cy: top + dy + 3.2, r: 2.5, fill: "none", stroke: enc, "stroke-width": .7 }, g);
+    el("path", { d: off ? `M${x + 7.6} ${top + dy + 1.8}l2.8 2.8m0 -2.8l-2.8 2.8` : `M${x + 12.8} ${top + dy + 3.2}l1.4 1.6l2.4 -3.4`, fill: "none", stroke: enc, "stroke-width": .9 }, g);
+  });
+  const wx = x + w - 8, wy = top + 58;
+  el("circle", { cx: wx, cy: wy, r: 1, fill: enc }, g);
+  [2.6, 4.6].forEach(d => el("path", { d: `M${wx - d * .75} ${wy - d * .66}A${d} ${d} 0 0 1 ${wx + d * .75} ${wy - d * .66}`, fill: "none", stroke: enc, "stroke-width": 1, "stroke-linecap": "round" }, g));
+  el("circle", { cx: x + 12, cy: top + 75.5, r: 3.6, fill: "#101010", stroke: "#a9a69c", "stroke-width": .9 }, g); // voyant
+  el("circle", { cx: x + 10.9, cy: top + 74.4, r: .8, fill: "#fff" }, g);
+  el("rect", { x: x + 12.5, y: top + 91, width: 11, height: 7, rx: 1.4, fill: "#a5a49f", stroke: "#6d6c69", "stroke-width": .7 }, g);
+  el("rect", { x: x + 15, y: top + 93, width: 6, height: 3, rx: .6, fill: "none", stroke: "#6d6c69", "stroke-width": .5 }, g);
+  el("rect", { x: x + w - 9.5, y: top + 81, width: 2, height: 15, fill: enc }, g);
+  el("text", { "font-size": 4.4, fill: enc, transform: `translate(${x + w - 3.6},${top + 97}) rotate(-90)` }, g, "4 121 72");
+  el("path", { d: `M${x + 5} ${top + 81}V${top + 105}q0 2 2 2H${x + w - 5}`, stroke: "#d2232a", "stroke-width": 1.3, fill: "none" }, g);
+  el("path", { d: `M${x + 3} ${top + 124}H${x + w - 3}`, stroke: "#d0cdc5", "stroke-width": .9 }, g); // bas plein : N et L arrivent par-dessous
+}
+function dessinerTore(P, pos) { // câble noir du délesteur jusqu'au tore posé sur la phase d'arrivée
+  if (!pos.REPART || !pos.DELEST) return;
+  const d = pos.DELEST, rg = P.rows.find(r => r.items.includes("DELEST")).items, der = pos[rg[rg.length - 1]];
+  const xc = d.x + 13.5, yt = d.top - 11, xr = der.x + der.n * U + 8, tx = pos.REPART.x + 47.5, ty = pos.REPART.top - 8.5, yh = pos.REPART.top - 48, gt = hitGroup("DELEST");
+  const c = `M${xc} ${d.top + 11}V${yt + 8}Q${xc} ${yt} ${xc + 8} ${yt}H${xr - 8}Q${xr} ${yt} ${xr} ${yt + 8}V${yh - 8}Q${xr} ${yh} ${xr - 8} ${yh}H${tx + 30}Q${tx + 22} ${yh} ${tx + 22} ${yh + 8}V${ty - 5}Q${tx + 22} ${ty} ${tx + 17} ${ty}H${tx + 12}`;
+  el("path", { d: `M${xc - 1.2} ${d.top + 17}V${d.top + 10}`, stroke: "#c0392b", "stroke-width": 1.4 }, gt);
+  el("path", { d: `M${xc + 1.2} ${d.top + 17}V${d.top + 10}`, stroke: "#111", "stroke-width": 1.4 }, gt);
+  el("path", { class: "wire-hit", d: c }, gt);
+  el("path", { d: c, fill: "none", stroke: "#a3a19a", "stroke-width": 5.6, "stroke-linejoin": "round" }, gt);
+  el("path", { d: c, fill: "none", stroke: "#161617", "stroke-width": 4, "stroke-linejoin": "round" }, gt);
+  el("rect", { x: tx - 13, y: ty - 7, width: 26, height: 14, rx: 2.5, fill: "#161617", stroke: "#a3a19a", "stroke-width": 1 }, gt);
+  el("path", { d: `M${tx} ${ty - 5}V${ty + 4}M${tx - 3} ${ty + 1}L${tx} ${ty + 5}L${tx + 3} ${ty + 1}`, stroke: "#e8e6df", "stroke-width": 1.3, fill: "none" }, gt); // sens du courant
+  el("text", { x: tx + 28, y: ty + 3.5, "font-size": 9, class: "gtl-ink" }, gt, "tore du délesteur");
+}
 function facadeDj(g, x, top, w, m, lab) {
   const cx = x + w / 2;
   fenetre(g, x, top, w, lab);
@@ -675,6 +714,7 @@ function dessinerModule(k, x, top) {
     el("path", { d: `M${x + 7.5} ${top + 114}L${x + 4} ${top + 117}L${x + 7.5} ${top + 120}`, stroke: "#2b2a27", "stroke-width": 1, fill: "none" }, g);
     return;
   }
+  if (k === "DELEST") { facadeDelest(g, x, top, w, m, LABEL[k]); return; }
   if (m.kind === "spd") { dessinerSPD(g, k, x, top, w); terreSPD(k, cx + 16, top); return; }
   if (m.reserve) {
     el("rect", { x: x - 2, y: top - 2, width: w + 4, height: H + 4, rx: 5, fill: "none", stroke: "#6b6a64", "stroke-dasharray": "4 3" }, g);
@@ -1023,8 +1063,8 @@ function dessiner(pk) {
   const pos = {};
   P.rows.forEach((r, i) => {
     const top = TOP + i * PITCH;
-    el("text", { class: "titre-rangee", x: RAIL_X, y: top - (r.items.some(k => E[k].kind === "tl") ? 90 : 66), "font-size": 12.5, "font-weight": 650 }, svg, r.label);
-    if (r.note) el("text", { class: "titre-rangee", x: RAIL_X, y: top - 50, "font-size": 11.5 }, svg, r.note);
+    el("text", { class: "titre-rangee", x: RAIL_X, y: top - (r.items.some(k => E[k].kind === "tl") ? 90 : r.items.includes("REPART") && r.items.length > 1 ? 74 : 66), "font-size": 12.5, "font-weight": 650 }, svg, r.label);
+    if (r.note) el("text", { class: "titre-rangee", x: RAIL_X, y: top - (r.items.includes("REPART") ? 58 : 50), "font-size": 11.5 }, svg, r.note);
     const railW = P.modules * U + 16;
     const gr = el("g", { class: "decor" });
     el("rect", { x: RAIL_X - 8, y: top + H / 2 - 11, width: railW, height: 22, rx: 2, fill: "url(#gRail)" }, gr);
@@ -1129,19 +1169,15 @@ function dessiner(pk) {
 
   // Petites alimentations repiquées en sortie d'un disjoncteur (bornes du bas -> bornes du bas)
   const parRangeeFeed = {};
-  if (pos.REPART && pos.DELEST) { // tore de mesure du délesteur sur la phase d'arrivée
-    const tx = pos.REPART.x + 48, ty = pos.REPART.top - 8, gt = hitGroup("DELEST");
-    el("rect", { x: tx - 11, y: ty - 6, width: 22, height: 12, rx: 5, fill: "#2f3338", stroke: "#e0a21b", "stroke-width": 1.8 }, gt);
-    el("text", { x: tx + 16, y: ty + 3.5, "font-size": 9, class: "gtl-ink" }, gt, "tore du délesteur");
-  }
   P.rows.flatMap(r => r.items).filter(k => E[k].feed && pos[E[k].feed]).forEach(k => {
     const src = pos[E[k].feed], dst = pos[k], ps = E[E[k].feed].kind === "dj" ? sortiesDj(E[k].feed, src.x, E[k].kind === "ct" ? 0 : 1) : poles(src.x, src.n), pd = poles(dst.x, dst.n);
     const j = parRangeeFeed[dst.top] = (parRangeeFeed[dst.top] ?? -1) + 1;
     const yb = dst.top + H - 14, yN = dst.top + H + 44 + j * 12, yL = yN + 5;
+    const ys = E[k].feed === "DELEST" ? dst.top + H + 1 : yb, yd = k === "DELEST" ? dst.top + H + 1 : yb; // bornes du délesteur sous l'appareil, invisibles de face
     const grp = fil("FIL-" + k, pk, "Alimentation de " + (LABEL[k] || k), "1,5 mm²", E[k].feed, k, {
       type: E[E[k].feed].kind === "dj" ? "Repiquage en sortie du disjoncteur " + (LABEL[E[k].feed] || E[k].feed) : "Reprise sur les bornes du délesteur connecté",
       infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5")], ["Protection", E[E[k].feed].kind === "dj" ? "Disjoncteur " + (LABEL[E[k].feed] || E[k].feed) + " " + E[E[k].feed].cal + " A" : "Disjoncteur VDI 16 A"]] });
-    for (const [d, c] of [[`M${ps.N} ${yb}V${yN}H${pd.N}V${yb}`, BLEU], [`M${ps.L} ${yb}V${yL}H${pd.L}V${yb}`, ROUGE]]) {
+    for (const [d, c] of [[`M${ps.N} ${ys}V${yN}H${pd.N}V${yd}`, BLEU], [`M${ps.L} ${ys}V${yL}H${pd.L}V${yd}`, ROUGE]]) {
       el("path", { class: "wire-hit", d }, grp);
       el("path", { class: "wire", d, stroke: c, "stroke-width": 2.2, fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round" }, grp);
     }
@@ -1241,6 +1277,7 @@ function dessiner(pk) {
     trace(gf, `${dp.pN}V${yN}H${a.N}V${yT}`, BLEU);
     trace(gf, `${dp.pL}V${yL}H${a.L}V${yT}`, ROUGE);
   });
+  dessinerTore(P, pos); // en dernier : le tore entoure la phase déjà tracée
 }
 
 /* =====================================================================
