@@ -270,7 +270,7 @@ const E = {
   /* ---------- Matériel connecté déjà possédé ---------- */
   MCTRL: { kind: "gw", n: 2.5, rating: ["CTRL", "Wi-Fi"], nom: "Module Control – Passerelle Drivia with Netatmo", type: "Passerelle modulaire Wi-Fi ⇄ radio",
     ref: "Legrand 4 121 81 (déjà possédé)", feed: "DELEST",
-    infos: [["Consommation", "2 W maximum"], ["Raccordement", "Bornes à vis, L et N repris sur le délesteur voisin (circuit VDI)"], ["Réseau", "Wi-Fi 2,4 GHz"]],
+    infos: [["Consommation", "2 W maximum"], ["Raccordement", "Bornes à vis sous capot, L et N repris sur le délesteur voisin (circuit VDI). Position en bas déduite de la fiche technique, qui fait passer le peigne en haut : à vérifier sur l'appareil"], ["Bornes", "2 × 2,5 mm² max par borne, dénudage 9 mm, serrage 0,5 Nm"], ["Protection", "16 A au plus (fiche F04582FR) : convient avec le VDI en C16"], ["Voyant", "Éteint en fonctionnement normal"], ["Réseau", "Wi-Fi 2,4 GHz"]],
     usage: "Relie les télérupteurs, le contacteur et les commandes sans fil « with Netatmo » à l'App Home + Control (et à HomeKit).",
     note: "Déjà en ta possession : rien à acheter. Placé à côté du circuit VDI qui l'alimente, près du coffret réseau. Le Wi-Fi doit bien couvrir la GTL." },
   DELEST: { kind: "gw", n: 1, rating: ["DÉL.", "80A"], nom: "Délesteur connecté – Mesure du total et délestage", type: "Délesteur connecté Drivia with Netatmo, livré avec un tore de mesure 80 A, 1 module",
@@ -612,6 +612,28 @@ function facadeCT(g, x, top, w, m, lab) { // d'après les photos du contacteur c
   visser(g, p.L, top + 120, 4.6); visser(g, p.N, top + H - 14, 4.6); visser(g, p.L, top + H - 14, 4.6);
   t(p.L - 6, top + 119, 4.8, "Load", "end"); t(x + 3.6, top + H - 12, 4.8, "N"); t(x + w - 3.4, top + H - 12, 4.8, "L");
 }
+function facadeControl(g, x, top, w, lab) { // d'après les photos du Module Control 4 121 81B : bornes sous capot, invisibles de face
+  const enc = "#3a4048", cx = x + w / 2, bas = top + H, y1 = top + 38, y2 = top + 126;
+  el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "url(#gBody)", stroke: "#b9b6ad" }, g);
+  [[top, 1], [bas, -1]].forEach(([y, s]) => { // encoches et fentes des capots, haut et bas
+    el("path", { d: `M${cx - 25} ${y + s * .6}L${cx - 18} ${y + s * 6}Q${cx} ${y + s * 13} ${cx + 18} ${y + s * 6}L${cx + 25} ${y + s * .6}Z`, fill: "#bdbbb4", stroke: "#9c9a93", "stroke-width": .7 }, g);
+    el("path", { d: `M${cx - 19} ${y + s * 13}Q${cx} ${y + s * 21} ${cx + 19} ${y + s * 13}`, fill: "none", stroke: "#1b1b1b", "stroke-width": 1.8, "stroke-linecap": "round" }, g);
+  });
+  el("rect", { x: x + 1.5, y: y1, width: w - 3, height: y2 - y1, rx: 2.5, fill: "url(#gNez)", stroke: "#c4c1b8", "stroke-width": .9 }, g);
+  el("text", { x: cx, y: y1 + 13, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: "#2b2a27" }, g, lab);
+  el("circle", { cx: x + 20, cy: y1 + 29, r: 6, fill: "#141414", stroke: "#a9a69c", "stroke-width": 1 }, g); // bouton de configuration
+  el("circle", { cx: x + 20, cy: y1 + 29, r: 3.6, fill: "none", stroke: "#3d3d3d", "stroke-width": .8 }, g);
+  el("circle", { cx, cy: y1 + 45, r: 2.6, fill: "#101010", stroke: "#a9a69c", "stroke-width": .6 }, g); // voyant : éteint en fonctionnement normal
+  const gx = x + 20, gy = y1 + 46; // engrenage
+  el("circle", { cx: gx, cy: gy, r: 3, fill: "none", stroke: "#8a887f", "stroke-width": .9 }, g);
+  el("circle", { cx: gx, cy: gy, r: 1.1, fill: "none", stroke: "#8a887f", "stroke-width": .6 }, g);
+  el("path", { d: [0, 45, 90, 135, 180, 225, 270, 315].map(a => { const c = Math.cos(a * Math.PI / 180), n = Math.sin(a * Math.PI / 180); return `M${gx + c * 3.2} ${gy + n * 3.2}L${gx + c * 4.6} ${gy + n * 4.6}`; }).join(""), stroke: "#8a887f", "stroke-width": 1.3 }, g);
+  const wx = x + 18, wy = y1 + 73;
+  [3, 6.5, 10].forEach(d => el("path", { d: `M${wx - d * .75} ${wy - d * .66}A${d} ${d} 0 0 1 ${wx + d * .75} ${wy - d * .66}`, fill: "none", stroke: enc, "stroke-width": 1.9 }, g));
+  el("rect", { x: x + w - 11.5, y: y1 + 62, width: 2.2, height: 14, fill: enc }, g);
+  el("text", { "font-size": 4.6, fill: enc, transform: `translate(${x + w - 4.6},${y1 + 76.5}) rotate(-90)` }, g, "4 121 81B");
+  el("path", { d: `M${x + 4.5} ${y1 + 62}V${y1 + 80}q0 2.5 2.5 2.5H${x + w - 5}`, stroke: "#d2232a", "stroke-width": 1.4, fill: "none" }, g);
+}
 function facadeDelest(g, x, top, w, m, lab) { // d'après les photos du délesteur connecté 4 121 72
   const enc = "#3a4048";
   el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "url(#gBody)", stroke: "#b9b6ad" }, g);
@@ -717,6 +739,7 @@ function dessinerModule(k, x, top) {
     el("path", { d: `M${x + 7.5} ${top + 114}L${x + 4} ${top + 117}L${x + 7.5} ${top + 120}`, stroke: "#2b2a27", "stroke-width": 1, fill: "none" }, g);
     return;
   }
+  if (k === "MCTRL") { facadeControl(g, x, top, w, LABEL[k]); return; }
   if (k === "DELEST") { facadeDelest(g, x, top, w, m, LABEL[k]); return; }
   if (m.kind === "spd") { dessinerSPD(g, k, x, top, w); terreSPD(k, cx + 16, top); return; }
   if (m.reserve) {
@@ -1176,7 +1199,7 @@ function dessiner(pk) {
     const src = pos[E[k].feed], dst = pos[k], ps = E[E[k].feed].kind === "dj" ? sortiesDj(E[k].feed, src.x, E[k].kind === "ct" ? 0 : 1) : poles(src.x, src.n), pd = poles(dst.x, dst.n);
     const j = parRangeeFeed[dst.top] = (parRangeeFeed[dst.top] ?? -1) + 1;
     const yb = dst.top + H - 14, yN = dst.top + H + 44 + j * 12, yL = yN + 5;
-    const ys = E[k].feed === "DELEST" ? dst.top + H + 17 : yb, yd = k === "DELEST" ? dst.top + H + 17 : yb; // connecteur du délesteur, sous l'appareil
+    const ys = E[k].feed === "DELEST" ? dst.top + H + 17 : yb, yd = k === "DELEST" ? dst.top + H + 17 : k === "MCTRL" ? dst.top + H + 1 : yb; // connecteur du délesteur, sous l'appareil
     const grp = fil("FIL-" + k, pk, "Alimentation de " + (LABEL[k] || k), "1,5 mm²", E[k].feed, k, {
       type: E[E[k].feed].kind === "dj" ? "Repiquage en sortie du disjoncteur " + (LABEL[E[k].feed] || E[k].feed) : "Reprise sur les bornes du délesteur connecté",
       infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5")], ["Protection", E[E[k].feed].kind === "dj" ? "Disjoncteur " + (LABEL[E[k].feed] || E[k].feed) + " " + E[E[k].feed].cal + " A" : "Disjoncteur VDI 16 A"]] });
