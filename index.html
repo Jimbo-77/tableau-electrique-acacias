@@ -220,7 +220,7 @@ const E = {
     infos: [["Pourquoi le type F", "Exigé par la NF C 15-100-1 (révision 2024, applicable depuis septembre 2025) en tête des circuits à variateur de vitesse monophasé : compresseur inverter de la Vitocal 250-A"], ["Alimentation du peigne", "Départ bas à vis, ramené en haut par le module de raccordement 4 063 00 monté à sa droite"]],
     note: "63 A à cause de l'appoint électrique de 5 kW. Vérifier aussi le type demandé dans la notice d'installation Viessmann. Pas de type F 2P 63 A à départ haut trouvé chez Legrand (décembre 2026) : seulement en 40 A (4 116 44, 4 116 23), trop faible ici." }),
   RAC4: { kind: "rac", n: 1, rating: ["63A", ""], nom: "Module de raccordement d'ID4", type: "Ramène le départ du différentiel en haut, vers le peigne",
-    ref: "Legrand 4 063 00", infos: [["Courant maximal", "63 A"], ["Montage", "À droite du différentiel 4 115 92 : son pied passe dessous et ses deux languettes en cuivre se serrent dans les bornes basses à vis"], ["Départ", "En haut, par bornes automatiques : neutre à gauche, phase à droite"]],
+    ref: "Legrand 4 063 00", infos: [["Courant maximal", "63 A"], ["Montage", "À droite du différentiel 4 115 92 : son pied passe dessous et ses deux languettes en cuivre entrent par le bas dans les bornes, où les vis les serrent. Elles ne se voient pas de face"], ["Départ", "En haut, par bornes automatiques : neutre à gauche, phase à droite"]],
     usage: "Le 4 115 92 (63 A, type F) n'existe qu'avec un départ bas. Ce module évite de remonter deux fils de 10 mm² autour de la rangée.",
     note: "Compatible avec les DX³-ID bipolaires jusqu'à 63 A (page Legrand), donc avec le 4 115 92." },
   T1: dj(16, "T1 – Nourrice et adoucisseur", ["Nourrice", "Adoucisseur"]),
@@ -627,11 +627,10 @@ function dessinerModule(k, x, top) {
   if (m.kind === "repart") { dessinerRepart(g, k, x, top, w); return; }
   if (m.kind === "wago") { dessinerWagoModule(g, k, x, top, w); return; }
   if (m.kind === "rac") {
-    const p = poles(x, 1), yb = top + H - 14, q = polesID(x - 2 * U, true);
-    const xf = x - 2 * U + 1, yf = top + H + 3; // d'après la photo : pied sous le différentiel, languettes dans ses bornes basses
-    el("rect", { class: "body", x: xf, y: yf, width: 3 * U - 3, height: 15, rx: 2.5, fill: "url(#gGris)", stroke: "#9c9b97" }, g);
+    const p = poles(x, 1);
+    const xf = x - 2 * U + 1, yf = top + H + 1; // d'après la photo : pied sous le différentiel ; ses languettes entrent par-dessous dans les bornes, invisibles de face
+    el("rect", { class: "body", x: xf, y: yf, width: 3 * U - 3, height: 17, rx: 2.5, fill: "url(#gGris)", stroke: "#9c9b97" }, g);
     el("path", { d: `M${xf + 3} ${yf + 4.5}H${x - 3}`, stroke: "#f1f1ef", "stroke-width": 1 }, g);
-    [q.N, q.L].forEach(lx => el("path", { d: `M${lx - 4.5} ${yf + 3}V${yb - 2}L${lx - 2.5} ${yb - 5}H${lx + 2.5}L${lx + 4.5} ${yb - 2}V${yf + 3}Z`, fill: "url(#gCuivre)", stroke: "#8a5430", "stroke-width": .8 }, g));
     el("rect", { class: "body", x, y: top, width: w, height: H + 18, rx: 4, fill: "url(#gGris)", stroke: "#9c9b97" }, g);
     [p.N, p.L].forEach(cx => el("rect", { x: cx - 4.5, y: top + 6, width: 9, height: 14, rx: 2, fill: "#3a3936" }, g));
     el("path", { d: `M${cx} ${top + 42}V${top + 28}M${cx - 4} ${top + 33}L${cx} ${top + 27}L${cx + 4} ${top + 33}`, stroke: "#8f8e8a", "stroke-width": 1.4, fill: "none" }, g);
@@ -981,7 +980,6 @@ function dessiner(pk) {
   degrade("gLevier", false, [[0, "#55534f"], [.35, "#2f2e2b"], [1, "#121110"]]);
   degrade("gLevierGris", false, [[0, "#b1b0ad"], [.4, "#8d8c89"], [1, "#6f6e6b"]]);
   degrade("gGris", true, [[0, "#c9cac9"], [.15, "#dcdddc"], [.85, "#d5d6d5"], [1, "#b9bab9"]]);
-  degrade("gCuivre", true, [[0, "#a8683c"], [.45, "#dba06f"], [1, "#a3623a"]]);
   degrade("gOn", false, [[0, "#a3161c"], [.5, "#dc2a31"], [1, "#c51f26"]]);
   const gr = el("linearGradient", { id: "gRail", x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
   el("stop", { offset: 0, "stop-color": "#d5d4cf" }, gr); el("stop", { offset: .5, "stop-color": "#a9a8a2" }, gr); el("stop", { offset: 1, "stop-color": "#c9c8c2" }, gr);
