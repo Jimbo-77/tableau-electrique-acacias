@@ -192,6 +192,7 @@ const E = {
     note: "Préféré au peigne vertical VX³ (4 050 02) : celui-ci est limité à 12 kVA et n'alimente qu'un appareil par rangée, alors que les rangées 1, 2 et 4 ont 1 ou 2 têtes de groupe. 2 départs restent libres : un pour le photovoltaïque, un pour la batterie (gaines en attente vers les combles et vers la cave)." },
   SPD: { kind: "spd", n: 2, rating: ["SPD", "T2+T3"], nom: "Parafoudre", type: "Parafoudre type 2+3, 1P+N",
     ref: "Legrand 0 039 51", appareil: "Protection de déconnexion intégrée",
+    infos: [["Courant de décharge", "In / Imax : 10 / 12 kA"], ["Niveau de protection", "Up : 1,2 kV"], ["Courant traversant", "63 A au plus par les bornes du haut, vers ID-EXT"], ["Cassette de rechange", "Legrand 0 039 54, débrochable par l'avant"], ["Voyants", "« OK » : en service. L'autre voyant demande de remplacer la cassette"]],
     usage: "Protège l'installation contre les surtensions (foudre, manœuvres sur le réseau).",
     note: "Liaisons phase, neutre et terre les plus courtes possible : moins de 50 cm au total. D'où sa place en rangée 3, juste à côté du répartiteur qui l'alimente, avec le bornier de terre fixé en bas du coffret, sous la rangée 4 : la liaison de terre reste courte." },
 
@@ -880,38 +881,44 @@ function terreSPD(k, cx, top) {
   }
 }
 
-// Parafoudre 0 039 51 : double cage en haut (arrivée à vis + peigne aval), 2 cassettes débrochables, borne de terre en bas
+// Parafoudre 0 039 51, d'après photo : N L N L en haut (pontés deux à deux), cassette débrochable, borne de terre en bas à droite
 function dessinerSPD(g, k, x, top, w) {
-  const q = polesSPD(x), cx = x + w / 2;
-  el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "url(#gBody)", stroke: "#4a4945", "stroke-width": 1.6 }, g);
-  // bornes du haut : N L (arrivée, à vis) reliées en interne à N L (départ peigne)
-  el("rect", { x: x + 2, y: top + 3, width: w - 4, height: 30, rx: 2, fill: "#eceae4", stroke: "#bdbab1" }, g);
-  el("path", { d: `M${q.arrN} ${top + 6}V${top + 4}H${q.N}V${top + 6}M${q.arrL} ${top + 24}V${top + 27}H${q.L}V${top + 24}`, stroke: "#6b6a64", "stroke-width": 1.2, fill: "none" }, g);
-  [[q.arrN, "N"], [q.arrL, "L"], [q.N, ""], [q.L, ""]].forEach(([xb, t]) => {
-    el("circle", { cx: xb, cy: top + 15, r: 6, fill: "#f4f3ef", stroke: "#3a3936", "stroke-width": 1.3 }, g);
-    el("path", { d: `M${xb - 3.5} ${top + 11.5}L${xb + 3.5} ${top + 18.5}M${xb + 3.5} ${top + 11.5}L${xb - 3.5} ${top + 18.5}`, stroke: "#3a3936", "stroke-width": 1.2 }, g);
-    if (t) el("text", { x: xb, y: top + 31, "text-anchor": "middle", "font-size": 7, "font-weight": 700, fill: t === "N" ? BLEU : ROUGE }, g, t);
-  });
-  // face avant : cassettes, voyants et bandeau
-  el("rect", { x: x + 3, y: top + 36, width: w - 6, height: 22, rx: 2, fill: "#f6f5f1", stroke: "#bdbab1" }, g);
-  el("rect", { x: cx - 6, y: top + 56, width: 12, height: 4, rx: 1, fill: "#bdbab1" }, g);
-  el("rect", { x: x + 3, y: top + 62, width: w - 6, height: 44, rx: 2, fill: "#f6f5f1", stroke: "#3a3936" }, g);
-  [cx + 6, cx + 20].forEach(c => {
-    el("circle", { cx: c, cy: top + 74, r: 5, fill: "#4caf50", stroke: "#2a6e3b" }, g);
-  });
-  el("text", { x: x + 8, y: top + 78, "font-size": 7, fill: "#55534d" }, g, "T2+T3");
-  el("rect", { x: x + 6, y: top + 92, width: w - 12, height: 2, fill: "#d03a2c" }, g);
-  el("rect", { x: x + 3, y: top + 109, width: w - 6, height: 14, rx: 2, fill: "#fffef8", stroke: "#cfccc2" }, g);
-  el("text", { x: cx, y: top + 119.5, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: "#2b2a27" }, g, "PARAFOUDRE");
-  // bas : fenêtre + borne de terre
-  el("rect", { x: x + 2, y: top + H - 26, width: w - 4, height: 24, rx: 2, fill: "#eceae4", stroke: "#bdbab1" }, g);
-  el("rect", { x: x + 6, y: top + H - 23, width: 30, height: 17, rx: 3, fill: "#fff", stroke: "#6b6a64" }, g);
-  el("circle", { cx: cx + 16, cy: top + H - 14, r: 6, fill: "#f4f3ef", stroke: VERT, "stroke-width": 1.6 }, g);
-  el("path", { d: `M${cx + 12.5} ${top + H - 17.5}L${cx + 19.5} ${top + H - 10.5}M${cx + 19.5} ${top + H - 17.5}L${cx + 12.5} ${top + H - 10.5}`, stroke: "#2a6e3b", "stroke-width": 1.2 }, g);
-  el("text", { x: cx + 26, y: top + H - 20, "font-size": 8, fill: VERT }, g, "⏚");
+  const q = polesSPD(x), cx = x + w / 2, enc = "#2b2a27";
+  const t = (tx, ty, s, txt, a = "start", gras = 400, c = enc) => el("text", { x: tx, y: ty, "text-anchor": a, "font-size": s, "font-weight": gras, fill: c }, g, txt);
+  const borne = (cx, cy, c) => {
+    el("circle", { cx, cy, r: 6, fill: "#4b4d4f", stroke: c, "stroke-width": 1.4 }, g);
+    el("path", { d: `M${cx - 3.2} ${cy - 1.6}L${cx + 3.2} ${cy + 1.6}M${cx + 1.6} ${cy - 3.2}L${cx - 1.6} ${cy + 3.2}`, stroke: "#d5d3cc", "stroke-width": 1.5 }, g);
+  };
+  el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "url(#gBody)", stroke: "#b9b6ad" }, g);
+  el("rect", { x: x + 2, y: top + 3, width: w - 4, height: 31, rx: 2, fill: "#eceae4" }, g);
+  el("path", { d: `M${q.arrN} ${top + 9}V${top + 5}H${q.N}V${top + 9}M${q.arrL} ${top + 21}V${top + 25}H${q.L}V${top + 21}`, stroke: "#a19f97", "stroke-width": 1.1, fill: "none" }, g);
+  borne(q.arrN, top + 15, BLEU); borne(q.arrL, top + 15, ROUGE); borne(q.N, top + 15, BLEU); borne(q.L, top + 15, ROUGE);
+  t(q.arrN, top + 31.5, 7.5, "N", "middle", 700, BLEU); t(q.arrL - 5, top + 31.5, 7.5, "L", "middle", 700, ROUGE);
+  // porte-repère
+  el("rect", { x: x + 2.5, y: top + 36, width: w - 5, height: 20, rx: 2.5, fill: "#fffef8", stroke: "#9db4bf" }, g);
+  t(cx, top + 49.3, 8.8, "PARAFOUDRE", "middle", 700);
+  el("rect", { x: x + 2.5, y: top + 36, width: w - 5, height: 20, rx: 2.5, fill: "url(#gVitre)", "pointer-events": "none" }, g);
+  // cassette débrochable
+  const y = top + 59;
+  el("rect", { x: x + 2, y, width: w - 4, height: 52, rx: 2.5, fill: "url(#gNez)", stroke: "#cfccc3", "stroke-width": .9 }, g);
+  [["T2", 6], ["T3", 17]].forEach(([l, dx]) => { el("rect", { x: x + dx, y: y + 14, width: 10, height: 8, fill: "none", stroke: enc, "stroke-width": .7 }, g); t(x + dx + 5, y + 20.3, 6.2, l, "middle", 600); });
+  ["10/12 kA", "Uoc 20 kV", "Up 1,2 kV", "Uc 275 V~"].forEach((l, n) => t(x + 7, y + 28.2 + n * 5, 4.4, l, "start", 600));
+  el("rect", { x: x + 29, y: y + 3.5, width: 24, height: 9, rx: 1, fill: "none", stroke: enc, "stroke-width": .8 }, g);
+  t(x + 31, y + 10.6, 7, "OK", "start", 700);
+  [[47, "#4caf50"], [60, "#5d665f"]].forEach(([dx, c]) => el("circle", { cx: x + dx, cy: y + 8, r: 3.7, fill: c, stroke: enc, "stroke-width": .9 }, g));
+  el("path", { d: `M${x + 60} ${y + 12}V${y + 17}M${x + 57.6} ${y + 15}L${x + 60} ${y + 18}L${x + 62.4} ${y + 15}`, stroke: enc, "stroke-width": .9, fill: "none" }, g);
+  el("rect", { x: x + 34, y: y + 18, width: 5, height: 14, fill: "none", stroke: enc, "stroke-width": .7 }, g); // fusible intégré
+  el("path", { d: `M${x + 36.5} ${y + 15.5}V${y + 34.5}`, stroke: enc, "stroke-width": .7 }, g);
+  el("path", { d: `M${x + 46} ${y + 26}L${x + 51} ${y + 21}H${x + 63}V${y + 32}L${x + 58} ${y + 37}H${x + 46}ZM${x + 46} ${y + 26}H${x + 58}V${y + 37}M${x + 58} ${y + 26}L${x + 63} ${y + 21}`, fill: "none", stroke: enc, "stroke-width": .7 }, g); // cassette à extraire
+  el("path", { d: `M${x + 43} ${y + 41.5}H${x + 57}`, stroke: enc, "stroke-width": 1.6 }, g);
+  el("path", { d: `M${x + 56} ${y + 38.6}L${x + 62} ${y + 41.5}L${x + 56} ${y + 44.4}Z`, fill: enc }, g);
+  el("path", { d: `M${x + 4.8} ${y + 13}V${y + 46}q0 2 2 2H${x + w - 5}`, stroke: "#d2232a", "stroke-width": 1.3, fill: "none" }, g);
+  // bas
+  t(x + 6, top + 128, 8, "03951", "start", 400, "#6b6a64"); t(x + 6, top + 138, 7, "IL : 63A", "start", 400, "#6b6a64");
+  borne(cx + 16, top + H - 14, VERT);
+  t(cx + 26, top + H - 20, 8, "⏚", "start", 400, VERT);
 }
 
-// Répartiteur : arrivée en haut à gauche, départs en bas (paires neutre / phase)
 // Répartiteur 4 004 02, d'après photo : 2 barreaux en laiton étagés, un par pôle, 11 vis chacun (1 arrivée + 10 départs).
 // Barreau du haut (au fond) = neutre, barreau du bas (devant) = phase ; décalés d'un demi-pas ici pour lire les fils.
 const REP = { hautN: 30, basN: 50, hautL: 98, basL: 118 };
