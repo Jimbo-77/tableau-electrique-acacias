@@ -525,6 +525,41 @@ function bornes(g, x, n, y, mode) {
   }
 }
 
+/* ---- Façades des appareils, d'après la photo d'un disjoncteur 1P+N à bornes automatiques ---- */
+function fenetre(g, x, top, w, lab) { // porte-repère transparent : nom du circuit
+  el("rect", { x: x + 3, y: top + 27, width: w - 6, height: 19, rx: 2.5, fill: "#fffef8", stroke: "#9db4bf", "stroke-width": 1 }, g);
+  el("text", { x: x + w / 2, y: top + 40, "text-anchor": "middle", "font-size": lab.length > 5 && w < U ? 6.4 : lab.length > 3 && w < U ? 7.6 : 9.5, "font-weight": 700, fill: "#2b2a27" }, g, lab);
+  el("rect", { x: x + 3, y: top + 27, width: w - 6, height: 19, rx: 2.5, fill: "url(#gVitre)", "pointer-events": "none" }, g);
+}
+function manette(g, x, y, w) { // levier noir relevé, voyant rouge visible dessous = en service
+  el("rect", { x: x - 1, y: y - 1, width: w + 2, height: 31, rx: 2.5, fill: "#bab7ae" }, g);
+  el("rect", { x, y, width: w, height: 30, rx: 2, fill: "#1f1e1c" }, g);
+  el("rect", { x, y: y + 17, width: w, height: 11, fill: "url(#gOn)" }, g);
+  el("text", { x: x + w / 2, y: y + 25.3, "text-anchor": "middle", "font-size": 7, "font-weight": 700, fill: "#fff" }, g, "I ON");
+  el("rect", { x: x - 1.5, y: y + 3, width: w + 3, height: 14, rx: 2.5, fill: "url(#gLevier)", stroke: "#0f0e0d", "stroke-width": .6 }, g);
+  el("path", { d: `M${x + 1} ${y + 5.5}H${x + w - 1}`, stroke: "#8b8984", "stroke-width": 1, "stroke-linecap": "round" }, g);
+}
+function leviers(g, x, n, top) { // bornes automatiques du bas : levier bleu = neutre, gris = phase
+  const p = poles(x, n), y = top + H - 27;
+  [[p.N, "#2f62c9", "#1f4596"], [p.L, "#a3a19b", "#77756f"]].forEach(([px, c, f]) => {
+    el("rect", { x: px - 6, y, width: 12, height: 24, rx: 2, fill: "#efede7", stroke: "#c3c0b7", "stroke-width": .8 }, g);
+    el("rect", { x: px - 5, y: y + 1, width: 10, height: 10, rx: 1.5, fill: c, stroke: f, "stroke-width": .8 }, g);
+    el("path", { d: `M${px - 2.6} ${y + 7.5}A2.6 2.6 0 0 1 ${px + 2.6} ${y + 7.5}Z`, fill: f }, g);
+    el("rect", { x: px - 3.5, y: y + 12.5, width: 7, height: 9, rx: 1.5, fill: "#33322f" }, g);
+  });
+}
+function facadeDj(g, x, top, w, m, lab) {
+  const cx = x + w / 2;
+  fenetre(g, x, top, w, lab);
+  el("rect", { x: x + 2, y: top + 49, width: w - 4, height: 71, rx: 2.5, fill: "url(#gNez)", stroke: "#cfccc3", "stroke-width": .9 }, g);
+  manette(g, x + 5, top + 52, w - 10);
+  el("text", { x: x + 5, y: top + 91, "font-size": 5.6, fill: "#55534d" }, g, "DNX³");
+  el("text", { x: x + 5, y: top + 103, "font-size": 12.5, "font-weight": 700, fill: "#22211f", "letter-spacing": "-.3" }, g, m.rating[0]);
+  el("rect", { x: x + 5, y: top + 106, width: 13, height: 6.5, fill: "none", stroke: "#6b6a64", "stroke-width": .6 }, g);
+  el("text", { x: x + 11.5, y: top + 111.2, "text-anchor": "middle", "font-size": 5, fill: "#3a3936" }, g, "4500");
+  el("text", { x: x + w - 4.5, y: top + 111.4, "text-anchor": "end", "font-size": 5.4, fill: "#3a3936" }, g, "6kA");
+  el("path", { d: `M${x + 5} ${top + 116}H${x + w - 5}`, stroke: "#d2232a", "stroke-width": 1.3 }, g);
+}
 function dessinerModule(k, x, top) {
   const m = E[k], n = m.n, w = n * U - 2, cx = x + w / 2;
   const g = hitGroup(k);
@@ -581,26 +616,26 @@ function dessinerModule(k, x, top) {
     el("rect", { x: x + 2, y: top + H - 24, width: w - 4, height: 20, rx: 2, fill: "#e4e2dc" }, g);
   } else {
     bornes(g, x, n, top + 4, m.kind === "dj" && !m.direct ? "auto" : "vis");
-    bornes(g, x, n, top + H - 24, m.kind === "dj" ? "auto" : "vis");
+    if (m.kind === "dj" && !m.direct) leviers(g, x, n, top); else bornes(g, x, n, top + H - 24, "vis");
   }
-  el("rect", { x: x + 4, y: top + 28, width: w - 8, height: 78, rx: 3, fill: "#f8f7f4", stroke: "#d4d1c8" }, g);
-  el("text", { x: cx, y: top + 41, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: "#2b2a27" }, g, m.rating[0]);
-  if (m.rating[1]) el("text", { x: cx, y: top + 101, "text-anchor": "middle", "font-size": 8, fill: "#55534d" }, g, m.rating[1]);
-  if (m.kind === "spd") {
-    el("rect", { x: cx - 14, y: top + 52, width: 28, height: 18, rx: 3, fill: "#2c2b29" }, g);
-    el("rect", { x: cx - 10, y: top + 56, width: 20, height: 10, rx: 2, fill: "#4caf50" }, g);
-  } else {
-    const lw = n === 2 ? 28 : 14, lx = cx - lw / 2;
-    el("rect", { x: lx, y: top + 50, width: lw, height: 34, rx: 3, fill: "#2c2b29" }, g);
-    el("rect", { x: lx + 2, y: top + 52, width: lw - 4, height: 13, rx: 2, fill: "#565550" }, g);
-  }
-  if (m.kind === "id") {
-    el("circle", { cx: x + w - 12, cy: top + 40, r: 6, fill: "#e6e4dd", stroke: "#85837c" }, g);
-    el("text", { x: x + w - 12, y: top + 43, "text-anchor": "middle", "font-size": 8, "font-weight": 700, fill: "#3a3936" }, g, "T");
-  }
-  el("rect", { x: x + 3, y: top + 109, width: w - 6, height: 14, rx: 2, fill: "#fffef8", stroke: "#cfccc2" }, g);
   const lab = LABEL[k] || k;
-  el("text", { x: cx, y: top + 119.5, "text-anchor": "middle", "font-size": lab.length > 3 && n === 1 ? 7 : 8.5, "font-weight": 700, fill: "#2b2a27" }, g, lab);
+  if (m.kind === "dj") facadeDj(g, x, top, w, m, lab);
+  else {
+    fenetre(g, x, top, w, lab);
+    el("rect", { x: x + 4, y: top + 49, width: w - 8, height: 74, rx: 3, fill: "url(#gNez)", stroke: "#d4d1c8" }, g);
+    el("text", { x: cx, y: top + 61, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: "#2b2a27" }, g, m.rating[0]);
+    if (m.rating[1]) el("text", { x: cx, y: top + 118, "text-anchor": "middle", "font-size": 8, fill: "#55534d" }, g, m.rating[1]);
+    if (m.kind === "id") manette(g, cx - 14, top + 67, 28);
+    else { // appareil connecté : bouton et voyant, pas de manette
+      el("circle", { cx, cy: top + 71, r: 2.4, fill: "#5fb760", stroke: "#3c8a3e", "stroke-width": .6 }, g);
+      el("rect", { x: cx - 8, y: top + 80, width: 16, height: 16, rx: 3, fill: "#dcdad3", stroke: "#a9a69c" }, g);
+      el("path", { d: `M${cx - 5} ${top + 82.5}H${cx + 5}`, stroke: "#fff", "stroke-width": 1, "stroke-linecap": "round" }, g);
+    }
+    if (m.kind === "id") {
+      el("circle", { cx: x + w - 13, cy: top + 58, r: 6, fill: "#e6e4dd", stroke: "#85837c" }, g);
+      el("text", { x: x + w - 13, y: top + 61, "text-anchor": "middle", "font-size": 8, "font-weight": 700, fill: "#3a3936" }, g, "T");
+    }
+  }
   if (m.kind === "ct") {
     const yb = top + H - 14, xs = cx;
     const gd = fil("DEP-" + k, PANEL_OF[k], "Sortie du contacteur : éclairage du jardin", "1,5 mm²", k, null, {
@@ -893,6 +928,11 @@ function dessiner(pk) {
   const defs = el("defs");
   const gb = el("linearGradient", { id: "gBody", x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
   el("stop", { offset: 0, "stop-color": "#ffffff" }, gb); el("stop", { offset: 1, "stop-color": "#e9e7e1" }, gb);
+  const degrade = (id, horiz, stops) => { const d = el("linearGradient", { id, x1: 0, y1: 0, x2: horiz ? 1 : 0, y2: horiz ? 0 : 1 }, defs); stops.forEach(([o, c, a = 1]) => el("stop", { offset: o, "stop-color": c, "stop-opacity": a }, d)); };
+  degrade("gNez", true, [[0, "#e9e7e1"], [.12, "#fdfcfa"], [.8, "#f7f5f1"], [1, "#dedbd3"]]);
+  degrade("gVitre", false, [[0, "#bfe0ec", .55], [.35, "#ffffff", .1], [1, "#a9cfdd", .38]]);
+  degrade("gLevier", false, [[0, "#55534f"], [.35, "#2f2e2b"], [1, "#121110"]]);
+  degrade("gOn", false, [[0, "#a3161c"], [.5, "#dc2a31"], [1, "#c51f26"]]);
   const gr = el("linearGradient", { id: "gRail", x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
   el("stop", { offset: 0, "stop-color": "#d5d4cf" }, gr); el("stop", { offset: .5, "stop-color": "#a9a8a2" }, gr); el("stop", { offset: 1, "stop-color": "#c9c8c2" }, gr);
 
