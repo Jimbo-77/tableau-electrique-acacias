@@ -269,13 +269,13 @@ const E = {
 
   /* ---------- Matériel connecté déjà possédé ---------- */
   MCTRL: { kind: "gw", n: 2.5, rating: ["CTRL", "Wi-Fi"], nom: "Module Control – Passerelle Drivia with Netatmo", type: "Passerelle modulaire Wi-Fi ⇄ radio",
-    ref: "Legrand 4 121 81 (déjà possédé)", feed: "DELEST",
-    infos: [["Consommation", "2 W maximum"], ["Raccordement", "Bornes à vis sous capot, L et N repris sur le délesteur voisin (circuit VDI). Position en bas déduite de la fiche technique, qui fait passer le peigne en haut : à vérifier sur l'appareil"], ["Bornes", "2 × 2,5 mm² max par borne, dénudage 9 mm, serrage 0,5 Nm"], ["Protection", "16 A au plus (fiche F04582FR) : convient avec le VDI en C16"], ["Voyant", "Éteint en fonctionnement normal"], ["Réseau", "Wi-Fi 2,4 GHz"]],
+    ref: "Legrand 4 121 81 (déjà possédé)", feed: "VDI",
+    infos: [["Consommation", "2 W maximum"], ["Raccordement", "Bornes à vis sous capot, L et N en 1,5 mm² depuis le disjoncteur VDI, puis repris vers le délesteur voisin. Position en bas déduite de la fiche technique, qui fait passer le peigne en haut : à vérifier sur l'appareil"], ["Bornes", "2 × 2,5 mm² max par borne (arrivée VDI + reprise vers le délesteur), dénudage 9 mm, serrage 0,5 Nm"], ["Protection", "16 A au plus (fiche F04582FR) : convient avec le VDI en C16"], ["Voyant", "Éteint en fonctionnement normal"], ["Réseau", "Wi-Fi 2,4 GHz"]],
     usage: "Relie les télérupteurs, le contacteur et les commandes sans fil « with Netatmo » à l'App Home + Control (et à HomeKit).",
     note: "Déjà en ta possession : rien à acheter. Placé à côté du circuit VDI qui l'alimente, près du coffret réseau. Le Wi-Fi doit bien couvrir la GTL." },
   DELEST: { kind: "gw", n: 1, rating: ["DÉL.", "80A"], nom: "Délesteur connecté – Mesure du total et délestage", type: "Délesteur connecté Drivia with Netatmo, livré avec un tore de mesure 80 A, 1 module",
-    ref: "Legrand 4 121 72", feed: "VDI",
-    infos: [["Alimentation", "L et N en 1,5 mm² depuis le disjoncteur VDI (C16) : la notice demande une protection de C2 à C16"], ["Bornes", "2 × 1,5 mm² max par borne : arrivée VDI + reprise vers le Module Control. Connecteur enfiché sous l'appareil, N à gauche et L à droite ; fils dénudés sur 8 mm"], ["Connecteur COIL", "En haut : câble noir du tore, simplement enfiché"], ["Tore de mesure", "Sur la phase 16 mm² d'arrivée, entre le disjoncteur Enedis et le répartiteur (rangée 3). Câble du tore : 800 mm. Respecter le sens de la flèche"], ["Mesure", "Puissance et consommation totales de la maison dans l'App Home + Control"], ["Délestage", "Borne de recharge en priorité ; seuls les appareils connectés peuvent être délestés, pas la PAC ni la plaque"], ["Notice", "Legrand LE12747AC et F03109FR-09"]],
+    ref: "Legrand 4 121 72", feed: "MCTRL",
+    infos: [["Alimentation", "L et N en 1,5 mm² repris sur les bornes du Module Control, protégés par le disjoncteur VDI (C16) : la notice demande une protection de C2 à C16"], ["Bornes", "Un seul fil de 1,5 mm² par borne. Connecteur enfiché sous l'appareil, N à gauche et L à droite ; fils dénudés sur 8 mm"], ["Connecteur COIL", "En haut : câble noir du tore, simplement enfiché"], ["Tore de mesure", "Sur la phase 16 mm² d'arrivée, entre le disjoncteur Enedis et le répartiteur (rangée 3). Câble du tore : 800 mm. Respecter le sens de la flèche"], ["Mesure", "Puissance et consommation totales de la maison dans l'App Home + Control"], ["Délestage", "Borne de recharge en priorité ; seuls les appareils connectés peuvent être délestés, pas la PAC ni la plaque"], ["Notice", "Legrand LE12747AC et F03109FR-09"]],
     usage: "Mesure la consommation totale et coupe la recharge de la voiture avant que le disjoncteur Enedis ne déclenche.",
     note: "Ne pas ajouter d'écocompteur : le délestage de la borne exige son absence (guide Legrand PRT224003). Ne pas activer en plus la modulation par le Linky dans la borne : un seul mode de gestion à la fois." },
   CT20: { kind: "ct", n: 1, rating: ["CT", "20A"], nom: "Contacteur connecté 20 A – Éclairage jardin", type: "Contacteur connecté multifonction silencieux 1P 20 AX",
@@ -399,7 +399,7 @@ const PANELS = {
     source: "AGCP", modules: 18,
     rows: [
       { label: "Rangée 1", items: ["ID2", "P3", "S1", "S2", "S3", "S4", "S5", "PTV", "ID4", "RAC4", "T1", "PAC1", "PAC2"] },
-      { label: "Rangée 2 · éclairage étage (E3)", note: "P4 : frigo volontairement séparé du gros électroménager (ID2)", items: ["ID1", "P1", "P2", "P4", "VDI", "E3", "DELEST", "MCTRL"] },
+      { label: "Rangée 2 · éclairage étage (E3)", note: "P4 : frigo volontairement séparé du gros électroménager (ID2)", items: ["ID1", "P1", "P2", "P4", "VDI", "E3", "MCTRL", "DELEST"] },
       { label: "Rangée 3 · répartiteur, départs directs et extérieur", note: "Photovoltaïque et batterie (option) : 1 départ libre au répartiteur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
       { label: "Rangée 4 · éclairage RDC (E1, E2), au plus près des télérupteurs", items: ["ID3", "E1", "VR", "VMC", "ID5", "P5", "P6", "P7", "SS", "E2", "WAGO_E1", "WAGO_E2", "WAGO_E3"] },
       { label: "Coffret 1 rangée · 14 télérupteurs retenus, 4 emplacements en option", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL11","TL12","TL13","TL19","TL7","TL8","TL14","TL15","TL16","TL17","TL18","TL9"] }
@@ -1199,9 +1199,9 @@ function dessiner(pk) {
     const src = pos[E[k].feed], dst = pos[k], ps = E[E[k].feed].kind === "dj" ? sortiesDj(E[k].feed, src.x, E[k].kind === "ct" ? 0 : 1) : poles(src.x, src.n), pd = poles(dst.x, dst.n);
     const j = parRangeeFeed[dst.top] = (parRangeeFeed[dst.top] ?? -1) + 1;
     const yb = dst.top + H - 14, yN = dst.top + H + 44 + j * 12, yL = yN + 5;
-    const ys = E[k].feed === "DELEST" ? dst.top + H + 17 : yb, yd = k === "DELEST" ? dst.top + H + 17 : k === "MCTRL" ? dst.top + H + 1 : yb; // connecteur du délesteur, sous l'appareil
+    const ys = E[k].feed === "MCTRL" ? dst.top + H + 1 : yb, yd = k === "DELEST" ? dst.top + H + 17 : k === "MCTRL" ? dst.top + H + 1 : yb; // connecteur du délesteur, sous l'appareil
     const grp = fil("FIL-" + k, pk, "Alimentation de " + (LABEL[k] || k), "1,5 mm²", E[k].feed, k, {
-      type: E[E[k].feed].kind === "dj" ? "Repiquage en sortie du disjoncteur " + (LABEL[E[k].feed] || E[k].feed) : "Reprise sur les bornes du délesteur connecté",
+      type: E[E[k].feed].kind === "dj" ? "Repiquage en sortie du disjoncteur " + (LABEL[E[k].feed] || E[k].feed) : "Reprise sur les bornes du Module Control",
       infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5")], ["Protection", E[E[k].feed].kind === "dj" ? "Disjoncteur " + (LABEL[E[k].feed] || E[k].feed) + " " + E[E[k].feed].cal + " A" : "Disjoncteur VDI 16 A"]] });
     for (const [d, c] of [[`M${ps.N} ${ys}V${yN}H${pd.N}V${yd}`, BLEU], [`M${ps.L} ${ys}V${yL}H${pd.L}V${yd}`, ROUGE]]) {
       el("path", { class: "wire-hit", d }, grp);
