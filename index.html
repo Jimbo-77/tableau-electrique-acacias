@@ -275,7 +275,7 @@ const E = {
     note: "Déjà en ta possession : rien à acheter. Placé à côté du circuit VDI qui l'alimente, près du coffret réseau. Le Wi-Fi doit bien couvrir la GTL." },
   DELEST: { kind: "gw", n: 1, rating: ["DÉL.", "80A"], nom: "Délesteur connecté – Mesure du total et délestage", type: "Délesteur connecté Drivia with Netatmo, livré avec un tore de mesure 80 A, 1 module",
     ref: "Legrand 4 121 72", feed: "VDI",
-    infos: [["Alimentation", "L et N en 1,5 mm² depuis le disjoncteur VDI (C16) : la notice demande une protection de C2 à C16"], ["Bornes", "2 × 1,5 mm² max par borne : arrivée VDI + reprise vers le Module Control. Non visibles de face : dessinées sous l'appareil, position à confirmer sur la notice papier"], ["Connecteur COIL", "En haut : câble noir du tore, simplement enfiché"], ["Tore de mesure", "Sur la phase 16 mm² d'arrivée, entre le disjoncteur Enedis et le répartiteur (rangée 3). Câble du tore : 800 mm. Respecter le sens de la flèche"], ["Mesure", "Puissance et consommation totales de la maison dans l'App Home + Control"], ["Délestage", "Borne de recharge en priorité ; seuls les appareils connectés peuvent être délestés, pas la PAC ni la plaque"], ["Notice", "Legrand LE12747AC et F03109FR-09"]],
+    infos: [["Alimentation", "L et N en 1,5 mm² depuis le disjoncteur VDI (C16) : la notice demande une protection de C2 à C16"], ["Bornes", "2 × 1,5 mm² max par borne : arrivée VDI + reprise vers le Module Control. Connecteur enfiché sous l'appareil, N à gauche et L à droite ; fils dénudés sur 8 mm"], ["Connecteur COIL", "En haut : câble noir du tore, simplement enfiché"], ["Tore de mesure", "Sur la phase 16 mm² d'arrivée, entre le disjoncteur Enedis et le répartiteur (rangée 3). Câble du tore : 800 mm. Respecter le sens de la flèche"], ["Mesure", "Puissance et consommation totales de la maison dans l'App Home + Control"], ["Délestage", "Borne de recharge en priorité ; seuls les appareils connectés peuvent être délestés, pas la PAC ni la plaque"], ["Notice", "Legrand LE12747AC et F03109FR-09"]],
     usage: "Mesure la consommation totale et coupe la recharge de la voiture avant que le disjoncteur Enedis ne déclenche.",
     note: "Ne pas ajouter d'écocompteur : le délestage de la borne exige son absence (guide Legrand PRT224003). Ne pas activer en plus la modulation par le Linky dans la borne : un seul mode de gestion à la fois." },
   CT20: { kind: "ct", n: 1, rating: ["CT", "20A"], nom: "Contacteur connecté 20 A – Éclairage jardin", type: "Contacteur connecté multifonction silencieux 1P 20 AX",
@@ -635,7 +635,10 @@ function facadeDelest(g, x, top, w, m, lab) { // d'après les photos du déleste
   el("rect", { x: x + w - 9.5, y: top + 81, width: 2, height: 15, fill: enc }, g);
   el("text", { "font-size": 4.4, fill: enc, transform: `translate(${x + w - 3.6},${top + 97}) rotate(-90)` }, g, "4 121 72");
   el("path", { d: `M${x + 5} ${top + 81}V${top + 105}q0 2 2 2H${x + w - 5}`, stroke: "#d2232a", "stroke-width": 1.3, fill: "none" }, g);
-  el("path", { d: `M${x + 3} ${top + 124}H${x + w - 3}`, stroke: "#d0cdc5", "stroke-width": .9 }, g); // bas plein : N et L arrivent par-dessous
+  el("path", { d: `M${x + 3} ${top + 124}H${x + w - 3}`, stroke: "#d0cdc5", "stroke-width": .9 }, g);
+  // connecteur d'alimentation enfiché sous l'appareil (schéma de la notice) : N à gauche, L à droite
+  el("path", { d: `M${x + 4} ${top + H + 1}H${x + w - 4}V${top + H + 13}L${x + w - 7} ${top + H + 16}H${x + 4}Z`, fill: "#f4f3ef", stroke: "#8f8d86", "stroke-width": 1, "stroke-linejoin": "round" }, g);
+  [["N", x + 10], ["L", x + U - 12]].forEach(([t, tx]) => el("text", { x: tx, y: top + H + 11.5, "text-anchor": "middle", "font-size": 7, "font-weight": 700, fill: enc }, g, t));
 }
 function dessinerTore(P, pos) { // câble noir du délesteur jusqu'au tore posé sur la phase d'arrivée
   if (!pos.REPART || !pos.DELEST) return;
@@ -1173,7 +1176,7 @@ function dessiner(pk) {
     const src = pos[E[k].feed], dst = pos[k], ps = E[E[k].feed].kind === "dj" ? sortiesDj(E[k].feed, src.x, E[k].kind === "ct" ? 0 : 1) : poles(src.x, src.n), pd = poles(dst.x, dst.n);
     const j = parRangeeFeed[dst.top] = (parRangeeFeed[dst.top] ?? -1) + 1;
     const yb = dst.top + H - 14, yN = dst.top + H + 44 + j * 12, yL = yN + 5;
-    const ys = E[k].feed === "DELEST" ? dst.top + H + 1 : yb, yd = k === "DELEST" ? dst.top + H + 1 : yb; // bornes du délesteur sous l'appareil, invisibles de face
+    const ys = E[k].feed === "DELEST" ? dst.top + H + 17 : yb, yd = k === "DELEST" ? dst.top + H + 17 : yb; // connecteur du délesteur, sous l'appareil
     const grp = fil("FIL-" + k, pk, "Alimentation de " + (LABEL[k] || k), "1,5 mm²", E[k].feed, k, {
       type: E[E[k].feed].kind === "dj" ? "Repiquage en sortie du disjoncteur " + (LABEL[E[k].feed] || E[k].feed) : "Reprise sur les bornes du délesteur connecté",
       infos: [["Section", "1,5 mm²"], ["Conducteur", RIGIDE("1,5")], ["Protection", E[E[k].feed].kind === "dj" ? "Disjoncteur " + (LABEL[E[k].feed] || E[k].feed) + " " + E[E[k].feed].cal + " A" : "Disjoncteur VDI 16 A"]] });
