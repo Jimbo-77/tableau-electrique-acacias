@@ -187,9 +187,9 @@ const E = {
     usage: "Tête de toute l'installation. Il alimente la répartition du tableau principal." },
   REPART: { kind: "repart", n: 6, rating: ["RÉPART.", "100 A"], nom: "Répartiteur modulaire", type: "Répartiteur bipolaire à barreaux étagés, 100 A, 10 départs, 6 modules",
     ref: "Legrand 4 004 02",
-    infos: [["Arrivée", "6 à 16 mm² souple (10 à 25 mm² rigide)"], ["Départs", "1,5 à 10 mm² souple, bornes à vis"], ["Utilisés", "8 départs sur 9 (parafoudre, 5 interrupteurs différentiels, départ des combles TD-C, disjoncteur de la borne). ID-EXT est alimenté par peigne à travers le parafoudre"]],
+    infos: [["Arrivée", "6 à 16 mm² souple (10 à 25 mm² rigide)"], ["Départs", "10 par pôle : 8 de 1,5 à 10 mm² souple (trous Ø 5,6) et 2 de 6 à 16 mm² souple (trous Ø 7,6)"], ["Serrage", "2 Nm"], ["Barreaux", "Un par pôle : neutre en haut et phase en bas sur ce dessin, à adapter au repérage de l'appareil. Dessinés décalés pour la lisibilité"], ["Utilisés", "8 départs sur 10, l'arrivée ayant son propre trou (parafoudre, 5 interrupteurs différentiels, départ des combles TD-C, disjoncteur de la borne). ID-EXT est alimenté par peigne à travers le parafoudre"]],
     usage: "Reçoit la phase et le neutre du disjoncteur de branchement et les redistribue en fil souple 10 mm² vers le parafoudre et l'arrivée (en haut, à vis) de chaque interrupteur différentiel.",
-    note: "Préféré au peigne vertical VX³ (4 050 02) : celui-ci est limité à 12 kVA et n'alimente qu'un appareil par rangée, alors que les rangées 1, 2 et 4 ont 1 ou 2 têtes de groupe. 1 départ reste libre : à garder pour le photovoltaïque et la batterie (gaines en attente vers les combles et vers la cave)." },
+    note: "Préféré au peigne vertical VX³ (4 050 02) : celui-ci est limité à 12 kVA et n'alimente qu'un appareil par rangée, alors que les rangées 1, 2 et 4 ont 1 ou 2 têtes de groupe. 2 départs restent libres : un pour le photovoltaïque, un pour la batterie (gaines en attente vers les combles et vers la cave)." },
   SPD: { kind: "spd", n: 2, rating: ["SPD", "T2+T3"], nom: "Parafoudre", type: "Parafoudre type 2+3, 1P+N",
     ref: "Legrand 0 039 51", appareil: "Protection de déconnexion intégrée",
     usage: "Protège l'installation contre les surtensions (foudre, manœuvres sur le réseau).",
@@ -379,11 +379,11 @@ const E = {
     usage: "Point d'arrivée de l'électricité dans les combles. Le tableau et les circuits des combles seront définis dans un second temps.",
     note: "Prévoir assez de longueur de câble pour atteindre l'emplacement du futur tableau." },
   GPV: { kind: "gtl", nom: "Gaine en attente : photovoltaïque (option)", type: "Gaine ICTA Ø 40 mm vide, avec tire-fil",
-    infos: [["Trajet", "De la GTL aux combles, d'un seul tenant, en suivant la ligne TD-C : environ 15 m, à métrer"], ["Diamètre", "Ø 40 mm (≈ 32 mm intérieur) : le Ø 32 suffit pour des micro-onduleurs, le Ø 40 garde de la marge pour un câble plus gros"], ["Câble futur", "U-1000 R2V en courant alternatif + terre, section selon la puissance installée"], ["Pose", "Courbes larges, bouchon à chaque bout, tire-fil attaché, repérage « PV » aux deux extrémités"], ["Au tableau", "1 départ libre au répartiteur et 15,5 modules libres pour les futures protections"]],
+    infos: [["Trajet", "De la GTL aux combles, d'un seul tenant, en suivant la ligne TD-C : environ 15 m, à métrer"], ["Diamètre", "Ø 40 mm (≈ 32 mm intérieur) : le Ø 32 suffit pour des micro-onduleurs, le Ø 40 garde de la marge pour un câble plus gros"], ["Câble futur", "U-1000 R2V en courant alternatif + terre, section selon la puissance installée"], ["Pose", "Courbes larges, bouchon à chaque bout, tire-fil attaché, repérage « PV » aux deux extrémités"], ["Au tableau", "1 des 2 départs libres du répartiteur et 15,5 modules libres pour les futures protections"]],
     usage: "Permet d'ajouter des panneaux solaires plus tard sans rouvrir les cloisons. Rien n'est raccordé aujourd'hui.",
     note: "Réservée au photovoltaïque : ne pas y passer d'autre ligne. Prévue pour du courant alternatif (micro-onduleurs en toiture, ou onduleur dans les combles) ; un onduleur au RDC ferait descendre du courant continu, à faire valider par l'installateur. Vérifier alors que le délesteur 4 121 72 accepte l'injection de surplus." },
   GBAT: { kind: "gtl", nom: "Gaines en attente : batterie en cave (option)", type: "Gaine ICTA Ø 50 mm (puissance) + gaine ICTA Ø 25 mm (communication), vides, avec tire-fil",
-    infos: [["Trajet", "Du bas de la GTL à la petite cave, à peu près sous le WC : environ 10 m par le sol, à métrer"], ["Ø 50 mm", "Câble de puissance U-1000 R2V + terre, section selon la batterie"], ["Ø 25 mm", "Câble de communication ou réseau : toujours séparé de la puissance"], ["Pose", "Avant la réfection du sol. Traversée du plancher rebouchée au plâtre ou au mastic coupe-feu, bouchons et repérage « BAT » aux deux bouts. Si un tronçon est enterré : gaine TPC à la place"], ["Au tableau", "Le dernier départ libre du répartiteur sert au photovoltaïque et à la batterie : prévoir alors un petit coffret commun"]],
+    infos: [["Trajet", "Du bas de la GTL à la petite cave, à peu près sous le WC : environ 10 m par le sol, à métrer"], ["Ø 50 mm", "Câble de puissance U-1000 R2V + terre, section selon la batterie"], ["Ø 25 mm", "Câble de communication ou réseau : toujours séparé de la puissance"], ["Pose", "Avant la réfection du sol. Traversée du plancher rebouchée au plâtre ou au mastic coupe-feu, bouchons et repérage « BAT » aux deux bouts. Si un tronçon est enterré : gaine TPC à la place"], ["Au tableau", "1 des 2 départs libres du répartiteur (l'autre est pour le photovoltaïque)"]],
     usage: "Permet d'installer plus tard une batterie dans la cave sans rouvrir le sol. Rien n'est raccordé aujourd'hui.",
     note: "Prévue pour une batterie à onduleur intégré (raccordée en 230 V). L'état des risques joint à la promesse de vente classe la maison en zone potentiellement sujette aux débordements de nappe : une cave peut prendre l'eau. Avant l'achat, vérifier l'historique d'eau, l'humidité, la ventilation, la hauteur et l'accès pour un appareil lourd ; fixer la batterie en hauteur et ajouter un détecteur de fumée." }
 };
@@ -400,7 +400,7 @@ const PANELS = {
     rows: [
       { label: "Rangée 1", items: ["ID2", "P3", "S1", "S2", "S3", "S4", "S5", "PTV", "ID4", "RAC4", "T1", "PAC1", "PAC2"] },
       { label: "Rangée 2 · éclairage étage (E3)", note: "P4 : frigo volontairement séparé du gros électroménager (ID2)", items: ["ID1", "P1", "P2", "P4", "E3", "VDI", "MCTRL", "DELEST"] },
-      { label: "Rangée 3 · répartiteur, départs directs et extérieur", note: "Photovoltaïque et batterie (option) : 1 départ libre au répartiteur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
+      { label: "Rangée 3 · répartiteur, départs directs et extérieur", note: "Photovoltaïque et batterie (option) : 2 départs libres au répartiteur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
       { label: "Rangée 4 · éclairage RDC (E1, E2), au plus près des télérupteurs", items: ["ID3", "E1", "VR", "VMC", "ID5", "P5", "P6", "P7", "SS", "E2", "WAGO_E1", "WAGO_E2", "WAGO_E3"] },
       { label: "Coffret 1 rangée · 14 télérupteurs retenus, 4 emplacements en option", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL11","TL12","TL13","TL19","TL7","TL8","TL14","TL15","TL16","TL17","TL18","TL9"] }
     ]
@@ -665,7 +665,7 @@ function facadeDelest(g, x, top, w, m, lab) { // d'après les photos du déleste
 function dessinerTore(P, pos) { // câble noir du délesteur jusqu'au tore posé sur la phase d'arrivée
   if (!pos.REPART || !pos.DELEST) return;
   const d = pos.DELEST, rg = P.rows.find(r => r.items.includes("DELEST")).items, der = pos[rg[rg.length - 1]];
-  const xc = d.x + 13.5, yt = d.top - 11, xr = der.x + der.n * U + 8, tx = pos.REPART.x + 47.5, ty = pos.REPART.top - 8.5, yh = pos.REPART.top - 48, gt = hitGroup("DELEST");
+  const xc = d.x + 13.5, yt = d.top - 11, xr = der.x + der.n * U + 8, tx = pos.REPART.x + 39.5, ty = pos.REPART.top - 8.5, yh = pos.REPART.top - 48, gt = hitGroup("DELEST");
   const c = `M${xc} ${d.top + 11}V${yt + 8}Q${xc} ${yt} ${xc + 8} ${yt}H${xr - 8}Q${xr} ${yt} ${xr} ${yt + 8}V${yh - 8}Q${xr} ${yh} ${xr - 8} ${yh}H${tx + 30}Q${tx + 22} ${yh} ${tx + 22} ${yh + 8}V${ty - 5}Q${tx + 22} ${ty} ${tx + 17} ${ty}H${tx + 12}`;
   el("path", { d: `M${xc - 1.2} ${d.top + 17}V${d.top + 10}`, stroke: "#c0392b", "stroke-width": 1.4 }, gt);
   el("path", { d: `M${xc + 1.2} ${d.top + 17}V${d.top + 10}`, stroke: "#111", "stroke-width": 1.4 }, gt);
@@ -912,42 +912,46 @@ function dessinerSPD(g, k, x, top, w) {
 }
 
 // Répartiteur : arrivée en haut à gauche, départs en bas (paires neutre / phase)
-const REP_PAIRES = 8;
-function repDepartHaut(x, w) { return { N: x + w - 44, L: x + w - 18 }; }
-function repDepart(x, i) { return { N: x + 14 + i * 23, L: x + 24 + i * 23 }; }
+// Répartiteur 4 004 02, d'après photo : 2 barreaux en laiton étagés, un par pôle, 11 vis chacun (1 arrivée + 10 départs).
+// Barreau du haut (au fond) = neutre, barreau du bas (devant) = phase ; décalés d'un demi-pas ici pour lire les fils.
+const REP = { hautN: 30, basN: 50, hautL: 98, basL: 118 };
+function repVis(x, j) { return { N: x + 12.5 + j * 18, L: x + 21.5 + j * 18 }; }
+function repArrivee(x) { return { N: repVis(x, 0).N, L: repVis(x, 1).L }; }
+function repDepartHaut(x) { return repVis(x, 10); }
+function repDepart(x, i) { return repVis(x, i + 2); }
+function barreauRepart(g, x, top, w, pole) {
+  const y = top + (pole === "N" ? REP.hautN : REP.hautL), c = pole === "N" ? BLEU : ROUGE;
+  el("rect", { x: x + 5, y, width: w - 10, height: 20, rx: 2, fill: "url(#gLaiton)", stroke: "#8a6f2c", "stroke-width": .8 }, g);
+  for (let j = 0; j < 11; j++) {
+    const cx = repVis(x, j)[pole], cy = y + 10;
+    el("circle", { cx, cy, r: 5.7, fill: "#aeb8c0", stroke: c, "stroke-width": 1.3 }, g);
+    el("path", { d: `M${cx - 3.4} ${cy - 1.2}L${cx + 3.4} ${cy + 1.2}M${cx + 1.2} ${cy - 3.4}L${cx - 1.2} ${cy + 3.4}`, stroke: "#3f4951", "stroke-width": 1.7 }, g);
+  }
+}
 function dessinerRepart(g, k, x, top, w) {
   el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "url(#gBody)", stroke: "#b9b6ad" }, g);
-  // bornes d'arrivée (grosses vis)
-  el("rect", { x: x + 4, y: top + 4, width: 60, height: 22, rx: 2, fill: "#dddbd4" }, g);
-  [[x + 18, BLEU], [x + 48, ROUGE]].forEach(([cx, c]) => {
-    el("circle", { cx, cy: top + 15, r: 7.5, fill: "#cfcdc6", stroke: c, "stroke-width": 1.6 }, g);
-    el("path", { d: `M${cx - 4.5} ${top + 15}H${cx + 4.5}M${cx} ${top + 10.5}V${top + 19.5}`, stroke: "#4a4945", "stroke-width": 1.4 }, g);
+  el("rect", { x: x + 4, y: top + 5, width: w - 8, height: H - 10, rx: 2, fill: "#d3dbe0" }, g);
+  barreauRepart(g, x, top, w, "N"); barreauRepart(g, x, top, w, "L");
+}
+function dessinerRepartAvant(pos) { // par-dessus les fils : barreau de phase (devant), capot bleu transparent et marquages
+  if (!pos.REPART) return;
+  const { x, top } = pos.REPART, w = 6 * U - 2, g = el("g", { "pointer-events": "none" });
+  const t = (tx, ty, s, txt, a = "start", c = "#fff", gras = 600) => el("text", { x: tx, y: ty, "text-anchor": a, "font-size": s, "font-weight": gras, fill: c }, g, txt);
+  barreauRepart(g, x, top, w, "L");
+  el("rect", { x: x + 4, y: top + 22, width: w - 8, height: H - 27, rx: 3, fill: "#4a93c4", opacity: .24 }, g);
+  el("path", { d: `M${x + 4} ${top + 55}H${x + w - 4}M${x + 4} ${top + 124}H${x + w - 4}`, stroke: "#fff", "stroke-width": 1, opacity: .55 }, g);
+  [["N", 58, BLEU], ["L", 82, ROUGE]].forEach(([p, dy, c]) => {
+    el("rect", { x: x + 8, y: top + dy, width: 13, height: 12, rx: 3, fill: c }, g);
+    t(x + 14.5, top + dy + 9.2, 8.5, p, "middle", "#fff", 700);
   });
-  el("text", { x: x + 72, y: top + 19, "font-size": 8, fill: "#6b6a64" }, g, "arrivée");
-  const dh = repDepartHaut(x, w);
-  el("rect", { x: dh.N - 12, y: top + 4, width: dh.L - dh.N + 24, height: 22, rx: 2, fill: "#dddbd4" }, g);
-  [[dh.N, BLEU], [dh.L, ROUGE]].forEach(([cx, c]) => {
-    el("circle", { cx, cy: top + 15, r: 5, fill: "#cfcdc6", stroke: c, "stroke-width": 1.4 }, g);
-    el("path", { d: `M${cx - 3} ${top + 15}H${cx + 3}`, stroke: "#4a4945", "stroke-width": 1.2 }, g);
-  });
-  // barreaux étagés
-  el("rect", { x: x + 8, y: top + 40, width: w - 16, height: 12, rx: 2, fill: "#5b8fe0", stroke: "#2e5fa8" }, g);
-  el("rect", { x: x + 8, y: top + 58, width: w - 16, height: 12, rx: 2, fill: "#d9705f", stroke: "#a3392b" }, g);
-  el("text", { x: x + 14, y: top + 49.5, "font-size": 8, "font-weight": 700, fill: "#fff" }, g, "N");
-  el("text", { x: x + 14, y: top + 67.5, "font-size": 8, "font-weight": 700, fill: "#fff" }, g, "L");
-  el("rect", { x: x + w / 2 - 50, y: top + 80, width: 100, height: 22, rx: 3, fill: "#f8f7f4", stroke: "#d4d1c8" }, g);
-  el("text", { x: x + w / 2, y: top + 95, "text-anchor": "middle", "font-size": 9, "font-weight": 700, fill: "#2b2a27" }, g, "Répartiteur 100 A");
-  el("rect", { x: x + 3, y: top + 109, width: w - 6, height: 14, rx: 2, fill: "#fffef8", stroke: "#cfccc2" }, g);
-  el("text", { x: x + w / 2, y: top + 119.5, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: "#2b2a27" }, g, "4 004 02");
-  // bornes de départ
-  el("rect", { x: x + 4, y: top + H - 24, width: w - 8, height: 20, rx: 2, fill: "#dddbd4" }, g);
-  for (let i = 0; i < REP_PAIRES; i++) {
-    const d = repDepart(x, i);
-    [[d.N, BLEU], [d.L, ROUGE]].forEach(([cx, c]) => {
-      el("circle", { cx, cy: top + H - 14, r: 4.6, fill: "#cfcdc6", stroke: c, "stroke-width": 1.3 }, g);
-      el("path", { d: `M${cx - 2.8} ${top + H - 14}H${cx + 2.8}`, stroke: "#4a4945", "stroke-width": 1.2 }, g);
-    });
-  }
+  el("rect", { x: x + 57, y: top + 66, width: 96, height: 20, rx: 3, fill: "#fffef8", stroke: "#8fa9b8", "stroke-width": .9 }, g);
+  t(x + 105, top + 79.5, 9.5, "Répartiteur 100 A", "middle", "#2b2a27", 700);
+  const tx = x + 184, ty = top + 63; // danger électrique
+  el("path", { d: `M${tx} ${ty}L${tx + 13} ${ty + 23}H${tx - 13}Z`, fill: "none", stroke: "#fff", "stroke-width": 1.8, "stroke-linejoin": "round" }, g);
+  el("path", { d: `M${tx + 1.5} ${ty + 7}L${tx - 2.5} ${ty + 14.5}H${tx + 2}L${tx - 1} ${ty + 20.5}`, fill: "none", stroke: "#fff", "stroke-width": 1.3 }, g);
+  const enc = "#17384d";
+  t(x + 7, top + 134, 8.4, "4 004 02", "start", enc, 700); t(x + 7, top + 142, 5.8, "100A - 40°C", "start", enc);
+  ["Ui 500V", "Ipk 26kA", "Icw 4,5kA"].forEach((l, n) => t(x + w - 7, top + 130.5 + n * 6.2, 5.2, l, "end", enc));
 }
 
 const GTL_VARIANTES = {
@@ -1082,6 +1086,7 @@ function dessiner(pk) {
   degrade("gLevier", false, [[0, "#55534f"], [.35, "#2f2e2b"], [1, "#121110"]]);
   degrade("gLevierGris", false, [[0, "#b1b0ad"], [.4, "#8d8c89"], [1, "#6f6e6b"]]);
   degrade("gGris", true, [[0, "#c9cac9"], [.15, "#dcdddc"], [.85, "#d5d6d5"], [1, "#b9bab9"]]);
+  degrade("gLaiton", false, [[0, "#f0dc9a"], [.5, "#d3b45c"], [1, "#a88838"]]);
   degrade("gOn", false, [[0, "#a3161c"], [.5, "#dc2a31"], [1, "#c51f26"]]);
   const gr = el("linearGradient", { id: "gRail", x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
   el("stop", { offset: 0, "stop-color": "#d5d4cf" }, gr); el("stop", { offset: .5, "stop-color": "#a9a8a2" }, gr); el("stop", { offset: 1, "stop-color": "#c9c8c2" }, gr);
@@ -1225,18 +1230,18 @@ function dessiner(pk) {
   const gutN = i => RAIL_X - 90 + i * 4, gutL = i => RAIL_X - 54 + i * 4;
   let depart;   // (i) -> { N: [x, y], L: [x, y], prefixN, prefixL }
   if (pk === "principal") {
-    const r = pos.REPART, yb = r.top + H - 14, base = r.top + H + 12;
+    const r = pos.REPART, base = r.top + H + 12;
     // disjoncteur Enedis -> arrivée du répartiteur (16 mm² ou 10 mm² selon l'abonnement)
-    const arrN = r.x + 18, arrL = r.x + 48, yA = r.top + 15;
+    const { N: arrN, L: arrL } = repArrivee(r.x);
     const ga = fil("FIL-ARRIVEE", pk, "Disjoncteur de branchement → répartiteur", "16 mm²", "AGCP", "REPART", {
       type: "Liaison d'alimentation du tableau",
       infos: [["Section", "16 mm² (10 mm² admis jusqu'à 60 A, soit 12 kVA)"], ["Conducteur", SOUPLE + " (embouts 16 mm²)"], ["Bornes", "Arrivée du répartiteur : 6 à 16 mm² en souple"]],
       note: "16 mm² couvre un abonnement jusqu'à 15 kVA. À confirmer avec le calibre réglé sur le disjoncteur Enedis." });
-    trace(ga, `M${srcN.x} ${srcN.y}V${r.top - 10}H${arrN}V${yA}`, BLEU, 4.4);
-    trace(ga, `M${srcL.x} ${srcL.y}V${r.top - 18}H${arrL}V${yA}`, ROUGE, 4.4);
+    trace(ga, `M${srcN.x} ${srcN.y}V${r.top - 10}H${arrN}V${r.top + REP.hautN - 2}`, BLEU, 4.4);
+    trace(ga, `M${srcL.x} ${srcL.y}V${r.top - 18}H${arrL}V${r.top + REP.hautL}`, ROUGE, 4.4);
     depart = i => {
       const d = repDepart(r.x, i);
-      return { pN: `M${d.N} ${yb}V${base + i * 7}H${gutN(i)}`, pL: `M${d.L} ${yb}V${base + i * 7 + 3.5}H${gutL(i)}` };
+      return { pN: `M${d.N} ${r.top + REP.basN + 2}V${base + i * 7}H${gutN(i)}`, pL: `M${d.L} ${r.top + REP.basL}V${base + i * 7 + 3.5}H${gutL(i)}` };
     };
   } else {
     depart = i => ({ pN: `M${srcN.x} ${srcN.y}V${srcN.y + 20 + i * 8}H${gutN(i)}`, pL: `M${srcL.x} ${srcL.y}V${srcL.y + 24 + i * 8}H${gutL(i)}` });
@@ -1249,8 +1254,8 @@ function dessiner(pk) {
       type: "Alimentation du parafoudre (raccordement en série)",
       infos: [["Section", "10 mm² (notice : 6 mm² minimum)"], ["Conducteur", SOUPLE], ["Côté parafoudre", "Cage arrière à vis de la double borne du haut"], ["Longueur", "Quelques centimètres : le parafoudre est collé au répartiteur"]],
       note: "Le peigne vers ID-EXT part de la cage avant des mêmes bornes. Liaisons du parafoudre (X + Z) < 50 cm." });
-    trace(gs, `M${dh.N} ${t + 15}V${t - 12}H${a.N}V${yT}`, BLEU);
-    trace(gs, `M${dh.L} ${t + 15}V${t - 36}H${a.L}V${yT}`, ROUGE);
+    trace(gs, `M${dh.N} ${t + REP.hautN - 2}V${t - 12}H${a.N}V${yT}`, BLEU);
+    trace(gs, `M${dh.L} ${t + REP.hautL}V${t - 36}H${a.L}V${yT}`, ROUGE);
   }
 
   // Appareils alimentés en traversant le parafoudre (arrivée haut / départ haut, 63 A max)
@@ -1285,7 +1290,7 @@ function dessiner(pk) {
         infos: [["Section", "10 mm²"], ["Conducteur", SOUPLE], ["Côté appareil", "Bornes à vis"], ["Longueur", "Courte : l'appareil est sur la même rangée que le répartiteur"]],
         note: "Pas de 30 mA en amont : protection différentielle assurée en aval (futur tableau des combles, ou borne de recharge)." }));
       const yb = t + H + 60 + w * 6, xc = xd + 8 + w * 6, yh = t - 10 - w * 6;
-      trace(gk, `M${f.x0} ${t + H - 14}V${yb}H${xc}V${yh}H${f.x1}V${t + 14}`, f.c);
+      trace(gk, `M${f.x0} ${t + (f.c === BLEU ? REP.basN + 2 : REP.basL)}V${yb}H${xc}V${yh}H${f.x1}V${t + 14}`, f.c);
     });
   }
 
@@ -1303,6 +1308,7 @@ function dessiner(pk) {
     trace(gf, `${dp.pN}V${yN}H${a.N}V${yT}`, BLEU);
     trace(gf, `${dp.pL}V${yL}H${a.L}V${yT}`, ROUGE);
   });
+  dessinerRepartAvant(pos);
   dessinerTore(P, pos); // en dernier : le tore entoure la phase déjà tracée
 }
 
