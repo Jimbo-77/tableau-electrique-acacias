@@ -217,8 +217,12 @@ const E = {
     note: "8 prises : le maximum autorisé sur un circuit 16 A en 1,5 mm². Sur ID2 : séparé des prises du séjour (P1, ID1) et de son éclairage (ID3)." }),
   ID4: id(63, "ID4 – Eau et PAC", { rating: ["63A", "30mA F"], ref: "Legrand 4 115 92", departBas: true, classe: "F",
     appareil: "DX³-ID 2P 63 A, 30 mA, type F, arrivée haute et départ bas à vis",
-    infos: [["Pourquoi le type F", "Exigé par la NF C 15-100-1 (révision 2024, applicable depuis septembre 2025) en tête des circuits à variateur de vitesse monophasé : compresseur inverter de la Vitocal 250-A"], ["Alimentation du peigne", "Départ bas à vis : deux fils souples 10 mm² avec embouts remontent par la droite jusqu'à la borne de raccordement 4 052 07 (1P+N, 6 à 25 mm², 63 A), enfichée sur les bornes automatiques de PAC-2 derrière le peigne. Ne pas prendre la 4 049 05 : elle ne va que sur des bornes à vis"]],
-    note: "63 A à cause de l'appoint électrique de 5 kW. Vérifier aussi le type demandé dans la notice d'installation Viessmann. Legrand ne propose pas, à notre connaissance, de type F 2P 63 A à départ haut automatique." }),
+    infos: [["Pourquoi le type F", "Exigé par la NF C 15-100-1 (révision 2024, applicable depuis septembre 2025) en tête des circuits à variateur de vitesse monophasé : compresseur inverter de la Vitocal 250-A"], ["Alimentation du peigne", "Départ bas à vis, ramené en haut par le module de raccordement 4 063 00 monté à sa droite"]],
+    note: "63 A à cause de l'appoint électrique de 5 kW. Vérifier aussi le type demandé dans la notice d'installation Viessmann. Pas de type F 2P 63 A à départ haut trouvé chez Legrand (décembre 2026) : seulement en 40 A (4 116 44, 4 116 23), trop faible ici." }),
+  RAC4: { kind: "rac", n: 1, rating: ["63A", ""], nom: "Module de raccordement d'ID4", type: "Ramène le départ du différentiel en haut, vers le peigne",
+    ref: "Legrand 4 063 00", infos: [["Courant maximal", "63 A"], ["Montage", "Collé à droite du différentiel 4 115 92, relié à ses bornes basses"], ["Départ", "En haut, par bornes automatiques : neutre à gauche, phase à droite"]],
+    usage: "Le 4 115 92 (63 A, type F) n'existe qu'avec un départ bas. Ce module évite de remonter deux fils de 10 mm² autour de la rangée.",
+    note: "Compatible avec le 4 115 92 d'après la liste du distributeur ELECdirect. Vérifier la notice à la pose." },
   T1: dj(16, "T1 – Nourrice et adoucisseur", ["Nourrice", "Adoucisseur"]),
   PAC1: dj(16, "PAC-1 – Unité extérieure PAC", ["Unité extérieure Viessmann Vitocal 250-A, taille 08"], { section: "2,5 mm²", conducteur: "Câble U-1000 R2V 3G2,5, sous gaine TPC rouge si enterré (pas de gaine préfilée)", note: "Calibre C16 A prescrit par Viessmann pour la taille 08." }),
   PAC2: dj(32, "PAC-2 – Unité intérieure PAC", ["Électronique de l'unité intérieure", "Appoint électrique 5 kW (variante V111, alimentation centrale)"], { note: "Calibre C32 A prescrit par Viessmann pour la variante V111. Une prise RJ45 est prévue dans le local de la PAC (câble cuivre depuis le tableau de communication) pour la connecter en filaire via l'extension LAN Viessmann 7984901 ; sans elle, la PAC utilise son Wi-Fi intégré (One Base)." }),
@@ -375,7 +379,7 @@ const E = {
     usage: "Point d'arrivée de l'électricité dans les combles. Le tableau et les circuits des combles seront définis dans un second temps.",
     note: "Prévoir assez de longueur de câble pour atteindre l'emplacement du futur tableau." },
   GPV: { kind: "gtl", nom: "Gaine en attente : photovoltaïque (option)", type: "Gaine ICTA Ø 40 mm vide, avec tire-fil",
-    infos: [["Trajet", "De la GTL aux combles, d'un seul tenant, en suivant la ligne TD-C : environ 15 m, à métrer"], ["Diamètre", "Ø 40 mm (≈ 32 mm intérieur) : le Ø 32 suffit pour des micro-onduleurs, le Ø 40 garde de la marge pour un câble plus gros"], ["Câble futur", "U-1000 R2V en courant alternatif + terre, section selon la puissance installée"], ["Pose", "Courbes larges, bouchon à chaque bout, tire-fil attaché, repérage « PV » aux deux extrémités"], ["Au tableau", "1 départ libre au répartiteur et 16,5 modules libres pour les futures protections"]],
+    infos: [["Trajet", "De la GTL aux combles, d'un seul tenant, en suivant la ligne TD-C : environ 15 m, à métrer"], ["Diamètre", "Ø 40 mm (≈ 32 mm intérieur) : le Ø 32 suffit pour des micro-onduleurs, le Ø 40 garde de la marge pour un câble plus gros"], ["Câble futur", "U-1000 R2V en courant alternatif + terre, section selon la puissance installée"], ["Pose", "Courbes larges, bouchon à chaque bout, tire-fil attaché, repérage « PV » aux deux extrémités"], ["Au tableau", "1 départ libre au répartiteur et 15,5 modules libres pour les futures protections"]],
     usage: "Permet d'ajouter des panneaux solaires plus tard sans rouvrir les cloisons. Rien n'est raccordé aujourd'hui.",
     note: "Réservée au photovoltaïque : ne pas y passer d'autre ligne. Prévue pour du courant alternatif (micro-onduleurs en toiture, ou onduleur dans les combles) ; un onduleur au RDC ferait descendre du courant continu, à faire valider par l'installateur. Vérifier alors que le délesteur 4 121 72 accepte l'injection de surplus." },
   GBAT: { kind: "gtl", nom: "Gaines en attente : batterie en cave (option)", type: "Gaine ICTA Ø 50 mm (puissance) + gaine ICTA Ø 25 mm (communication), vides, avec tire-fil",
@@ -394,7 +398,7 @@ const PANELS = {
     resume: "Drivia 18, 4 rangées de 18 modules (4 012 24) + coffret d'une rangée pour les télérupteurs (4 012 21). Les 3 disjoncteurs d'éclairage (E1, E2, E3) sont sur les rangées 4 et 2, au plus près du coffret des télérupteurs juste en dessous, des bornes Wago, sur le rail de la rangée 4, répartissant chaque circuit vers ses points. 14 télérupteurs retenus (séjour 2 et 3, entrée, dégagement, escalier, cuisine 1 à 3, WC, cellier, palier, escalier étage, salle d'eau, façade) ; les 4 autres emplacements sont en option, leurs lignes sont directes.",
     source: "AGCP", modules: 18,
     rows: [
-      { label: "Rangée 1", items: ["ID2", "P3", "S1", "S2", "S3", "S4", "S5", "PTV", "ID4", "T1", "PAC1", "PAC2"] },
+      { label: "Rangée 1", items: ["ID2", "P3", "S1", "S2", "S3", "S4", "S5", "PTV", "ID4", "RAC4", "T1", "PAC1", "PAC2"] },
       { label: "Rangée 2 · éclairage étage (E3)", note: "P4 : frigo volontairement séparé du gros électroménager (ID2)", items: ["ID1", "P1", "P2", "P4", "VDI", "E3", "DELEST", "MCTRL"] },
       { label: "Rangée 3 · répartiteur, départs directs et extérieur", note: "Photovoltaïque et batterie (option) : 1 départ libre au répartiteur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
       { label: "Rangée 4 · éclairage RDC (E1, E2), au plus près des télérupteurs", items: ["ID3", "E1", "VR", "VMC", "ID5", "P5", "P6", "P7", "SS", "E2", "WAGO_E1", "WAGO_E2", "WAGO_E3"] },
@@ -440,6 +444,9 @@ for (const [pk, p] of Object.entries(PANELS)) {
         m.amont = m.via || (pk === "principal" ? "REPART" : p.source);
         m.aval = [pid];
         r.groupes.push(groupe);
+      } else if (m.kind === "rac" && groupe) { // module de raccordement : intercalé entre le différentiel et le peigne
+        const idk = groupe.members[0];
+        groupe.members.push(k); m.amont = idk; m.aval = [groupe.id]; E[idk].aval = [k]; E[groupe.id].amont = k;
       } else if (m.kind === "dj" && groupe && !m.direct) {
         groupe.members.push(k); E[groupe.id].aval.push(k); m.amont = groupe.id;
       } else {
@@ -619,6 +626,20 @@ function dessinerModule(k, x, top) {
   }
   if (m.kind === "repart") { dessinerRepart(g, k, x, top, w); return; }
   if (m.kind === "wago") { dessinerWagoModule(g, k, x, top, w); return; }
+  if (m.kind === "rac") {
+    const p = poles(x, 1), yb = top + H - 14, q = polesID(x - 2 * U, true);
+    el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "url(#gBody)", stroke: "#b9b6ad" }, g);
+    bornes(g, x, 1, top + 4, "auto");
+    el("rect", { x: x + 3, y: top + 27, width: w - 6, height: 93, rx: 2.5, fill: "url(#gNez)", stroke: "#cfccc3", "stroke-width": .9 }, g);
+    [[p.N, q.N, BLEU, 5], [p.L, q.L, ROUGE, -5]].forEach(([px, qx, c, dy]) => { // barreaux internes, des bornes basses du différentiel aux bornes hautes du module
+      el("path", { d: `M${qx} ${yb + dy}H${px}V${top + 22}`, stroke: "#fff", "stroke-width": 5, fill: "none", opacity: .8 }, g);
+      el("path", { d: `M${qx} ${yb + dy}H${px}V${top + 22}`, stroke: c, "stroke-width": 2.6, fill: "none", "stroke-dasharray": "6 3" }, g);
+    });
+    el("rect", { x: cx - 13, y: top + 60, width: 26, height: 26, rx: 2, fill: "#fffef8", stroke: "#cfccc2", "stroke-width": .8 }, g);
+    el("text", { x: cx, y: top + 71, "text-anchor": "middle", "font-size": 5.8, "font-weight": 700, fill: "#2b2a27" }, g, "4 063 00");
+    el("text", { x: cx, y: top + 81, "text-anchor": "middle", "font-size": 7, fill: "#55534d" }, g, "63 A");
+    return;
+  }
   if (m.kind === "spd") { dessinerSPD(g, k, x, top, w); terreSPD(k, cx + 16, top); return; }
   if (m.reserve) {
     g.setAttribute("opacity", .55);
@@ -978,18 +999,6 @@ function dessiner(pk) {
       const x1 = bas ? pos[app[0]].x + 4 : E[tete].kind === "id" ? first.x + U + 2 : first.x + 4, x2 = last.x + last.n * U - 2;
       const ps = app.map(k => E[k].kind === "id" ? polesID(pos[k].x) : poles(pos[k].x, pos[k].n));
       dessinerPeigne(g, x1, x2, top, ps.map(p => p.N), ps.map(p => p.L));
-      if (bas) { // départ bas à vis : deux fils souples remontent à droite du groupe jusqu'à la borne du peigne
-        const q = polesID(first.x, true), yb = top + H - 14, bx = x2 - 14;
-        const gf = fil("FIL-" + tete + "-BAS", pk, "Départ de " + (LABEL[tete] || tete) + " → peigne", "10 mm²", tete, gp.id, {
-          type: "Alimentation du peigne depuis les bornes basses de l'interrupteur différentiel",
-          infos: [["Section", "10 mm²"], ["Conducteur", SOUPLE], ["Côté différentiel", "Bornes à vis du bas"], ["Côté peigne", "Borne de raccordement Legrand 4 052 07 (1P+N, 6 à 25 mm², 63 A), enfichée sur les bornes automatiques de " + (LABEL[app.at(-1)] || app.at(-1))], ["Passage", "Sous la rangée, puis par les emplacements libres de droite"]] });
-        [[`M${q.N} ${yb}V${top + H + 44}H${x2 + 24}V${top - 26}H${bx + 10}`, BLEU], [`M${q.L} ${yb}V${top + H + 35}H${x2 + 14}V${top - 16}H${bx + 10}`, ROUGE]].forEach(([d, c]) => {
-          el("path", { class: "wire-hit", d }, gf);
-          el("path", { class: "wire", d, stroke: c, "stroke-width": 3, fill: "none", "stroke-linejoin": "round" }, gf);
-        });
-        el("rect", { class: "body", x: bx, y: top - 33, width: 15, height: 25, rx: 2, fill: "#f6f4ef", stroke: "#8f8d86" }, gf);
-        [[top - 26, BLEU], [top - 16, ROUGE]].forEach(([cy, c]) => el("circle", { cx: bx + 7.5, cy, r: 3.2, fill: "#cfcdc6", stroke: c, "stroke-width": 1.4 }, gf));
-      }
     });
   });
 
