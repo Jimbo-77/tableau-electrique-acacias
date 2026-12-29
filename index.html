@@ -647,7 +647,6 @@ function dessinerModule(k, x, top) {
   }
   if (m.kind === "spd") { dessinerSPD(g, k, x, top, w); terreSPD(k, cx + 16, top); return; }
   if (m.reserve) {
-    g.setAttribute("opacity", .55);
     el("rect", { x: x - 2, y: top - 2, width: w + 4, height: H + 4, rx: 5, fill: "none", stroke: "#6b6a64", "stroke-dasharray": "4 3" }, g);
   }
   el("rect", { class: "body", x, y: top, width: w, height: H, rx: 4, fill: "url(#gBody)", stroke: "#b9b6ad" }, g);
@@ -681,6 +680,12 @@ function dessinerModule(k, x, top) {
       el("rect", { x: cx - 8, y: top + 80, width: 16, height: 16, rx: 3, fill: "#dcdad3", stroke: "#a9a69c" }, g);
       el("path", { d: `M${cx - 5} ${top + 82.5}H${cx + 5}`, stroke: "#fff", "stroke-width": 1, "stroke-linecap": "round" }, g);
     }
+  }
+  if (m.reserve) { // appareil en option, non posé : voile clair opaque au rail, étiquette à la place de la manette
+    el("rect", { x, y: top, width: w, height: H, rx: 4, fill: "#cfcdc6", opacity: .62, "pointer-events": "none" }, g);
+    fenetre(g, x, top, w, lab);
+    el("rect", { x: x + 1, y: top + 57, width: w - 2, height: 16, rx: 3, fill: "#fffef8", stroke: "#8f8d86", "stroke-width": .9 }, g);
+    el("text", { x: cx, y: top + 68.3, "text-anchor": "middle", "font-size": 8.5, "font-weight": 600, fill: "#3a3936" }, g, "option");
   }
   if (m.kind === "ct") {
     const yb = top + H - 14, xs = cx;
