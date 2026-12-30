@@ -196,18 +196,18 @@ const E = {
     usage: "Protège l'installation contre les surtensions (foudre, manœuvres sur le réseau).",
     note: "Liaisons phase, neutre et terre les plus courtes possible : moins de 50 cm au total. D'où sa place en rangée 3, juste à côté du répartiteur qui l'alimente, avec le bornier de terre fixé en bas du coffret, sous la rangée 4 : la liaison de terre reste courte." },
 
-  ID1: id(40, "ID1 – Prises RDC et éclairage étage"),
+  ID1: id(40, "ID1 – Prises RDC et éclairage étage", { infos: [["Choix du calibre", "Règle de l'aval : (4 × 16 + 10) × 50 % = 37 A, donc 40 A"]] }),
   P1: dj(16, "P1 – Prises séjour", ["8 prises du séjour"]),
   P2: dj(16, "P2 – Prises entrée, WC, cellier", ["Prises de l'entrée, du WC et du cellier"]),
   P4: dj(16, "P4 – Frigo et hotte", ["Réfrigérateur", "Hotte"], { note: "Volontairement sur ID1 et non sur ID2 avec le reste de la cuisine : un défaut sur la plaque, le four, le lave-vaisselle, le lave-linge ou le sèche-linge ne coupe pas le frigo. Ne pas échanger avec P-TV." }),
   VDI: dj(16, "VDI – Baie réseau et domotique", ["6 prises dans la baie réseau (JimCore, switch, NAS, NUC, alimentation de l'antenne TV/DAB+, réserve)", "Module Control (passerelle Netatmo) et délesteur connecté au tableau"], { note: "16 A en 1,5 mm² : 8 prises au plus, 6 prévues." }),
-  ID5: id(40, "ID5 – Prises étage et éclairage cuisine, WC, cellier"),
+  ID5: id(40, "ID5 – Prises étage et éclairage cuisine, WC, cellier", { infos: [["Choix du calibre", "Règle de l'aval : (3 × 16 + 10) × 50 % = 29 A, donc 40 A"]] }),
   P5: dj(16, "P5 – Prises chambre 01", ["5 prises de la chambre 01"]),
   P6: dj(16, "P6 – Prises bureau", ["6 prises du bureau"]),
   P7: dj(16, "P7 – Prises palier et salle d'eau", ["2 prises du palier", "2 prises de la salle d'eau (hors volumes)"]),
-  SS: dj(16, "SS – Sèche-serviettes salle d'eau", ["Sèche-serviettes électrique"], { note: "Circuit dédié, conservé : sèche-serviettes électrique confirmé." }),
+  SS: dj(16, "SS – Sèche-serviettes salle d'eau", ["Sèche-serviettes électrique"], { note: "Circuit dédié, conservé : sèche-serviettes électrique confirmé. Sur ID3 : compté comme du chauffage, il surchargerait ID5 (45 A pour un 40 A)." }),
 
-  ID2: id(63, "ID2 – Cuisine et électroménager", { note: "Type A obligatoire pour la plaque de cuisson et le lave-linge." }),
+  ID2: id(63, "ID2 – Cuisine et électroménager", { infos: [["Choix du calibre", "Règle de l'amont : 63 A couvre un disjoncteur Enedis réglé à 60 A (12 kVA)"], ["Si 15 kVA", "Disjoncteur Enedis réglé à 75 A : ID2 ne suffit plus (74 A par la règle de l'aval). Déplacer alors P-TV sur ID3 (38 A) et P3 sur ID5 (39 A) : ID2 descend à 56 A, sans achat"]], note: "Type A obligatoire pour la plaque de cuisson et le lave-linge. Abonnement à confirmer : 12 ou 15 kVA." }),
   P3: dj(20, "P3 – Prises plan de travail", ["4 prises au plan de travail", "2 prises sur l'îlot"]),
   S1: dj(32, "S1 – Plaque de cuisson", ["Plaque de cuisson (boîte de connexion 32 A)"]),
   S2: dj(20, "S2 – Four", ["Four"]),
@@ -218,8 +218,8 @@ const E = {
     note: "8 prises : le maximum autorisé sur un circuit 16 A en 1,5 mm². Sur ID2 : séparé des prises du séjour (P1, ID1) et de son éclairage (ID3)." }),
   ID4: id(63, "ID4 – Eau et PAC", { rating: ["63A", "30mA F"], ref: "Legrand 4 115 92", departBas: true, classe: "F",
     appareil: "DX³-ID 2P 63 A, 30 mA, type F, arrivée haute et départ bas à vis",
-    infos: [["Pourquoi le type F", "Exigé par la NF C 15-100-1 (révision 2024, applicable depuis septembre 2025) en tête des circuits à variateur de vitesse monophasé : compresseur inverter de la Vitocal 250-A"], ["Alimentation du peigne", "Départ bas à vis, ramené en haut par le module de raccordement 4 063 00 monté à sa droite"]],
-    note: "63 A à cause de l'appoint électrique de 5 kW. Vérifier aussi le type demandé dans la notice d'installation Viessmann. Pas de type F 2P 63 A à départ haut trouvé chez Legrand (décembre 2026) : seulement en 40 A (4 116 44, 4 116 23), trop faible ici." }),
+    infos: [["Choix du calibre", "Règle de l'aval : PAC 32 + 16 A à 100 % + T1 16 A à 50 % = 56 A, donc 63 A, quel que soit l'abonnement"], ["Pourquoi le type F", "Exigé par la NF C 15-100-1 (révision 2024, applicable depuis septembre 2025) en tête des circuits à variateur de vitesse monophasé : compresseur inverter de la Vitocal 250-A"], ["Alimentation du peigne", "Départ bas à vis, ramené en haut par le module de raccordement 4 063 00 monté à sa droite"]],
+    note: "Vérifier aussi le type demandé dans la notice d'installation Viessmann. Pas de type F 2P 63 A à départ haut trouvé chez Legrand (décembre 2026) : seulement en 40 A (4 116 44, 4 116 23), trop faible ici." }),
   RAC4: { kind: "rac", n: 1, rating: ["63A", ""], nom: "Module de raccordement d'ID4", type: "Ramène le départ du différentiel en haut, vers le peigne",
     ref: "Legrand 4 063 00", infos: [["Courant maximal", "63 A"], ["Montage", "À droite du différentiel 4 115 92 : son pied passe dessous et ses deux languettes en cuivre entrent par le bas dans les bornes, où les vis les serrent. Elles ne se voient pas de face"], ["Départ", "En haut, par bornes automatiques : neutre à gauche, phase à droite"]],
     usage: "Le 4 115 92 (63 A, type F) n'existe qu'avec un départ bas. Ce module évite de remonter deux fils de 10 mm² autour de la rangée.",
@@ -228,7 +228,7 @@ const E = {
   PAC1: dj(16, "PAC-1 – Unité extérieure PAC", ["Unité extérieure Viessmann Vitocal 250-A, taille 08"], { section: "2,5 mm²", conducteur: "Câble U-1000 R2V 3G2,5, sous gaine TPC rouge si enterré (pas de gaine préfilée)", note: "Calibre C16 A prescrit par Viessmann pour la taille 08." }),
   PAC2: dj(32, "PAC-2 – Unité intérieure PAC", ["Électronique de l'unité intérieure", "Appoint électrique 5 kW (variante V111, alimentation centrale)"], { note: "Calibre C32 A prescrit par Viessmann pour la variante V111. Une prise RJ45 est prévue dans le local de la PAC (câble cuivre depuis le tableau de communication) pour la connecter en filaire via l'extension LAN Viessmann 7984901 ; sans elle, la PAC utilise son Wi-Fi intégré (One Base)." }),
 
-  ID3: id(40, "ID3 – Éclairage séjour, entrée, circulations et ventilation"),
+  ID3: id(40, "ID3 – Éclairage séjour, entrée, circulations, ventilation et sèche-serviettes", { infos: [["Choix du calibre", "Règle de l'aval : sèche-serviettes 16 A à 100 % + (10 + 16 + 2) × 50 % = 30 A, donc 40 A"]] }),
   E1: dj(10, "E1 – Éclairage RDC : séjour, entrée, dégagement, escalier", ["Séjour 1 (lampes Hue)", "Séjour 2", "Séjour 3", "Entrée (détecteur de mouvement 0 648 75)", "Dégagement", "Escalier (RDC)"], { note: "6 points, sur ID3 : les prises du séjour et de l'entrée sont sur ID1. Séjour 1 en lampes connectées Hue : ligne sous tension permanente, pas de télérupteur. Séjour 2 et 3 : télérupteurs. Entrée : télérupteur piloté par le détecteur de mouvement. Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
   E2: dj(10, "E2 – Éclairage RDC : cuisine, WC, cellier", ["Cuisine 1", "Cuisine 2", "Cuisine 3", "Sous meubles hauts (driver LED)", "WC", "Cellier (détecteur de présence)"], { note: "6 points, sur ID5 : les prises de la cuisine, du WC et du cellier sont sur ID1 et ID2, un défaut ne plonge pas la cuisine dans le noir. Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
   E3: dj(10, "E3 – Éclairage étage : chambre, bureau, palier, escalier, salle d'eau", ["Chambre 01", "Bureau", "Palier", "Escalier (étage)", "Salle d'eau"], { note: "5 points, sur ID1 : les prises de l'étage sont sur ID5. Chambre et bureau prévus en Hue. Une seule ligne en sortie du disjoncteur, jusqu'aux bornes Wago de ce circuit, sur le rail de la rangée 4 : une borne pour la phase et une pour le neutre, qui alimentent chacun des télérupteurs. Ne jamais mélanger les neutres de deux circuits (ils sont sur des différentiels différents). 8 points lumineux au plus par circuit." }),
@@ -296,7 +296,7 @@ const E = {
   CHALET: dj(32, "CHALET – Départ chalet (option)", ["Futur chalet : abri non chauffé, éclairage et prises"], {
     reserve: true, section: "6 mm² (câble R2V, sous gaine TPC rouge Ø 63 dans le jardin)",
     ref: "Legrand 4 067 87 (pas encore acheté)",
-    infos: [["Coffret du chalet", "Étanche : interrupteur-sectionneur, disjoncteur 10 A pour l'éclairage, disjoncteur 16 A pour les prises, bornier de terre"], ["Différentiel", "Aucun dans le chalet : l'ID-EXT 30 mA de la maison protège déjà la ligne, câble enterré compris"], ["Terre", "Celle de la maison, par le conducteur vert/jaune du câble"], ["Pourquoi 6 mm²", "Pour la distance : environ 17 m dans la maison et 25 m dans le jardin, soit moins de 3 % de chute de tension à 20 A"], ["Réseau", "Gaine verte Ø 40 séparée, en attente (voir la GTL)"]],
+    infos: [["Coffret du chalet", "Étanche : interrupteur-sectionneur, disjoncteur 10 A pour l'éclairage, disjoncteur 16 A pour les prises, bornier de terre"], ["Différentiel", "Aucun dans le chalet : l'ID-EXT 30 mA de la maison protège déjà la ligne, câble enterré compris"], ["Terre", "Celle de la maison, par le conducteur vert/jaune du câble"], ["Pourquoi 6 mm²", "Pour la distance : environ 17 m dans la maison et 25 m dans le jardin, soit moins de 3 % de chute de tension à 20 A"], ["Dans la maison", "Gaine ICTA Ø 40 vide, du tableau au mur côté jardin par le plafond (voir la GTL)"], ["Réseau", "Gaine verte Ø 40 séparée, en attente (voir la GTL)"]],
     note: "Emplacement réservé. Les deux gaines avec tire-fil, rouge Ø 63 et verte Ø 40, se posent pendant le terrassement ; les câbles se tirent plus tard. Garder 50 cm entre les deux dans la tranchée." }),
 
   /* ---------- Combles : arrivée en attente ---------- */
@@ -384,6 +384,10 @@ const E = {
     infos: [["Trajet", "De la GTL aux combles, d'un seul tenant, en suivant la ligne TD-C : environ 15 m, à métrer"], ["Diamètre", "Ø 40 mm (≈ 32 mm intérieur) : le Ø 32 suffit pour des micro-onduleurs, le Ø 40 garde de la marge pour un câble plus gros"], ["Câble futur", "U-1000 R2V en courant alternatif + terre, section selon la puissance installée"], ["Pose", "Courbes larges, bouchon à chaque bout, tire-fil attaché, repérage « PV » aux deux extrémités"], ["Au tableau", "1 des 2 départs libres du répartiteur et 15,5 modules libres pour les futures protections"]],
     usage: "Permet d'ajouter des panneaux solaires plus tard sans rouvrir les cloisons. Rien n'est raccordé aujourd'hui.",
     note: "Réservée au photovoltaïque : ne pas y passer d'autre ligne. Prévue pour du courant alternatif (micro-onduleurs en toiture, ou onduleur dans les combles) ; un onduleur au RDC ferait descendre du courant continu, à faire valider par l'installateur. Vérifier alors que le délesteur 4 121 72 accepte l'injection de surplus." },
+  GCHALP: { kind: "gtl", nom: "Gaine en attente : alimentation du chalet", type: "Gaine ICTA Ø 40 mm dans la maison, puis gaine TPC rouge Ø 63 mm dans le jardin, vides, avec tire-fil",
+    infos: [["Trajet", "Du tableau principal au mur côté jardin par le plafond (environ 17 m), puis enterrée jusqu'au chalet (environ 25 m) : à métrer"], ["Câble futur", "U-1000 R2V 3G6 mm², d'un seul tenant du disjoncteur au coffret du chalet"], ["Pose", "Partie intérieure avant de fermer les plafonds, courbes larges, bouchons et repérage « CHALET 230 V » aux deux bouts"], ["Séparation", "Dans la maison, à l'écart de la gaine réseau ; 50 cm entre les deux dans la tranchée"]],
+    usage: "Permet de tirer l'alimentation du chalet plus tard sans rouvrir les plafonds ni le jardin. Rien n'est raccordé aujourd'hui.",
+    note: "Le disjoncteur du chalet (32 A, sous ID-EXT) a son emplacement réservé en rangée 3." },
   GCHAL: { kind: "gtl", nom: "Gaine en attente : réseau du chalet", type: "Gaine ICTA Ø 25 mm dans la maison, puis gaine TPC verte Ø 40 mm dans le jardin, vides, avec tire-fil",
     infos: [["Trajet", "De la baie réseau au mur côté jardin par le plafond (environ 17 m), puis enterrée jusqu'au chalet (environ 25 m) : à métrer"], ["Câble conseillé", "Fibre optique LC pour l'extérieur, sur un port SFP+ du switch ou de JimCore (à vérifier : port libre) : elle isole électriquement le chalet de la maison"], ["Autre choix", "Câble RJ45 cat. 6a prévu pour l'extérieur, à raccorder au switch : les 6 RJ45 du coffret de communication sont déjà prises"], ["Tranchée", "50 cm entre la gaine verte et la gaine rouge en parcours parallèle, 20 cm aux croisements ; grillage avertisseur vert à 20 cm au moins au-dessus"], ["Pose", "Pendant le terrassement, bouchons et repérage « CHALET réseau » aux deux bouts"]],
     usage: "Permet d'amener le réseau au chalet plus tard (Wi-Fi, caméra) sans rouvrir le jardin ni les plafonds. Rien n'est raccordé aujourd'hui.",
@@ -407,7 +411,7 @@ const PANELS = {
       { label: "Rangée 1", items: ["ID2", "P3", "S1", "S2", "S3", "S4", "S5", "PTV", "ID4", "RAC4", "T1", "PAC1", "PAC2"] },
       { label: "Rangée 2 · éclairage étage (E3)", note: "P4 : frigo volontairement séparé du gros électroménager (ID2)", items: ["ID1", "P1", "P2", "P4", "E3", "VDI", "MCTRL", "DELEST"] },
       { label: "Rangée 3 · répartiteur, départs directs et extérieur", note: "Photovoltaïque et batterie (option) : 2 départs libres au répartiteur", items: ["REPART", "SPD", "IDEXT", "EEXT", "PEXT", "CHALET", "CT20", "TDC", "DJVE"] },
-      { label: "Rangée 4 · éclairage RDC (E1, E2), au plus près des télérupteurs", items: ["ID3", "E1", "VR", "VMC", "ID5", "P5", "P6", "P7", "SS", "E2", "WAGO_E1", "WAGO_E2", "WAGO_E3"] },
+      { label: "Rangée 4 · éclairage RDC (E1, E2), au plus près des télérupteurs", items: ["ID3", "E1", "VR", "VMC", "SS", "ID5", "P5", "P6", "P7", "E2", "WAGO_E1", "WAGO_E2", "WAGO_E3"] },
       { label: "Coffret 1 rangée · 14 télérupteurs retenus, 4 emplacements en option", note: "Un fil par point depuis la Wago : trait épais = faisceau de 5 ou 6 fils", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL11","TL12","TL13","TL19","TL7","TL8","TL14","TL15","TL16","TL17","TL18","TL9"] }
     ]
   },
@@ -992,7 +996,7 @@ const GTL_VARIANTES = {
 };
 function dessinerGTL(variante) {
   const V = GTL_VARIANTES[variante || "A"];
-  const S = 0.36, X0 = 230, Y0 = 60, HAUT = 2500, mm = v => Y0 + (HAUT - v) * S, larg = v => v * S;
+  const S = 0.36, X0 = 230, Y0 = 80, HAUT = 2500, mm = v => Y0 + (HAUT - v) * S, larg = v => v * S;
   vbW = 900; vbH = Y0 + HAUT * S + 70;
   svg.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
   const sol = mm(0), plafond = mm(HAUT);
@@ -1014,12 +1018,15 @@ function dessinerGTL(variante) {
   el("rect", { class: "body", x: gx, y: plafond, width: gw, height: sol - plafond, fill: "#f3f2ee", stroke: "#bdbab1" }, gg);
   el("line", { x1: gx + larg(220), x2: gx + larg(220), y1: plafond, y2: sol, stroke: "#d4d1c8" }, gg);
   // lignes : haut (étage, combles) et bas (RDC)
-  const gaines = (y1, y2) => { for (let i = 0; i < 9; i++) el("line", { x1: gx + 10 + i * 8, x2: gx + 10 + i * 8, y1, y2, stroke: "#9fb7d6", "stroke-width": 2.2 }, gg); };
-  gaines(plafond, mm(V.haut)); gaines(mm(V.bas), sol);
+  const gaines = (y1, y2, nb = 9) => { for (let i = 0; i < nb; i++) el("line", { x1: gx + 10 + i * 8, x2: gx + 10 + i * 8, y1, y2, stroke: "#9fb7d6", "stroke-width": 2.2 }, gg); };
+  gaines(plafond, mm(V.haut), 7); gaines(mm(V.bas), sol);
   el("text", { x: gx + gw + 8, y: plafond + 34, "font-size": 10, fill: "#4a6f9e" }, gg, "↑ lignes étage et combles");
   const gpv = hitGroup("GPV"); // gaine vide vers les combles (photovoltaïque)
   el("rect", { class: "body", x: gx + 79, y: plafond - 22, width: 10, height: mm(V.haut) - plafond + 22, rx: 3, fill: "#fbe3b0", stroke: "#c98a12", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, gpv);
   el("text", { x: gx + gw, y: plafond - 15, "font-size": 10, "font-weight": 600, fill: "#a86f08" }, gpv, "↑ gaine Ø 40 en attente (photovoltaïque)");
+  const gcp = hitGroup("GCHALP"); // gaine vide vers le chalet, côté puissance
+  el("rect", { class: "body", x: gx + 65, y: plafond - 61, width: 10, height: mm(V.haut) - plafond + 61, rx: 3, fill: "#f6c9c4", stroke: "#c0392b", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, gcp);
+  el("text", { x: gx + gw, y: plafond - 53, "font-size": 10, "font-weight": 600, fill: "#c0392b" }, gcp, "↑ gaine Ø 40 en attente (alimentation du chalet)");
   const gch = hitGroup("GCHAL"); // gaine vide courant faible vers le chalet, côté courants faibles
   el("rect", { class: "body", x: gx + gw - 14, y: plafond - 42, width: 7, height: mm(V.haut) - plafond + 42, rx: 3, fill: "#bfe8c6", stroke: "#1f8f3f", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, gch);
   el("text", { x: gx + gw, y: plafond - 34, "font-size": 10, "font-weight": 600, fill: "#1f8f3f" }, gch, "↑ gaine en attente (réseau du chalet)");
