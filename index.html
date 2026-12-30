@@ -197,7 +197,7 @@ const E = {
     note: "Liaisons phase, neutre et terre les plus courtes possible : moins de 50 cm au total. D'où sa place en rangée 3, juste à côté du répartiteur qui l'alimente, avec le bornier de terre fixé en bas du coffret, sous la rangée 4 : la liaison de terre reste courte." },
 
   ID1: id(40, "ID1 – Prises RDC et éclairage étage", { infos: [["Choix du calibre", "Règle de l'aval : (4 × 16 + 10) × 50 % = 37 A, donc 40 A"]] }),
-  P1: dj(16, "P1 – Prises séjour", ["8 prises du séjour"]),
+  P1: dj(16, "P1 – Prises séjour", ["8 prises du séjour"], { note: "Une de ces prises alimente le lampadaire du séjour (3 ampoules Hue, déjà possédé), allumé par la touche III de la commande sans fil CB0419. Laisser l'interrupteur du lampadaire toujours sur marche : sans courant, les ampoules Hue ne répondent plus." }),
   P2: dj(16, "P2 – Prises entrée, WC, cellier", ["Prises de l'entrée, du WC et du cellier"]),
   P4: dj(16, "P4 – Frigo et hotte", ["Réfrigérateur", "Hotte"], { note: "Volontairement sur ID1 et non sur ID2 avec le reste de la cuisine : un défaut sur la plaque, le four, le lave-vaisselle, le lave-linge ou le sèche-linge ne coupe pas le frigo. Ne pas échanger avec P-TV." }),
   VDI: dj(16, "VDI – Baie réseau et domotique", ["6 prises dans la baie réseau (JimCore, switch, NAS, NUC, alimentation de l'antenne TV/DAB+, réserve)", "Module Control (passerelle Netatmo) et délesteur connecté au tableau"], { note: "16 A en 1,5 mm² : 8 prises au plus, 6 prévues." }),
@@ -247,7 +247,7 @@ const E = {
   TL19: tl("Sous meubles hauts", "E2"),
 
   /* ---------- Coffret 1 rangée : télérupteurs ---------- */
-  TL1: Object.assign(tl("Séjour 1", "E1"), { nom: "Séjour 1 – lampes Hue (sans télérupteur)", usage: "Lampes connectées Hue, commandées par l'App et par la commande sans fil du séjour (CB0419) : touche I, suspension du salon.", note: "Ligne sous tension permanente : un télérupteur couperait les lampes Hue du réseau. Emplacement libre." }), TL2: Object.assign(tl("Séjour 2", "E1"), { usage: "Commande l'éclairage « Séjour 2 ». Allumé par la touche II de la commande du séjour (CB0419) : partie salle." }), TL3: tl("Séjour 3", "E1"),
+  TL1: Object.assign(tl("Séjour 1", "E1"), { nom: "Séjour 1 – lampes Hue (sans télérupteur)", usage: "Lampes connectées Hue, commandées par l'App et par la commande sans fil du séjour (CB0419) : touche I, suspension du salon.", note: "Ligne sous tension permanente : un télérupteur couperait les lampes Hue du réseau. Emplacement libre." }), TL2: Object.assign(tl("Séjour 2", "E1"), { usage: "Commande l'éclairage « Séjour 2 ». Allumé par la touche II de la commande du séjour (CB0419) : partie salle." }), TL3: Object.assign(tl("Séjour 3", "E1"), { usage: "Commande l'éclairage « Séjour 3 », depuis l'App. Pas de touche dédiée sur la commande du séjour (CB0419) : I suspension du salon, II partie salle, III lampadaire Hue, 4e touche tout éteindre." }),
   TL4: Object.assign(tl("Entrée", "E1"), { usage: "Commande l'éclairage de l'entrée, piloté par le détecteur de mouvement sans fil Legrand 0 648 75 et par le bouton sans fil." }),
   TL5: tl("Dégagement", "E1"), TL6: tl("Escalier", "E1"), TL7: tl("WC", "E2"),
   TL8: tl("Cellier", "E2"), TL9: tl("Façade (rue)", "EEXT"),
@@ -1417,7 +1417,7 @@ const fiche = document.getElementById("fiche");
 // [pièce, ce qu'on cherche, circuit, point du télérupteur s'il y en a un]
 const POINTS = [
   ["Séjour", "Lumière séjour 1 (Hue)", "E1", "Séjour 1"], ["Séjour", "Lumière séjour 2", "E1", "Séjour 2"], ["Séjour", "Lumière séjour 3", "E1", "Séjour 3"],
-  ["Séjour", "Prises du séjour (8)", "P1"], ["Séjour", "Prises du meuble TV / home cinéma (8)", "PTV"],
+  ["Séjour", "Prises du séjour (8)", "P1"], ["Séjour", "Lampadaire (3 ampoules Hue, sur prise)", "P1"], ["Séjour", "Prises du meuble TV / home cinéma (8)", "PTV"],
   ["Entrée", "Lumière de l'entrée (détecteur de mouvement)", "E1", "Entrée"], ["Entrée", "Prise de l'entrée", "P2"],
   ["Dégagement et escalier", "Lumière du dégagement", "E1", "Dégagement"], ["Dégagement et escalier", "Lumière de l'escalier (RDC)", "E1", "Escalier"],
   ["WC", "Lumière du WC", "E2", "WC"], ["WC", "Prise du WC", "P2"],
