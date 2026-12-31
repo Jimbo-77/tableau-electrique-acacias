@@ -200,7 +200,7 @@ const E = {
   P1: dj(16, "P1 – Prises séjour", ["8 prises du séjour"], { note: "Une de ces prises alimente le lampadaire du séjour (3 ampoules Hue, déjà possédé), allumé par la touche III de la commande sans fil CB0419. Laisser l'interrupteur du lampadaire toujours sur marche : sans courant, les ampoules Hue ne répondent plus." }),
   P2: dj(16, "P2 – Prises entrée, WC, cellier", ["Prises de l'entrée, du WC et du cellier"]),
   P4: dj(16, "P4 – Frigo et hotte", ["Réfrigérateur", "Hotte"], { note: "Volontairement sur ID1 et non sur ID2 avec le reste de la cuisine : un défaut sur la plaque, le four, le lave-vaisselle, le lave-linge ou le sèche-linge ne coupe pas le frigo. Ne pas échanger avec P-TV." }),
-  VDI: dj(16, "VDI – Baie réseau et domotique", ["6 prises dans la baie réseau (JimCore, switch, NAS, NUC, 2 de réserve)", "1 prise modulaire 0 042 80 dans le coffret de communication (alimentation du SmartKom, antenne TV/DAB+)", "Module Control (passerelle Netatmo) et délesteur connecté au tableau"], { note: "16 A en 1,5 mm² : 8 prises au plus, 7 prévues." }),
+  VDI: dj(16, "VDI – Réseau et domotique", ["4 prises dans le placard à côté de la GTL (NAS, NUC, 2 de réserve)", "1 prise sur le support 4 131 49 (JimCore et JimSwitch2, avec une petite multiprise)", "1 prise modulaire 0 042 80 dans le coffret de communication (alimentation du SmartKom, antenne TV/DAB+)", "Module Control (passerelle Netatmo) et délesteur connecté au tableau"], { note: "16 A en 1,5 mm² : 8 prises au plus, 6 prévues." }),
   ID5: id(40, "ID5 – Prises étage et éclairage cuisine, WC, cellier", { infos: [["Choix du calibre", "Règle de l'aval : (3 × 16 + 10) × 50 % = 29 A, donc 40 A"]] }),
   P5: dj(16, "P5 – Prises chambre 01", ["5 prises de la chambre 01"]),
   P6: dj(16, "P6 – Prises bureau", ["6 prises du bureau"]),
@@ -311,31 +311,40 @@ const E = {
     note: "Environ 50 lignes en étoile + attentes : garder ~15 cm libres au-dessus et au-dessous des coffrets pour les courbures. GTL obligatoire en 600 × 200 mm minimum pour un logement de plus de 35 m²." },
   GTL_PC: { kind: "gtl", nom: "Panneau de contrôle Enedis", type: "Linky et disjoncteur de branchement côte à côte : platine 225 × 250 mm dans un habillage Drivia 18 de 250 × 355 mm",
     ref: "Platine de branchement 13 modules Legrand 4 011 81 ou 4 011 91 + habillage Drivia 18 4 011 89",
-    infos: [["Position", "Bas à 1 575 mm, haut à 1 825 mm"], ["Hauteur de la manette", "≈ 1,70 m : dans la plage imposée 0,90 m – 1,80 m"], ["Option A", "Linky déplacé dans la GTL, à gauche du disjoncteur"], ["Option B", "Linky en coffret en limite de propriété, seul le disjoncteur dans la GTL"]],
+    infos: [["Position", "Bas à 1 550 mm, haut à 1 800 mm"], ["Hauteur de la manette", "≈ 1,68 m : dans la plage imposée 0,90 m – 1,80 m"], ["Option A", "Linky déplacé dans la GTL, à gauche du disjoncteur"], ["Option B", "Linky en coffret en limite de propriété, seul le disjoncteur dans la GTL"]],
     usage: "Arrivée de l'énergie, aujourd'hui dans le salon, à déplacer dans la GTL de l'entrée.",
     note: "Le déplacement du compteur se fait par Enedis, sur devis. L'option B libère le haut de la GTL et permet la relève sans entrer dans la maison. La liaison entre le compteur et le disjoncteur reste sous la responsabilité d'Enedis jusqu'aux bornes aval du disjoncteur." },
   GTL_TAB: { kind: "gtl", nom: "Tableau principal (4 rangées)", type: "Coffret Drivia 18, 625 × 355 mm",
     ref: "Legrand 4 012 24", aval: ["REPART"],
-    infos: [["Position", "Bas à 925 mm, haut à 1 550 mm"], ["Manettes", "Rangée haute ≈ 1,47 m, rangée basse ≈ 1,00 m"]],
+    infos: [["Position", "Bas à 900 mm, haut à 1 525 mm"], ["Manettes", "Rangée haute ≈ 1,45 m, rangée basse ≈ 0,98 m"]],
     usage: "Répartiteur, parafoudre, différentiels et disjoncteurs. Voir l'onglet « Tableau principal »." },
   GTL_TL: { kind: "gtl", nom: "Coffret des télérupteurs (1 rangée)", type: "Coffret Drivia 18, 250 × 355 mm",
     ref: "Legrand 4 012 21", aval: ["TL1"],
-    infos: [["Position", "Bas à 650 mm, haut à 900 mm"]],
-    usage: "14 télérupteurs connectés retenus et 4 emplacements en option, juste sous le tableau, jumelé avec lui (Drivia easy).",
-    note: "Manettes à ≈ 0,78 m : un peu bas, sans gêne pour des télérupteurs qu'on ne manœuvre presque jamais (bouton de test en face avant)." },
+    infos: [["Position", "Bas à 1 825 mm, haut à 2 075 mm"], ["Manettes", "≈ 1,95 m"]],
+    usage: "14 télérupteurs connectés retenus et 4 emplacements en option, au-dessus du panneau Enedis.",
+    note: "Séparé du tableau par le panneau Enedis : les liaisons depuis les bornes Wago passent derrière, dans la goulotte. La proposition 3 évite ce détour." },
   GTL_TERRE: { kind: "gtl", nom: "Terre : barrette de coupure", type: "En pied de GTL", ref: "Legrand 0 984 47",
     aval: ["BARR"], infos: [["Position", "100 à 200 mm du sol"], ["Arrivée", "Câble de terre des piquets, entré sous fourreau"], ["Départ", "16 mm² isolé vers le bornier de terre du tableau (borne principale de terre)"]],
     usage: "Accessible sans démonter les coffrets, pour la mesure de la terre." },
   GTL_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 18 à équiper, 250 × 355 × 103,5 mm, 6 RJ45 grade 3 TV",
     ref: "Legrand 4 180 25 + 2 × 4 131 80 + 6 × 4 131 84",
-    infos: [["Position", "Bas à 375 mm, haut à 625 mm"], ["Équipement", "2 supports 4 131 80 (8 places), 6 connecteurs RJ45 cat. 6A STP 4 131 84, prise modulaire 0 042 80 sur le circuit VDI, bornier de terre fourni. Un rail libre pour le DTIo"], ["Antenne TV et DAB+", "Coaxial du toit → alimentation 12 V du préamplificateur Televes SmartKom 531913 (fournie avec lui) → répartiteur passif 2 sorties → prises TV et DAB+ du salon. Si l'alimentation n'entre pas dans le coffret, elle ira dans la baie"], ["Terre", "Bornier du coffret relié à celui du tableau en 6 mm² vert/jaune"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces) + 1 vers le local de la PAC + 1 vers la borne de recharge : les 6 RJ45 sont utilisées"], ["PAC", "Prise RJ45 au local PAC pour la connexion filaire de la Vitocal 250-A (extension LAN Viessmann 7984901, en option ; le Wi-Fi intégré suffit sinon)"]],
-    usage: "Le minimum exigé par la norme en rénovation totale. Ton réseau en fibre LC et ton matériel sont dans la baie à côté.",
-    note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière. Garder le 230 V de la prise à l'écart des câbles RJ45, coaxial et fibre, et de l'air autour de l'alimentation du SmartKom." },
-  GTL_BAIE: { kind: "gtl", nom: "Baie réseau 10 pouces (à côté de la GTL)", type: "Baie murale 10 pouces, 9U environ, profondeur 300 mm ou plus, ventilée",
-    ref: "Hors Legrand (modèle à choisir)",
-    infos: [["Position", "À côté de la GTL dans l'entrée (aménagement à prévoir), bas à ≈ 900 mm, haut à ≈ 1 400 mm"], ["Contenu", "JimCore (relié par une jarretière au DTIo du coffret de communication, où arrive la fibre opérateur), JimSwitch2 (CSS610-8G-2S+), NAS Synology, NUC, tiroir de brassage LC"], ["Prises fibre LC", "Deux lignes LC duplex multimode depuis la baie, chacune sous gaine ICTA Ø 25 dédiée : vers JimRouter au bureau et vers JimSwitch (CSS610) au meuble TV, juste de l'autre côté de la cloison. Câbles et modules SFP+ déjà possédés. Prises Legrand Mosaic 0 786 18. Les 4 ports SFP+ de JimCore sont alors pris : fibre opérateur, JimRouter, JimSwitch, JimSwitch2. Le chalet irait sur le 2e port SFP+ de JimSwitch2"], ["Alimentation", "Circuit VDI : 6 prises (ou bandeau)"]],
-    usage: "Ton matériel réseau ne tient pas dans un coffret Drivia (≈ 10 cm de profondeur utile, le NAS en fait ≈ 23).",
-    note: "L'antenne TV et DAB+ arrive dans le coffret de communication, pas dans la baie. Le NAS et le NUC tournent en continu : prévoir une aération haute et basse dans l'aménagement, voire un petit ventilateur." },
+    infos: [["Position", "Bas à 625 mm, haut à 875 mm"], ["Équipement", "2 supports 4 131 80 (8 places), 6 connecteurs RJ45 cat. 6A STP 4 131 84, prise modulaire 0 042 80 sur le circuit VDI, bornier de terre fourni. Un rail libre pour le DTIo"], ["Antenne TV et DAB+", "Coaxial du toit → alimentation 12 V du préamplificateur Televes SmartKom 531913 (fournie avec lui) → répartiteur passif 2 sorties → prises TV et DAB+ du salon. Si l'alimentation n'entre pas dans le coffret, elle ira dans le placard à côté"], ["Terre", "Bornier du coffret relié à celui du tableau en 6 mm² vert/jaune"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces) + 1 vers le local de la PAC + 1 vers la borne de recharge : les 6 RJ45 sont utilisées"], ["PAC", "Prise RJ45 au local PAC pour la connexion filaire de la Vitocal 250-A (extension LAN Viessmann 7984901, en option ; le Wi-Fi intégré suffit sinon)"]],
+    usage: "Le minimum exigé par la norme en rénovation totale. JimCore et JimSwitch2 sont sur le support réseau, collé au coffret. Le NAS et le NUC sont dans le placard à côté.",
+    note: "La fibre opérateur part du DTIo vers JimCore, sur le support réseau, par une jarretière. Garder le 230 V de la prise à l'écart des câbles RJ45, coaxial et fibre, et de l'air autour de l'alimentation du SmartKom." },
+  GTL_SUP: { kind: "gtl", nom: "Support réseau", type: "Support de box Legrand, 250 × 375 × 90 mm, avec une prise 2P+T et 4 cordons",
+    ref: "Legrand 4 131 49", voir: ["C_SUP"],
+    infos: [["Position", "Bas à 225 mm, haut à 600 mm"], ["Porte", "JimCore (CRS305, 141 × 115 × 28 mm) et JimSwitch2 (CSS610, 200 × 164 × 44 mm), l'un au-dessus de l'autre"], ["Fixation", "Sur la goulotte GTL. Il fait 250 mm pour une goulotte de 355 mm : environ 105 mm à fermer sur les côtés. Fixation sur la GTL 18 modules à faire confirmer par Yesss"], ["Alimentation", "Sa prise, sur le circuit VDI, avec une petite multiprise pour les deux alimentations"]],
+    usage: "Porte les deux appareils réseau au plus près du coffret de communication.",
+    note: "Appareils sans ventilateur : ne pas les poser l'un sur l'autre. Ports de JimCore vers le haut, ceux de JimSwitch2 vers le bas, sans plier les fibres." },
+  GTL2_SUP: { kind: "gtl", nom: "Support réseau", type: "Support de box Legrand, 250 × 375 × 90 mm, avec une prise 2P+T et 4 cordons",
+    ref: "Legrand 4 131 49", voir: ["C_SUP"],
+    infos: [["Position", "Bas à 2 025 mm, haut à 2 400 mm"], ["Porte", "JimCore (CRS305, 141 × 115 × 28 mm) et JimSwitch2 (CSS610, 200 × 164 × 44 mm), l'un au-dessus de l'autre"], ["Fixation", "Sur la goulotte GTL. Il fait 250 mm pour une goulotte de 355 mm : environ 105 mm à fermer sur les côtés. Fixation sur la GTL 18 modules à faire confirmer par Yesss"], ["Alimentation", "Sa prise, sur le circuit VDI, avec une petite multiprise pour les deux alimentations"]],
+    usage: "Porte les deux appareils réseau au plus près du coffret de communication.",
+    note: "Appareils sans ventilateur : ne pas les poser l'un sur l'autre. Ports de JimCore vers le haut, ceux de JimSwitch2 vers le bas, sans plier les fibres. En hauteur : prévoir un escabeau pour y accéder." },
+  GTL_PLAC: { kind: "gtl", nom: "Placard, à côté de la GTL", type: "Placard ventilé pour le NAS et le NUC",
+    infos: [["Contenu", "NAS Synology et NUC"], ["Réseau", "Un cordon RJ45 chacun, vers les ports 7 et 8 de JimSwitch2"], ["Alimentation", "4 prises sur le circuit VDI : NAS, NUC et 2 de réserve"], ["Profondeur utile", "Environ 30 cm : le NAS en fait 23"]],
+    usage: "Le NAS et le NUC sont trop épais pour la GTL.",
+    note: "Ils tournent en continu : prévoir une aération haute et basse, et rester hors du volume réservé à la GTL." },
   GTL2_PC: { kind: "gtl", nom: "Panneau de contrôle Enedis (en bas)", type: "Linky et disjoncteur de branchement côte à côte : platine 225 × 250 mm dans un habillage Drivia 18 de 250 × 355 mm",
     ref: "Platine de branchement 13 modules Legrand 4 011 81 ou 4 011 91 + habillage Drivia 18 4 011 89",
     infos: [["Position", "Bas à 825 mm, haut à 1 075 mm"], ["Hauteur de la manette", "≈ 0,95 m : dans la plage imposée 0,90 m – 1,80 m, et aussi sous la limite de 1,30 m des logements accessibles"], ["Linky", "Axe de lecture ≈ 0,95 m (plage Enedis : 0,70 à 1,80 m)"], ["Arrivée", "Par le bas de la GTL : naturel si le câble Enedis arrive en souterrain depuis la limite de propriété"]],
@@ -345,27 +354,27 @@ const E = {
     ref: "Legrand 4 012 24", aval: ["REPART"],
     infos: [["Position", "Bas à 1 100 mm, haut à 1 725 mm"], ["Manettes", "Rangée haute ≈ 1,65 m, rangée basse ≈ 1,18 m"]],
     usage: "Répartiteur, parafoudre, différentiels et disjoncteurs. Voir l'onglet « Tableau principal ».",
-    note: "Tout le tableau est à hauteur d'homme. Les lignes de l'étage et des combles sortent juste au-dessus : environ 75 cm de goulotte libre jusqu'au plafond pour les courbures." },
+    note: "Tout le tableau est à hauteur d'homme. Les lignes de l'étage et des combles passent derrière le coffret de communication et le support réseau." },
   GTL2_TL: { kind: "gtl", nom: "Coffret des télérupteurs (1 rangée)", type: "Coffret Drivia 18, 250 × 355 mm",
     ref: "Legrand 4 012 21", aval: ["TL1"],
     infos: [["Position", "Bas à 550 mm, haut à 800 mm"], ["Manettes", "≈ 0,68 m"]],
     usage: "14 télérupteurs connectés retenus et 4 emplacements en option, sous le panneau Enedis.",
-    note: "Plus éloigné du tableau qu'en proposition 1 : les liaisons Wago → télérupteurs passent derrière le panneau Enedis, dans la goulotte (≈ 40 cm de plus). Sous 0,90 m, ajouter la porte Drivia du coffret par précaution, comme le prévoit la norme pour les appareils de protection (référence à confirmer)." },
+    note: "Les liaisons Wago → télérupteurs passent derrière le panneau Enedis, dans la goulotte (≈ 40 cm de plus). Sous 0,90 m, ajouter la porte Drivia du coffret par précaution, comme le prévoit la norme pour les appareils de protection (référence à confirmer)." },
   GTL2_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 18 à équiper, 250 × 355 × 103,5 mm, 6 RJ45 grade 3 TV",
     ref: "Legrand 4 180 25 + 2 × 4 131 80 + 6 × 4 131 84",
-    infos: [["Position", "Bas à 275 mm, haut à 525 mm"], ["Équipement", "2 supports 4 131 80 (8 places), 6 connecteurs RJ45 cat. 6A STP 4 131 84, prise modulaire 0 042 80 sur le circuit VDI, bornier de terre fourni. Un rail libre pour le DTIo"], ["Antenne TV et DAB+", "Coaxial du toit → alimentation 12 V du préamplificateur Televes SmartKom 531913 (fournie avec lui) → répartiteur passif 2 sorties → prises TV et DAB+ du salon. Si l'alimentation n'entre pas dans le coffret, elle ira dans la baie"], ["Terre", "Bornier du coffret relié à celui du tableau en 6 mm² vert/jaune"], ["Arrivée", "Fibre opérateur (DTIo)"], ["Départs", "4 RJ45 vers les pièces + 1 vers le local de la PAC + 1 vers la borne : les 6 RJ45 sont utilisées"]],
-    usage: "Identique à la proposition 1, descendu de 10 cm.",
-    note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière. Garder le 230 V de la prise à l'écart des câbles RJ45, coaxial et fibre, et de l'air autour de l'alimentation du SmartKom." },
+    infos: [["Position", "Bas à 1 750 mm, haut à 2 000 mm"], ["Équipement", "2 supports 4 131 80 (8 places), 6 connecteurs RJ45 cat. 6A STP 4 131 84, prise modulaire 0 042 80 sur le circuit VDI, bornier de terre fourni. Un rail libre pour le DTIo"], ["Antenne TV et DAB+", "Coaxial du toit → alimentation 12 V du préamplificateur Televes SmartKom 531913 (fournie avec lui) → répartiteur passif 2 sorties → prises TV et DAB+ du salon. Si l'alimentation n'entre pas dans le coffret, elle ira dans le placard à côté"], ["Terre", "Bornier du coffret relié à celui du tableau en 6 mm² vert/jaune"], ["Arrivée", "Fibre opérateur (DTIo)"], ["Départs", "4 RJ45 vers les pièces + 1 vers le local de la PAC + 1 vers la borne : les 6 RJ45 sont utilisées"]],
+    usage: "Identique à la proposition 1, mais au-dessus du tableau, au plus près des câbles qui arrivent du plafond.",
+    note: "La fibre opérateur part du DTIo vers JimCore, sur le support réseau, par une jarretière. Garder le 230 V de la prise à l'écart des câbles RJ45, coaxial et fibre, et de l'air autour de l'alimentation du SmartKom." },
   GTL3_TAB: { kind: "gtl", nom: "Tableau principal (4 rangées)", type: "Coffret Drivia 18, 625 × 355 mm",
     ref: "Legrand 4 012 24", aval: ["REPART"],
-    infos: [["Position", "Bas à 1 100 mm, haut à 1 725 mm"], ["Manettes", "Rangée haute ≈ 1,65 m, rangée basse ≈ 1,18 m"], ["Rangées à inverser", "Éclairage (ID3 avec E1, ID5 avec E2, et E3) et bornes Wago en rangée 1, juste sous les télérupteurs ; répartiteur et parafoudre en rangée 4, au plus près du disjoncteur Enedis"]],
+    infos: [["Position", "Bas à 1 175 mm, haut à 1 800 mm"], ["Manettes", "Rangée haute ≈ 1,72 m, rangée basse ≈ 1,25 m"], ["Rangées à inverser", "Éclairage (ID3 avec E1, ID5 avec E2, et E3) et bornes Wago en rangée 1, juste sous les télérupteurs ; répartiteur et parafoudre en rangée 4, au plus près du disjoncteur Enedis"]],
     usage: "Répartiteur, parafoudre, différentiels et disjoncteurs. L'onglet « Tableau principal » montre encore l'ordre des propositions 1 et 2.",
     note: "Avec le répartiteur en bas, la liaison 16 mm² depuis le disjoncteur Enedis reste très courte." },
   GTL3_TL: { kind: "gtl", nom: "Coffret des télérupteurs (1 rangée, en haut)", type: "Coffret Drivia 18, 250 × 355 mm",
     ref: "Legrand 4 012 21", aval: ["TL1"],
-    infos: [["Position", "Bas à 1 750 mm, haut à 2 000 mm"], ["Manettes", "≈ 1,87 m"], ["Norme", "La plage 0,90 – 1,80 m vise les organes de manœuvre des appareils de protection ; les télérupteurs n'en sont pas. À faire valider par l'électricien ou le Consuel"]],
+    infos: [["Position", "Bas à 1 825 mm, haut à 2 075 mm"], ["Manettes", "≈ 1,95 m"], ["Norme", "La plage 0,90 – 1,80 m vise les organes de manœuvre des appareils de protection ; les télérupteurs n'en sont pas. À faire valider par l'électricien ou le Consuel"]],
     usage: "14 télérupteurs connectés retenus et 4 emplacements en option, au-dessus du tableau. Les départs d'éclairage, surtout ceux de l'étage, sortent directement par le haut de la GTL.",
-    note: "Hors de portée sans escabeau : sans gêne au quotidien (pilotage par Netatmo et boutons sans fil), moins pratique pour le bouton de test ou un réappairage. Environ 50 cm de goulotte libre au-dessus pour les courbures." },
+    note: "Hors de portée sans escabeau : sans gêne au quotidien (pilotage par Netatmo et boutons sans fil), moins pratique pour le bouton de test ou un réappairage. Environ 40 cm de goulotte libre au-dessus pour les courbures." },
   BT: { kind: "terre", nom: "Bornier de terre du tableau principal (borne principale de terre)", type: "Borniers de répartition verts isolés IP2X, 26 + 16 départs",
     ref: "Legrand 4 048 39 + 0 048 35 (si non fournis avec le coffret)",
     infos: [["Arrivée", "Conducteur de terre 16 mm² isolé depuis la barrette de coupure (pied de GTL), sur la borne d'arrivée 6 à 25 mm² du 4 048 39"], ["Départs", "Terres de tous les circuits et du parafoudre, liaison équipotentielle principale (6 mm²), liaisons équipotentielles des salles de bain (2,5 mm²), coffret de communication (6 mm²)"]],
@@ -389,7 +398,7 @@ const E = {
     usage: "Permet de tirer l'alimentation du chalet plus tard sans rouvrir les plafonds ni le jardin. Rien n'est raccordé aujourd'hui.",
     note: "Le disjoncteur du chalet (32 A, sous ID-EXT) a son emplacement réservé en rangée 3." },
   GCHAL: { kind: "gtl", nom: "Gaine en attente : réseau du chalet", type: "Gaine ICTA Ø 25 mm dans la maison, puis gaine TPC verte Ø 40 mm dans le jardin, vides, avec tire-fil",
-    infos: [["Trajet", "De la baie réseau au mur côté jardin par le plafond (environ 17 m), puis enterrée jusqu'au chalet (environ 25 m) : à métrer"], ["Câble conseillé", "Fibre optique LC pour l'extérieur, sur le 2e port SFP+ de JimSwitch2, à la baie : elle isole électriquement le chalet de la maison"], ["Autre choix", "Câble RJ45 cat. 6a prévu pour l'extérieur, à raccorder au switch : les 6 RJ45 du coffret de communication sont déjà prises"], ["Tranchée", "50 cm entre la gaine verte et la gaine rouge en parcours parallèle, 20 cm aux croisements ; grillage avertisseur vert à 20 cm au moins au-dessus"], ["Pose", "Pendant le terrassement, bouchons et repérage « CHALET réseau » aux deux bouts"]],
+    infos: [["Trajet", "De la GTL au mur côté jardin par le plafond (environ 17 m), puis enterrée jusqu'au chalet (environ 25 m) : à métrer"], ["Câble conseillé", "Fibre optique LC pour l'extérieur, sur le 2e port SFP+ de JimSwitch2, dans la GTL : elle isole électriquement le chalet de la maison"], ["Autre choix", "Câble RJ45 cat. 6a prévu pour l'extérieur, à raccorder au switch : les 6 RJ45 du coffret de communication sont déjà prises"], ["Tranchée", "50 cm entre la gaine verte et la gaine rouge en parcours parallèle, 20 cm aux croisements ; grillage avertisseur vert à 20 cm au moins au-dessus"], ["Pose", "Pendant le terrassement, bouchons et repérage « CHALET réseau » aux deux bouts"]],
     usage: "Permet d'amener le réseau au chalet plus tard (Wi-Fi, caméra) sans rouvrir le jardin ni les plafonds. Rien n'est raccordé aujourd'hui.",
     note: "Ne jamais y passer de câble 230 V : la puissance a sa propre gaine rouge Ø 63." },
   GBAT: { kind: "gtl", nom: "Gaines en attente : batterie en cave (option)", type: "Gaine ICTA Ø 50 mm (puissance) + gaine ICTA Ø 25 mm (communication), vides, avec tire-fil",
@@ -417,7 +426,7 @@ Object.assign(E, {
   C_ALIM: { kind: "com", nom: "Alimentation 12 V du SmartKom", type: "Alimentation fournie avec le préamplificateur Televes SmartKom 531913", ref: "Televes, fournie avec le 531913 (hors liste Yesss)",
     infos: [["Sortie", "12 V, 800 mA, envoyés vers le mât par le coaxial"], ["Réglage", "En Bluetooth, avec l'application ASuite"]],
     usage: "Alimente le préamplificateur par le câble d'antenne et laisse passer le signal vers le répartiteur.",
-    note: "Dimensions à vérifier avant la pose. Laisser de l'air autour. Si elle n'entre pas, la mettre dans la baie, juste à côté. Suivre la notice Televes pour le sens de branchement." },
+    note: "Dimensions à vérifier avant la pose. Laisser de l'air autour. Si elle n'entre pas, la mettre dans le placard, juste à côté. Suivre la notice Televes pour le sens de branchement." },
   C_REP: { kind: "com", nom: "Répartiteur coaxial passif, 2 sorties", type: "Répartiteur 5 à 2 400 MHz", ref: "Hors Legrand",
     usage: "Partage le signal entre la prise TV et la prise DAB+ du salon.", note: "Toujours après l'alimentation du SmartKom, jamais entre elle et le mât." },
   C_PRISE: { kind: "com", nom: "Prise de courant modulaire", type: "Prise 2P+T 16 A sur rail, 2,5 modules", ref: "Legrand 0 042 80",
@@ -431,12 +440,19 @@ Object.assign(E, {
   C_TOIT: { kind: "com", nom: "Antenne TV et DAB+, sur le toit", type: "Antenne et préamplificateur Televes SmartKom 531913 sur le mât",
     infos: [["Câble", "Coaxial 17 VATC, environ 15 m, un seul câble pour la TV et le DAB+"]],
     note: "Mise à la terre du mât non prévue pour l'instant : à traiter à la pose de l'antenne." },
-  C_VDI: { kind: "com", nom: "Circuit VDI", type: "Départ du tableau principal, 16 A", voir: ["VDI"], usage: "Alimente la prise modulaire du coffret." },
+  C_VDI: { kind: "com", nom: "Circuit VDI", type: "Départ du tableau principal, 16 A", voir: ["VDI"], usage: "Alimente la prise modulaire du coffret et celle du support réseau." },
   C_TERRE: { kind: "com", nom: "Bornier de terre du tableau principal", type: "Borne principale de terre", voir: ["BT"] },
+  C_SUP: { kind: "com", nom: "Support réseau", type: "Support de box Legrand, 250 × 375 × 90 mm, collé au coffret", ref: "Legrand 4 131 49",
+    infos: [["Livré avec", "1 prise 2P+T et 4 cordons vers le coffret"], ["Circuit", "VDI, disjoncteur 16 A"], ["Maintien", "Une sangle ; prévoir du velcro en plus pour deux appareils"]],
+    usage: "Porte JimCore et JimSwitch2.", note: "Une seule prise pour deux alimentations : prévoir une petite multiprise. Laisser de l'air entre les appareils, qui n'ont pas de ventilateur." },
+  C_NAS: { kind: "com", nom: "NAS Synology", type: "Dans le placard, à côté de la GTL", infos: [["Réseau", "Port 7 de JimSwitch2"], ["Alimentation", "Prise du placard, circuit VDI"]] },
+  C_NUC: { kind: "com", nom: "NUC", type: "Dans le placard, à côté de la GTL", infos: [["Réseau", "Port 8 de JimSwitch2"], ["Alimentation", "Prise du placard, circuit VDI"]] },
+  C_BUR: { kind: "com", nom: "JimRouter, au bureau", type: "Relié par la prise fibre LC du bureau", infos: [["Prise", "Legrand Mosaic 0 786 18"], ["Longueur", "Environ 15 m"]] },
+  C_MTV: { kind: "com", nom: "JimSwitch, au meuble TV", type: "Relié par la prise fibre LC du meuble TV", infos: [["Prise", "Legrand Mosaic 0 786 18"], ["Longueur", "Environ 5 m"]] },
   C_TV: { kind: "com", nom: "Prise TV du salon", type: "Prise au meuble TV", infos: [["Câble", "Coaxial 17 VATC, environ 15 m"]] },
   C_DAB: { kind: "com", nom: "Prise DAB+ du salon", type: "Prise au meuble TV", infos: [["Câble", "Coaxial 17 VATC, environ 15 m"]] },
-  C_CORE: { kind: "com", nom: "JimCore", type: "Routeur, dans la baie réseau", infos: [["Ports SFP+", "Fibre opérateur, JimRouter (bureau), JimSwitch (TV), JimSwitch2 (baie)"]], usage: "Premier appareil relié à la fibre de l'opérateur." },
-  C_SW2: { kind: "com", nom: "JimSwitch2", type: "Switch CSS610, dans la baie réseau", infos: [["Ports RJ45", "8 : prévoir aussi le NAS et le NUC selon leur branchement"]], usage: "Donne le réseau aux prises RJ45 de la maison, par les cordons de brassage." }
+  C_CORE: { kind: "com", nom: "JimCore", type: "Switch MikroTik CRS305, sur le support réseau", voir: ["C_SUP"], infos: [["4 ports SFP+", "Fibre opérateur, JimRouter (bureau), JimSwitch (TV), JimSwitch2 : tous pris"], ["Fibres internes", "LC duplex multimode et modules SFP+ déjà possédés, une gaine ICTA Ø 25 par liaison"]], usage: "Premier appareil relié à la fibre de l'opérateur." },
+  C_SW2: { kind: "com", nom: "JimSwitch2", type: "Switch MikroTik CSS610, sur le support réseau", voir: ["C_SUP"], infos: [["8 ports RJ45", "6 prises de la maison, le NAS et le NUC : tous pris"], ["2 ports SFP+", "JimCore, et 1 libre (chalet, en option)"]], usage: "Donne le réseau aux prises RJ45 de la maison, par les cordons de brassage." }
 });
 for (let i = 0; i < 8; i++) {
   const d = COM_RJ[i];
@@ -463,22 +479,22 @@ const PANELS = {
   },
   com: {
     titre: "Coffret de communication",
-    resume: "Coffret Drivia 18 (4 180 25), dans la GTL. En haut : 6 prises RJ45 et l'arrivée de la fibre opérateur. En bas : l'antenne TV et DAB+, la prise 230 V et la terre. Disposition proposée, largeurs approximatives.",
+    resume: "Coffret Drivia 18 (4 180 25), dans la GTL. En haut : 6 prises RJ45 et l'arrivée de la fibre opérateur. En bas : l'antenne TV et DAB+, la prise 230 V et la terre. À côté : le support réseau (4 131 49), collé au coffret dans la GTL. Disposition proposée, largeurs approximatives.",
     vue: "com", source: "C_COF", rows: []
   },
   gtl: {
     titre: "GTL (proposition 1)",
-    resume: "Proposition 1 : panneau Enedis en haut de la GTL, contre le mur gauche de l'entrée (plan indice C), après déplacement du compteur et du disjoncteur Enedis depuis le salon. Cotes en mm depuis le sol fini.",
+    resume: "Proposition 1 : panneau Enedis au-dessus du tableau, contre le mur gauche de l'entrée (plan indice C), après déplacement du compteur et du disjoncteur depuis le salon. Télérupteurs tout en haut, communication et réseau en bas. Cotes en mm depuis le sol fini.",
     vue: "gtl", variante: "A", source: "GTL_PC", rows: []
   },
   gtl2: {
     titre: "GTL (proposition 2 : Enedis en bas)",
-    resume: "Proposition 2 : panneau Enedis sous le tableau principal, manette du disjoncteur à ≈ 0,95 m. L'arrivée Enedis entre par le bas de la GTL, et la liaison vers le répartiteur, juste au-dessus, est très courte. Cotes en mm depuis le sol fini.",
+    resume: "Proposition 2 : panneau Enedis sous le tableau principal, manette du disjoncteur à ≈ 0,95 m. L'arrivée Enedis entre par le bas de la GTL, et la liaison vers le répartiteur, juste au-dessus, est très courte. Communication et réseau sont en haut, près des câbles qui arrivent du plafond. Cotes en mm depuis le sol fini.",
     vue: "gtl", variante: "B", source: "GTL2_PC", rows: []
   },
   gtl3: {
     titre: "GTL (proposition 3 : télérupteurs en haut)",
-    resume: "Proposition 3 : panneau Enedis en bas (manette à ≈ 0,95 m), tableau principal juste au-dessus, coffret des télérupteurs tout en haut (manettes vers 1,87 m). Suppose d'inverser les rangées du tableau : éclairage et bornes Wago en rangée 1, collés aux télérupteurs. Cotes en mm depuis le sol fini.",
+    resume: "Proposition 3 : panneau Enedis sous le tableau (manette à ≈ 1,03 m), télérupteurs collés au-dessus du tableau (manettes vers 1,95 m), communication et réseau collés l'un à l'autre en bas. Suppose d'inverser les rangées du tableau : éclairage et bornes Wago en rangée 1, collés aux télérupteurs. Cotes en mm depuis le sol fini.",
     vue: "gtl", variante: "C", source: "GTL3_TL", rows: []
   }
 };
@@ -1043,10 +1059,13 @@ function dessinerRepartAvant(pos) { // par-dessus les fils : barreau de phase (d
   ["Ui 500V", "Ipk 26kA", "Icw 4,5kA"].forEach((l, n) => t(x + w - 7, top + 130.5 + n * 6.2, 5.2, l, "end", enc));
 }
 
+// Proposition 3 : panneau Enedis et support propres à cette disposition
+E.GTL3_PC = Object.assign({}, E.GTL2_PC, { infos: [["Position", "Bas à 900 mm, haut à 1 150 mm"], ["Hauteur de la manette", "≈ 1,03 m : dans la plage imposée 0,90 m – 1,80 m, et aussi sous la limite de 1,30 m des logements accessibles"], ["Linky", "Axe de lecture ≈ 1,03 m (plage Enedis : 0,70 à 1,80 m)"], E.GTL2_PC.infos[3]],
+  note: "La liaison disjoncteur → répartiteur est très courte. Le déplacement du compteur se fait par Enedis, sur devis." });
 const GTL_VARIANTES = {
-  A: { PC: "GTL_PC", TAB: "GTL_TAB", TL: "GTL_TL", COM: "GTL_COM", pc: [1575, 1825], tab: [925, 1550], tl: [650, 900], com: [375, 625], manette: 1700, haut: 1860, bas: 365 },
-  C: { PC: "GTL2_PC", TAB: "GTL3_TAB", TL: "GTL3_TL", COM: "GTL_COM", pc: [825, 1075], tab: [1100, 1725], tl: [1750, 2000], com: [375, 625], manette: 950, haut: 2040, bas: 365 },
-  B: { PC: "GTL2_PC", TAB: "GTL2_TAB", TL: "GTL2_TL", COM: "GTL2_COM", pc: [825, 1075], tab: [1100, 1725], tl: [550, 800], com: [275, 525], manette: 950, haut: 1760, bas: 265 }
+  A: { PC: "GTL_PC", TAB: "GTL_TAB", TL: "GTL_TL", COM: "GTL_COM", SUP: "GTL_SUP", pc: [1550, 1800], tab: [900, 1525], tl: [1825, 2075], com: [625, 875], sup: [225, 600], manette: 1675, haut: 2110, bas: 215 },
+  C: { PC: "GTL3_PC", TAB: "GTL3_TAB", TL: "GTL3_TL", COM: "GTL_COM", SUP: "GTL_SUP", pc: [900, 1150], tab: [1175, 1800], tl: [1825, 2075], com: [625, 875], sup: [225, 600], manette: 1025, haut: 2110, bas: 215 },
+  B: { PC: "GTL2_PC", TAB: "GTL2_TAB", TL: "GTL2_TL", COM: "GTL2_COM", SUP: "GTL2_SUP", pc: [825, 1075], tab: [1100, 1725], tl: [550, 800], com: [1750, 2000], sup: [2025, 2400], manette: 950, haut: 2435, bas: 540 }
 };
 function dessinerGTL(variante) {
   const V = GTL_VARIANTES[variante || "A"];
@@ -1115,23 +1134,27 @@ function dessinerGTL(variante) {
   }
   bloc(V.COM, V.com[0], V.com[1], "#eef3fa", "Communication", "DTIo, 6 RJ45, antenne", rangees(1));
   bloc("GTL_TERRE", 100, 200, "#d7e8c6", "Barrette de terre", "", () => {});
-  // baie réseau, à côté de l'ETEL
-  {
-    const g = hitGroup("GTL_BAIE"), bx = 580, bw = larg(300), by = mm(1400), bh = larg(500);
-    el("rect", { class: "body", x: bx, y: by, width: bw, height: bh, rx: 5, fill: "#2f3338", stroke: "#1d2024", "stroke-width": 1.4 }, g);
-    const lignes = ["JimCore", "CSS610", "NUC", "NAS"];
-    lignes.forEach((t, i) => {
-      const yy = by + 12 + i * ((bh - 20) / 4), hh = (bh - 20) / 4 - 6;
-      el("rect", { x: bx + 8, y: yy, width: bw - 16, height: hh, rx: 2, fill: i === 3 ? "#4a4f57" : "#3c4148", stroke: "#5b616a" }, g);
-      el("text", { x: bx + bw / 2, y: yy + hh / 2 + 4, "text-anchor": "middle", "font-size": 9.5, "font-weight": 600, fill: "#e8eaed" }, g, t);
+  // support réseau (250 mm) : JimCore et JimSwitch2, à l'échelle
+  bloc(V.SUP, V.sup[0], V.sup[1], "#ffffff", "Support réseau", "", (g, y) => {
+    [["JimCore", 141, 115, 24], ["JimSwitch2", 200, 164, 70]].forEach(([t, w, h, dy]) => {
+      el("rect", { x: gx + (gw - larg(w)) / 2, y: y + dy, width: larg(w), height: larg(h), rx: 3, fill: "#4a4f57", stroke: "#2f3338" }, g);
+      el("text", { x: gx + gw / 2, y: y + dy + larg(h) / 2 + 4, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "#fff" }, g, t);
     });
-    el("text", { x: bx + bw / 2, y: by - 22, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#2b2a27", class: "gtl-ink" }, g, "Baie réseau 10″");
-    el("text", { x: bx + bw / 2, y: by - 8, "text-anchor": "middle", "font-size": 9.5, fill: "#55534d", class: "gtl-muted" }, g, "hors ETEL, ventilée");
-    [[1400, by], [900, by + bh]].forEach(([v, yy]) => el("text", { x: bx + bw + 6, y: yy + 4, "font-size": 10, fill: "#6b6a64" }, svg, v.toLocaleString("fr-FR")));
-    // jarretière fibre opérateur : DTIo → JimCore
-    const yc = mm((V.com[0] + V.com[1]) / 2), xc = gx + gw;
-    el("path", { d: `M${xc} ${yc}H${bx - 20}V${by + 22}H${bx + 8}`, stroke: "#e0a21b", "stroke-width": 2, fill: "none", "stroke-dasharray": "6 3" });
-    el("text", { x: gx + gw + 10, y: yc - 6, "font-size": 9.5, fill: "#9a6c0b" }, svg, "jarretière fibre : DTIo → JimCore");
+  }, 250);
+  { // jarretière fibre, puis cordons vers le placard
+    const yc = mm((V.com[0] + V.com[1]) / 2), ys = mm((V.sup[0] + V.sup[1]) / 2), xs = gx + (gw + larg(250)) / 2, bx = 580, pw = larg(400);
+    el("path", { d: `M${gx + gw} ${yc}H${gx + gw + 14}V${ys - 26}H${xs}`, stroke: "#e0a21b", "stroke-width": 2, fill: "none", "stroke-dasharray": "6 3" });
+    el("text", { x: gx + gw + 20, y: yc + 4, "font-size": 9.5, fill: "#9a6c0b" }, svg, "jarretière fibre : DTIo → JimCore");
+    const g = hitGroup("GTL_PLAC"), yp = mm(2450), sh = ys + 30;
+    el("rect", { class: "body", x: bx, y: yp, width: pw, height: sol - yp, rx: 4, fill: "#efe6d6", stroke: "#a58a5f", "stroke-width": 1.6 }, g);
+    el("rect", { x: bx + 6, y: yp + 6, width: pw - 12, height: sol - yp - 12, rx: 2, fill: "#f8f3e9", stroke: "#d6c5a6" }, g);
+    el("rect", { x: bx + 6, y: sh, width: pw - 12, height: 5, fill: "#c2a676" }, g);
+    [["NAS", bx + 16, 46, 56], ["NUC", bx + 80, 44, 26]].forEach(([t, x, w, h]) => { el("rect", { x, y: sh - h, width: w, height: h, rx: 3, fill: "#3c4148", stroke: "#1d2024" }, g); el("text", { x: x + w / 2, y: sh - h / 2 + 4, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "#fff" }, g, t); });
+    const yt = variante === "B" ? mm(1200) : mm(1500);
+    el("text", { x: bx + pw / 2, y: yt, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#2b2a27" }, g, "Placard");
+    el("text", { x: bx + pw / 2, y: yt + 15, "text-anchor": "middle", "font-size": 9.5, fill: "#55534d" }, g, "hors ETEL, ventilé");
+    el("path", { d: `M${xs} ${ys + 16}H${bx + 16}`, stroke: "#0f8b8d", "stroke-width": 2.4, fill: "none" });
+    el("text", { x: gx + gw + 20, y: ys + 10, "font-size": 9.5, class: "gtl-ink" }, svg, "2 cordons RJ45 : NAS et NUC");
   }
   bloc(V.TL, V.tl[0], V.tl[1], "#ffffff", "Télérupteurs connectés", "1 rangée · 4 012 21", rangees(1));
   bloc(V.TAB, V.tab[0], V.tab[1], "#ffffff", "Tableau principal", "4 rangées · 4 012 24", rangees(4));
@@ -1158,7 +1181,7 @@ function dessinerGTL(variante) {
     el("text", { x: gx + gw + 8, y: sol - 38, "font-size": 10, fill: "#2b2a27", class: "gtl-ink" }, svg, "↑ arrivée Enedis (limite de propriété");
     el("text", { x: gx + gw + 8, y: sol - 25, "font-size": 10, fill: "#2b2a27", class: "gtl-ink" }, svg, "ou salon), par le bas");
   } else {
-    el("path", { d: `M${gx + gw - 30} ${plafond}V${mm(V.pc[1])}`, stroke: "#2b2a27", "stroke-width": 3, fill: "none" });
+    el("path", { d: `M${gx + gw - 30} ${plafond}V${mm(V.tl[1])}M${gx + gw - 30} ${mm(V.tl[0])}V${mm(V.pc[1])}`, stroke: "#2b2a27", "stroke-width": 3, fill: "none" });
     el("text", { x: gx + gw + 8, y: plafond + 50, "font-size": 10, fill: "#2b2a27", class: "gtl-ink" }, svg, "↓ arrivée Enedis (depuis le salon");
     el("text", { x: gx + gw + 8, y: plafond + 63, "font-size": 10, fill: "#2b2a27", class: "gtl-ink" }, svg, "ou la limite de propriété)");
   }
@@ -1168,7 +1191,7 @@ function dessinerGTL(variante) {
 const C_RJ = "#0f8b8d", C_FO = "#d9940f", C_CX = "#7a4fb5";
 function dessinerCom() {
   const X = 70, W = 18 * U, R1 = 250, R2 = 560, HM = 130, BX = X + W + 120;
-  vbW = BX + 200; vbH = 826;
+  vbW = BX + 212; vbH = 826;
   svg.setAttribute("viewBox", `0 48 ${vbW} ${vbH}`);
   const defs = el("defs");
   const deg = (id, horiz, stops) => { const d = el("linearGradient", { id, x1: 0, y1: 0, x2: horiz ? 1 : 0, y2: horiz ? 0 : 1 }, defs); stops.forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, d)); };
@@ -1192,9 +1215,13 @@ function dessinerCom() {
   // cadre d'une source ou d'une destination hors du coffret
   const bout = (k, x, y, w, l1, l2, c) => { const g = hitGroup(k); el("rect", { class: "body", x, y, width: w, height: l2 ? 40 : 26, rx: 7, fill: "#fffef8", stroke: c, "stroke-width": 1.6 }, g); T(g, x + w / 2, y + 17, l1, { "font-size": 11.5, "font-weight": 700 }); if (l2) T(g, x + w / 2, y + 31, l2, { "font-size": 9.5, fill: "#55534d" }); return g; };
 
-  // baie réseau, derrière les câbles
-  const gb = el("g", { class: "decor" });
-  el("rect", { x: BX, y: R1 - 66, width: 180, height: 290, rx: 8, fill: "#2f3338", stroke: "#1d2024", "stroke-width": 1.6 }, gb); T(gb, BX + 90, R1 - 46, "Baie réseau, à côté", { fill: "#e8eaed", "font-size": 12, "font-weight": 650 });
+  // support réseau et placard, derrière les câbles
+  { const g = hitGroup("C_SUP");
+    el("rect", { class: "body", x: BX, y: R1 - 40, width: 180, height: 306, rx: 10, fill: "#fdfcfa", stroke: "#a3a19a", "stroke-width": 1.6 }, g);
+    ["Support", "réseau"].forEach((t, i) => T(g, BX + 96, R1 + 226 + i * 14, t, { "font-size": 12, "font-weight": 700 })); T(g, BX + 96, R1 + 254, "4 131 49", { "font-size": 10, fill: "#55534d" });
+    el("rect", { x: BX + 14, y: R1 + 212, width: 46, height: 46, rx: 5, fill: "#efede7", stroke: "#a3a19a" }, g); el("circle", { cx: BX + 37, cy: R1 + 235, r: 17, fill: "#e4e2dc", stroke: "#a3a19a" }, g);
+    [[29, 237, 3, "#1f1e1c"], [45, 237, 3, "#1f1e1c"], [37, 226, 2.8, "#cfa94a"]].forEach(([a, b, q, c]) => el("circle", { cx: BX + a, cy: R1 + b, r: q, fill: c }, g)); }
+  { const g = el("g", { class: "decor" }); el("rect", { x: BX, y: R2 + 6, width: 180, height: 112, rx: 8, fill: "#efe6d6", stroke: "#a58a5f", "stroke-width": 1.6 }, g); T(g, BX + 66, R2 + 26, "Placard, à côté", { "font-size": 12, "font-weight": 650 }); }
 
   // 1. câbles en premier (les appareils passent devant)
   const px = i => X + 14 + i * 34 + (i > 3 ? 12 : 0) + 15;              // centre des 8 ports
@@ -1203,11 +1230,16 @@ function dessinerCom() {
     const k = "C_P" + (i + 1), x = px(i);
     trace(F("FC-R" + i, "Câble réseau → " + d[0], "Cat. 6a F/FTP", k, null, "Câble grade 3 TV sous gaine Ø 20", [["Câble", "Grade 3 TV, cat. 6a F/FTP"], ["Arrivée", d[2]]]), `M${x} ${R1 + 44}V${R1 - 92}`, C_RJ, 3.4);
     const y = R1 + HM + 30 + (5 - i) * 8;
-    trace(F("FC-B" + i, "Cordon de brassage n° " + (i + 1), "Cordon RJ45", k, "C_SW2", "Cordon entre le coffret et la baie", [["Cordon", "RJ45 cat. 6A blindé, 1 à 2 m"], ["Relie", d[0] + " à un port de JimSwitch2"]], "2 cordons sont livrés avec le coffret : en prévoir 4 de plus pour brancher les 6 prises."), `M${x} ${R1 + 92}V${y}H${swX + 11 + (5 - i) * 17}V${swY + 24}`, C_RJ, 2);
+    trace(F("FC-B" + i, "Cordon de brassage n° " + (i + 1), "Cordon RJ45", k, "C_SW2", "Cordon entre le coffret et le support réseau", [["Cordon", "RJ45, fourni"], ["Relie", d[0] + " à un port de JimSwitch2"]], "2 cordons sont livrés avec le coffret et 4 avec le support 4 131 49 : cela fait les 6. Longueur à vérifier."), `M${x} ${R1 + 92}V${y}H${swX + 11 + (5 - i) * 17}V${swY + 24}`, C_RJ, 2);
   });
   const dx = X + 12.2 * U, dw = 3.6 * U;
   trace(F("FC-FO", "Fibre opérateur, façade → DTIo", "Fibre optique", "C_FACADE", "C_DTIO", "Fibre tirée par l'opérateur", [["Gaine", "ICTA Ø 25 mm avec tire-fil, environ 5 m"]]), `M${dx + dw / 2} 128V${R1 + 24}`, C_FO, 3.4);
-  trace(F("FC-JA", "Jarretière DTIo → JimCore", "Fibre optique", "C_DTIO", "C_CORE", "Jarretière fibre", [["Longueur", "1 à 2 m, à mesurer"], ["Connecteurs", "Selon le DTIo posé et le module SFP+ de JimCore"]]), `M${dx + dw - 14} ${R1 + 96}V${R1 + 116}H${BX - 30}V${coreY + 20}H${BX + 16}`, C_FO, 3, { "stroke-dasharray": "7 4" });
+  trace(F("FC-JA", "Jarretière DTIo → JimCore", "Fibre optique", "C_DTIO", "C_CORE", "Jarretière fibre", [["Longueur", "1 m environ, à mesurer"], ["Connecteurs", "Selon le DTIo posé et le module SFP+ de JimCore"]]), `M${dx + dw - 14} ${R1 + 96}V${R1 + 116}H${BX - 30}V${coreY + 20}H${BX + 16}`, C_FO, 3, { "stroke-dasharray": "7 4" });
+  [["C_BUR", 50, "JimCore → JimRouter (bureau)", "environ 15 m"], ["C_MTV", 150, "JimCore → JimSwitch (meuble TV)", "environ 5 m"]].forEach(([k, d, n, l]) => trace(F("FC-" + k, n, "Fibre LC duplex", "C_CORE", k, "Fibre multimode, déjà possédée", [["Longueur", l], ["Gaine", "ICTA Ø 25 mm dédiée"]]), `M${BX + d} 128V${coreY + 4}`, C_FO, 3.4));
+  trace(F("FC-INT", "JimCore → JimSwitch2", "SFP+", "C_CORE", "C_SW2", "Liaison SFP+ entre les deux switches"), `M${BX + 90} ${coreY + 38}V${swY - 22}`, C_FO, 3.4);
+  [["C_NAS", 6], ["C_NUC", 7]].forEach(([k, i]) => trace(F("FC-" + k, "JimSwitch2 → " + (k === "C_NAS" ? "NAS" : "NUC"), "Cordon RJ45", "C_SW2", k, "Cordon vers le placard", [["Cordon", "RJ45 cat. 6A, longueur à mesurer"]]), `M${swX + 11 + i * 17} ${swY + 24}V${R2 + 46}`, C_RJ, 2.4));
+  { const v2 = F("FC-230S", "Circuit VDI → prise du support", "1,5 mm²", "C_VDI", "C_SUP", "Alimentation 230 V", [["Section", "1,5 mm²"], ["Protection", "Disjoncteur VDI 16 A, différentiel ID1"]]);
+    [[0, BLEU], [7, ROUGE], [14, VERT]].forEach(([d, c]) => trace(v2, `M${BX - 34 + d} ${R2 + HM + 104}V${R1 + 242 - d}H${BX + 16}`, c, 2.4)); }
   const ax = X + 4.6 * U, aw = 5 * U, rx = X + 11 * U, rw = 2.6 * U, tx = X + 14.8 * U, tw = 2.9 * U, cx = X + 9.7 * U;
   trace(F("FC-CX", "Coaxial du toit → alimentation du SmartKom", "17 VATC", "C_TOIT", "C_ALIM", "Câble coaxial", [["Câble", "Coaxial 17 VATC, classe A, environ 15 m"], ["Transporte", "Le signal TV et DAB+ vers le bas, le 12 V vers le mât"]]), `M${cx} 128V${R2 - 26}H${ax + 40}V${R2 + 16}`, C_CX, 4);
   trace(F("FC-CR", "Alimentation du SmartKom → répartiteur", "17 VATC", "C_ALIM", "C_REP", "Câble coaxial court", [["Câble", "Coaxial 17 VATC, connecteurs F"]]), `M${ax + aw - 34} ${R2 + 16}V${R2 - 14}H${rx + rw / 2}V${R2 + 20}`, C_CX, 4);
@@ -1261,10 +1293,12 @@ function dessinerCom() {
   // 5. extrémités
   bout("C_TOIT", cx - 74, 88, 124, "Toit : antenne", "SmartKom sur le mât", C_CX); bout("C_FACADE", dx + dw / 2 - 66, 88, 150, "Façade côté rue", "fibre opérateur", C_FO);
   const yb = R2 + HM + 104;
-  bout("C_VDI", X - 24, yb, 124, "Circuit VDI", "tableau, rangée 2", ROUGE); bout("C_TV", rx - 50, yb, 90, "Prise TV", "salon", C_CX); bout("C_DAB", rx + rw - 40, yb, 90, "Prise DAB+", "salon", C_CX); bout("C_TERRE", tx + tw / 2 - 28, yb, 132, "Terre du tableau", "6 mm²", VERT);
-  // 6. baie réseau
-  { const g = hitGroup("C_CORE"); el("rect", { class: "body", x: BX + 10, y: coreY, width: 160, height: 40, rx: 4, fill: "#4a4f57", stroke: "#7b828c" }, g); el("rect", { x: BX + 14, y: coreY + 13, width: 18, height: 14, rx: 2, fill: "#c9cbcc", stroke: "#1d2024" }, g); T(g, BX + 100, coreY + 25, "JimCore", { fill: "#fff", "font-size": 13, "font-weight": 700 }); }
-  { const g = hitGroup("C_SW2"); el("rect", { class: "body", x: BX + 10, y: swY - 26, width: 160, height: 60, rx: 4, fill: "#4a4f57", stroke: "#7b828c" }, g); T(g, BX + 90, swY - 6, "JimSwitch2", { fill: "#fff", "font-size": 13, "font-weight": 700 }); for (let i = 0; i < 8; i++) el("rect", { x: swX + 5 + i * 17, y: swY + 12, width: 12, height: 14, rx: 1.5, fill: i < 6 ? C_RJ : "#1d2024", stroke: "#a9adb3", "stroke-width": .7 }, g); }
+  bout("C_VDI", X - 24, yb, 124, "Circuit VDI", "tableau, rangée 2", ROUGE); bout("C_VDI", BX - 64, yb, 124, "Circuit VDI", "tableau, rangée 2", ROUGE); bout("C_BUR", BX + 2, 88, 94, "Bureau", "JimRouter", C_FO); bout("C_MTV", BX + 104, 88, 94, "Meuble TV", "JimSwitch", C_FO); bout("C_TV", rx - 50, yb, 90, "Prise TV", "salon", C_CX); bout("C_DAB", rx + rw - 40, yb, 90, "Prise DAB+", "salon", C_CX); bout("C_TERRE", tx + tw / 2 - 28, yb, 132, "Terre du tableau", "6 mm²", VERT);
+  // 6. appareils du support et du placard
+  { const g = hitGroup("C_NAS"); el("rect", { class: "body", x: BX + 84, y: R2 + 44, width: 56, height: 62, rx: 4, fill: "#3c4148", stroke: "#1d2024" }, g); T(g, BX + 112, R2 + 80, "NAS", { fill: "#fff", "font-size": 12, "font-weight": 700 }); }
+  { const g = hitGroup("C_NUC"); el("rect", { class: "body", x: BX + 143, y: R2 + 44, width: 33, height: 34, rx: 4, fill: "#3c4148", stroke: "#1d2024" }, g); T(g, BX + 159.5, R2 + 65, "NUC", { fill: "#fff", "font-size": 11, "font-weight": 700 }); }
+  { const g = hitGroup("C_CORE"); el("rect", { class: "body", x: BX + 10, y: coreY, width: 160, height: 40, rx: 4, fill: "#4a4f57", stroke: "#7b828c" }, g); el("rect", { x: BX + 14, y: coreY + 13, width: 18, height: 14, rx: 2, fill: "#c9cbcc", stroke: "#1d2024" }, g); T(g, BX + 96, coreY + 25, "JimCore", { fill: "#fff", "font-size": 13, "font-weight": 700 }); }
+  { const g = hitGroup("C_SW2"); el("rect", { class: "body", x: BX + 10, y: swY - 26, width: 160, height: 60, rx: 4, fill: "#4a4f57", stroke: "#7b828c" }, g); T(g, BX + 90, swY - 6, "JimSwitch2", { fill: "#fff", "font-size": 13, "font-weight": 700 }); for (let i = 0; i < 8; i++) el("rect", { x: swX + 5 + i * 17, y: swY + 12, width: 12, height: 14, rx: 1.5, fill: C_RJ, stroke: "#a9adb3", "stroke-width": .7 }, g); }
   T(svg, vbW - 16, vbH + 36, "Schéma de principe, largeurs approximatives", { "text-anchor": "end", class: "titre-rangee", "font-size": 10.5 });
 }
 
@@ -1595,7 +1629,7 @@ const POINTS = [
   ["Salle d'eau", "Lumière de la salle d'eau", "E3", "Salle d'eau"], ["Salle d'eau", "Prises de la salle d'eau (2)", "P7"], ["Salle d'eau", "Sèche-serviettes", "SS"],
   ["Extérieur", "Éclairage façade (rue)", "EEXT", "Façade (rue)"], ["Extérieur", "Éclairage côté jardin", "EEXT", null, "CT20"], ["Extérieur", "Prise extérieure (jardin)", "PEXT"],
   ["Extérieur", "Pompe à chaleur, unité extérieure", "PAC1"], ["Extérieur", "Borne de recharge (mur droit, niveau cellier)", "DJVE"], ["Extérieur", "Chalet (option)", "CHALET"],
-  ["GTL et réseau", "Baie réseau (JimCore, switch, NAS, NUC)", "VDI"], ["GTL et réseau", "Alimentation de l'antenne (coffret de communication)", "VDI"], ["GTL et réseau", "Module Control (passerelle)", "VDI"],
+  ["GTL et réseau", "JimCore et JimSwitch2 (support réseau)", "VDI"], ["GTL et réseau", "NAS et NUC (placard)", "VDI"], ["GTL et réseau", "Alimentation de l'antenne (coffret de communication)", "VDI"], ["GTL et réseau", "Module Control (passerelle)", "VDI"],
   ["Toute la maison", "Volets roulants", "VR"], ["Toute la maison", "VMC", "VMC"], ["Combles", "Arrivée en attente des combles", "TDC"],
 ];
 const choixPoint = document.getElementById("choixPoint"), resultat = document.getElementById("resultat");
@@ -1662,6 +1696,7 @@ const LEGRAND_URL = {
   "4 180 25": "https://www.legrand.fr/pro/catalogue/coffret-basique-drivia-18-modules-a-equiper-250x355mm-avec-2-rails-din",
   "4 131 80": "https://www.legrand.fr/pro/catalogue/support-pour-4-connecteurs-rj45-lcs3-pour-coffret-de-communication",
   "4 131 84": "https://www.legrand.fr/pro/catalogue/connecteur-rj45-categorie-6a-stp-lcs3-certifie-poe",
+  "4 131 49": "https://www.legrand.fr/pro/catalogue/support-box-operateur-adsl-et-fibre-avec-1-prise-2pt-et-4-cordons-de-liaison-box-et-coffret",
   "0 042 80": "https://www.legrand.fr/pro/catalogue/prise-de-courant-modulaire-10a-a-16a-250v-2pt-a-eclips-25-modules",
   "4 182 62": "https://www.legrand.fr/pro/catalogue/32094-pret-a-poser-triple-playgigabit-tv-sur-rj-ready/pret-a-poser-coffret-multimedia-triple-play-gigabit-drivia-18-tv-sur-rj-ready",
   "4 067 80": "https://www.legrand.fr/pro/catalogue/31309-uni-neutre-230-v-courbe-c/disjoncteur-dnx3-4500-autoauto-un-230v-2a-45ka-courbe-c-1-mod",
