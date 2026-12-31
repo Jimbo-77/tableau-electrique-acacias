@@ -203,7 +203,7 @@ const E = {
   VDI: dj(16, "VDI – Réseau et domotique", ["4 prises dans le placard à côté de la GTL (NAS, NUC, 2 de réserve)", "1 prise sur le support 4 131 49 (JimCore et JimSwitch2, avec une petite multiprise)", "1 prise modulaire 0 042 80 dans le coffret de communication (alimentation du SmartKom, antenne TV/DAB+)", "Module Control (passerelle Netatmo) et délesteur connecté au tableau"], { note: "16 A en 1,5 mm² : 8 prises au plus, 6 prévues." }),
   ID5: id(40, "ID5 – Prises étage et éclairage cuisine, WC, cellier", { infos: [["Choix du calibre", "Règle de l'aval : (3 × 16 + 10) × 50 % = 29 A, donc 40 A"]] }),
   P5: dj(16, "P5 – Prises chambre 01", ["5 prises de la chambre 01"]),
-  P6: dj(16, "P6 – Prises bureau", ["6 prises du bureau"]),
+  P6: dj(16, "P6 – Prises bureau", ["4 prises du bureau"]),
   P7: dj(16, "P7 – Prises palier et salle d'eau", ["2 prises du palier", "2 prises de la salle d'eau (hors volumes)"]),
   SS: dj(16, "SS – Sèche-serviettes salle d'eau", ["Sèche-serviettes électrique"], { note: "Circuit dédié, conservé : sèche-serviettes électrique confirmé. Sur ID3 : compté comme du chauffage, il surchargerait ID5 (45 A pour un 40 A)." }),
 
@@ -1563,7 +1563,7 @@ const POINTS = [
   ["Cellier", "Nourrice et adoucisseur", "T1"], ["Cellier", "Télécommande de la VMC", "VMC"],
   ["Local PAC", "Pompe à chaleur, unité intérieure", "PAC2"],
   ["Chambre 01", "Lumière de la chambre (Hue)", "E3", "Chambre 01"], ["Chambre 01", "Prises de la chambre (5)", "P5"],
-  ["Bureau", "Lumière du bureau (Hue)", "E3", "Bureau"], ["Bureau", "Prises du bureau (6)", "P6"],
+  ["Bureau", "Lumière du bureau (Hue)", "E3", "Bureau"], ["Bureau", "Prises du bureau (4)", "P6"],
   ["Palier et escalier (étage)", "Lumière du palier", "E3", "Palier"], ["Palier et escalier (étage)", "Lumière de l'escalier (étage)", "E3", "Escalier étage"], ["Palier et escalier (étage)", "Prises du palier (2)", "P7"],
   ["Salle d'eau", "Lumière de la salle d'eau", "E3", "Salle d'eau"], ["Salle d'eau", "Prises de la salle d'eau (2)", "P7"], ["Salle d'eau", "Sèche-serviettes", "SS"],
   ["Extérieur", "Éclairage façade (rue)", "EEXT", "Façade (rue)"], ["Extérieur", "Éclairage côté jardin", "EEXT", null, "CT20"], ["Extérieur", "Prise extérieure (jardin)", "PEXT"],
