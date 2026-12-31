@@ -117,7 +117,7 @@
     </div>
     <p class="resume" id="resume"></p>
     <div class="scroll" id="scroll"><svg id="schema" role="group" aria-label="Schéma du tableau"></svg></div>
-    <div class="legende">
+    <div class="legende" id="legende">
       <span><i style="background:#c0392b"></i>Phase</span>
       <span><i style="background:#2e6fd1"></i>Neutre</span>
       <span><i style="background:#3f9a4b"></i>Terre</span>
@@ -398,6 +398,52 @@ const E = {
     note: "Prévue pour une batterie à onduleur intégré (raccordée en 230 V). L'état des risques joint à la promesse de vente classe la maison en zone potentiellement sujette aux débordements de nappe : une cave peut prendre l'eau. Avant l'achat, vérifier l'historique d'eau, l'humidité, la ventilation, la hauteur et l'accès pour un appareil lourd ; fixer la batterie en hauteur et ajouter un détecteur de fumée." }
 };
 
+/* ---------- Coffret de communication ---------- */
+const COM_RJ = [
+  ["Séjour, prise 1", "Séjour 1", "Prise RJ45 Céliane, double avec la prise 2", "Le meuble TV a déjà JimSwitch, relié en fibre : ces 2 prises servent de complément."],
+  ["Séjour, prise 2", "Séjour 2", "Prise RJ45 Céliane, double avec la prise 1", "Le meuble TV a déjà JimSwitch, relié en fibre : ces 2 prises servent de complément."],
+  ["Chambre 01", "Chambre 01", "Prise RJ45 Céliane"], ["Bureau", "Bureau", "Prise RJ45 Céliane", "Le bureau a aussi JimRouter, relié en fibre à JimCore."],
+  ["Local PAC", "Local PAC", "Prise RJ45 Céliane, à côté de l'unité intérieure", "Pour l'extension LAN Viessmann 7984901, en option : la PAC a aussi le Wi-Fi."],
+  ["Borne de recharge", "Borne VE", "Raccordement direct dans la borne Green'up Home", "Environ 11 m, gaine séparée de la ligne 10 mm²."]
+];
+Object.assign(E, {
+  C_COF: { kind: "com", nom: "Coffret de communication", type: "Coffret Drivia 18 à équiper, 250 × 355 × 103,5 mm, 2 rails", ref: "Legrand 4 180 25",
+    infos: [["Place", "En bas de la GTL, sous les autres coffrets"], ["Porte", "À décider plus tard, avec celles des autres coffrets"]],
+    usage: "Reçoit la fibre de l'opérateur et l'antenne, puis distribue le réseau et la télévision dans la maison.",
+    note: "La disposition des appareils est une proposition. Leur largeur est approximative : à valider avec le matériel en main." },
+  C_DTIO: { kind: "com", nom: "DTIo, arrivée de la fibre opérateur", type: "Prise optique posée par l'opérateur : place réservée",
+    ref: "Fourni par l'opérateur", infos: [["Côté JimCore", "Une jarretière fibre, connecteurs selon le DTIo et le module de JimCore"]],
+    usage: "Point de livraison d'internet. JimCore est le premier appareil relié.", note: "Garder cette place libre et accessible : l'opérateur y intervient." },
+  C_ALIM: { kind: "com", nom: "Alimentation 12 V du SmartKom", type: "Alimentation fournie avec le préamplificateur Televes SmartKom 531913", ref: "Televes, fournie avec le 531913 (hors liste Yesss)",
+    infos: [["Sortie", "12 V, 800 mA, envoyés vers le mât par le coaxial"], ["Réglage", "En Bluetooth, avec l'application ASuite"]],
+    usage: "Alimente le préamplificateur par le câble d'antenne et laisse passer le signal vers le répartiteur.",
+    note: "Dimensions à vérifier avant la pose. Laisser de l'air autour. Si elle n'entre pas, la mettre dans la baie, juste à côté. Suivre la notice Televes pour le sens de branchement." },
+  C_REP: { kind: "com", nom: "Répartiteur coaxial passif, 2 sorties", type: "Répartiteur 5 à 2 400 MHz", ref: "Hors Legrand",
+    usage: "Partage le signal entre la prise TV et la prise DAB+ du salon.", note: "Toujours après l'alimentation du SmartKom, jamais entre elle et le mât." },
+  C_PRISE: { kind: "com", nom: "Prise de courant modulaire", type: "Prise 2P+T 16 A sur rail, 2,5 modules", ref: "Legrand 0 042 80",
+    infos: [["Circuit", "VDI, disjoncteur 16 A en rangée 2 du tableau"], ["Section", "1,5 mm²"]], voir: ["VDI"],
+    usage: "Alimente l'alimentation 12 V du SmartKom.", note: "Placée au bout du rail pour garder le 230 V à l'écart des câbles RJ45, coaxial et fibre." },
+  C_BT: { kind: "com", nom: "Bornier de terre du coffret", type: "Bornier fourni avec le coffret", ref: "Fourni avec le 4 180 25",
+    infos: [["Reçoit", "Blindage des connecteurs RJ45 et du coaxial"]], voir: ["BT"], usage: "Met à la terre les blindages." },
+  C_FACADE: { kind: "com", nom: "Fibre opérateur, façade côté rue", type: "Arrivée par la façade",
+    infos: [["Gaine à prévoir", "ICTA Ø 25 mm avec tire-fil, environ 5 m, de la façade à la GTL"], ["Passage", "Percer le mur avec une légère pente vers l'extérieur, puis reboucher de façon étanche"]],
+    usage: "La GTL est à environ 1 m de la façade : le trajet est court.", note: "À poser avant de fermer le doublage de la façade. Coudes larges. L'opérateur tire ensuite sa fibre jusqu'au DTIo." },
+  C_TOIT: { kind: "com", nom: "Antenne TV et DAB+, sur le toit", type: "Antenne et préamplificateur Televes SmartKom 531913 sur le mât",
+    infos: [["Câble", "Coaxial 17 VATC, environ 15 m, un seul câble pour la TV et le DAB+"]],
+    note: "Mise à la terre du mât non prévue pour l'instant : à traiter à la pose de l'antenne." },
+  C_VDI: { kind: "com", nom: "Circuit VDI", type: "Départ du tableau principal, 16 A", voir: ["VDI"], usage: "Alimente la prise modulaire du coffret." },
+  C_TERRE: { kind: "com", nom: "Bornier de terre du tableau principal", type: "Borne principale de terre", voir: ["BT"] },
+  C_TV: { kind: "com", nom: "Prise TV du salon", type: "Prise au meuble TV", infos: [["Câble", "Coaxial 17 VATC, environ 15 m"]] },
+  C_DAB: { kind: "com", nom: "Prise DAB+ du salon", type: "Prise au meuble TV", infos: [["Câble", "Coaxial 17 VATC, environ 15 m"]] },
+  C_CORE: { kind: "com", nom: "JimCore", type: "Routeur, dans la baie réseau", infos: [["Ports SFP+", "Fibre opérateur, JimRouter (bureau), JimSwitch (TV), JimSwitch2 (baie)"]], usage: "Premier appareil relié à la fibre de l'opérateur." },
+  C_SW2: { kind: "com", nom: "JimSwitch2", type: "Switch CSS610, dans la baie réseau", infos: [["Ports RJ45", "8 : prévoir aussi le NAS et le NUC selon leur branchement"]], usage: "Donne le réseau aux prises RJ45 de la maison, par les cordons de brassage." }
+});
+for (let i = 0; i < 8; i++) {
+  const d = COM_RJ[i];
+  E["C_P" + (i + 1)] = d ? { kind: "com", nom: "RJ45 n° " + (i + 1) + " : " + d[0], type: "Connecteur cat. 6A STP, grade 3 TV", ref: "Legrand 4 131 84, sur support 4 131 80", infos: [["Arrivée", d[2]], ["Câble", "Grade 3 TV, cat. 6a F/FTP, gaine Ø 20, d'un seul tenant"]], note: d[3] }
+    : { kind: "com", nom: "RJ45 n° " + (i + 1) + " : place libre", type: "Emplacement libre sur le support 4 131 80", usage: "Permet d'ajouter une prise plus tard, avec un connecteur 4 131 84." };
+}
+
 // Libellé court affiché sur l'étiquette de chaque appareil
 const LABEL = { PTV: "P-TV", EC1: "E-C1", EC2: "E-C2", MCTRL: "Module Control", DELEST: "DÉLEST", CT20: "CT 20 A", IDEXT: "ID-EXT", EEXT: "E-EXT", PEXT: "P-EXT", CHALET: "CHAL.", PAC1: "PAC-1", PAC2: "PAC-2", TDC: "TD-C", DJVE: "VE",
   IDC1: "ID-C1", IDC2: "ID-C2", EC: "E-C", PC1: "P-C1", PC2: "P-C2", PSB: "P-SB", SSC: "SS-C" };
@@ -414,6 +460,11 @@ const PANELS = {
       { label: "Rangée 4 · éclairage RDC (E1, E2), au plus près des télérupteurs", items: ["ID3", "E1", "VR", "VMC", "SS", "ID5", "P5", "P6", "P7", "E2", "WAGO_E1", "WAGO_E2", "WAGO_E3"] },
       { label: "Coffret 1 rangée · 14 télérupteurs retenus, 4 emplacements en option", note: "Un fil par point depuis la Wago : trait épais = faisceau de 5 ou 6 fils", items: ["TL1","TL2","TL3","TL4","TL5","TL6","TL11","TL12","TL13","TL19","TL7","TL8","TL14","TL15","TL16","TL17","TL18","TL9"] }
     ]
+  },
+  com: {
+    titre: "Coffret de communication",
+    resume: "Coffret Drivia 18 (4 180 25), dans la GTL. En haut : 6 prises RJ45 et l'arrivée de la fibre opérateur. En bas : l'antenne TV et DAB+, la prise 230 V et la terre. Disposition proposée, largeurs approximatives.",
+    vue: "com", source: "C_COF", rows: []
   },
   gtl: {
     titre: "GTL (proposition 1)",
@@ -477,6 +528,9 @@ E.TDC.aval = ["ARRC"];
 
 // Télérupteurs commandés par chaque circuit d'éclairage
 for (const [k, m] of Object.entries(E)) if (m.kind === "tl") (E[m.circuit].tls = E[m.circuit].tls || []).push(k);
+
+for (const k of Object.keys(E)) if (E[k].kind === "com") PANEL_OF[k] = "com";
+E.GTL_COM.voir = E.GTL2_COM.voir = ["C_COF"];
 
 /* =====================================================================
    DESSIN
@@ -1111,10 +1165,114 @@ function dessinerGTL(variante) {
   el("text", { x: 44, y: vbH - 14, "font-size": 10.5, fill: "#6b6a64" }, svg, "Vue de face, échelle 1/1000 environ. Clique sur un élément pour sa fiche.");
 }
 
+const C_RJ = "#0f8b8d", C_FO = "#d9940f", C_CX = "#7a4fb5";
+function dessinerCom() {
+  const X = 70, W = 18 * U, R1 = 250, R2 = 560, HM = 130, BX = X + W + 120;
+  vbW = BX + 200; vbH = 826;
+  svg.setAttribute("viewBox", `0 48 ${vbW} ${vbH}`);
+  const defs = el("defs");
+  const deg = (id, horiz, stops) => { const d = el("linearGradient", { id, x1: 0, y1: 0, x2: horiz ? 1 : 0, y2: horiz ? 0 : 1 }, defs); stops.forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, d)); };
+  deg("gBody", false, [[0, "#ffffff"], [1, "#e9e7e1"]]); deg("gRail", false, [[0, "#d5d4cf"], [.5, "#a9a8a2"], [1, "#c9c8c2"]]);
+  deg("gMetal", false, [[0, "#e3e4e4"], [.5, "#b9bbbc"], [1, "#d2d4d4"]]);
+  const T = (g, x, y, t, o = {}) => el("text", { x, y, "text-anchor": "middle", "font-size": 10, fill: "#2b2a27", ...o }, g, t);
+  const trace = (g, d, c, w = 3, o = {}) => { el("path", { class: "wire-hit", d }, g); el("path", { class: "wire", d, stroke: c, "stroke-width": w, fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round", ...o }, g); };
+  const F = (id, nom, sect, de, vers, type, infos, note) => fil(id, "com", nom, sect, de, vers, { type, infos, note });
+
+  // coffret
+  const gc = hitGroup("C_COF");
+  el("rect", { class: "body", x: X - 28, y: R1 - 74, width: W + 56, height: R2 + HM + 60 - (R1 - 74), rx: 12, fill: "#fbfaf7", stroke: "#a3a19a", "stroke-width": 1.6 }, gc);
+  el("rect", { x: X - 18, y: R1 - 64, width: W + 36, height: R2 + HM + 40 - (R1 - 74), rx: 8, fill: "#efede7", stroke: "#d6d3ca" }, gc);
+  T(gc, X + 232, R1 - 46, "Rail du haut", { "text-anchor": "start", "font-size": 12.5, "font-weight": 650 });
+  T(gc, X - 8, R2 - 46, "Rail du bas", { "text-anchor": "start", "font-size": 12.5, "font-weight": 650 });
+  [R1, R2].forEach(y => {
+    const g = el("g", { class: "decor" });
+    el("rect", { x: X - 8, y: y + HM / 2 - 11, width: W + 16, height: 22, rx: 2, fill: "url(#gRail)" }, g);
+    for (let x = X; x < X + W - 10; x += 22) el("rect", { x, y: y + HM / 2 - 3, width: 12, height: 6, rx: 3, fill: "#8d8c86" }, g);
+  });
+  // cadre d'une source ou d'une destination hors du coffret
+  const bout = (k, x, y, w, l1, l2, c) => { const g = hitGroup(k); el("rect", { class: "body", x, y, width: w, height: l2 ? 40 : 26, rx: 7, fill: "#fffef8", stroke: c, "stroke-width": 1.6 }, g); T(g, x + w / 2, y + 17, l1, { "font-size": 11.5, "font-weight": 700 }); if (l2) T(g, x + w / 2, y + 31, l2, { "font-size": 9.5, fill: "#55534d" }); return g; };
+
+  // baie réseau, derrière les câbles
+  const gb = el("g", { class: "decor" });
+  el("rect", { x: BX, y: R1 - 66, width: 180, height: 290, rx: 8, fill: "#2f3338", stroke: "#1d2024", "stroke-width": 1.6 }, gb); T(gb, BX + 90, R1 - 46, "Baie réseau, à côté", { fill: "#e8eaed", "font-size": 12, "font-weight": 650 });
+
+  // 1. câbles en premier (les appareils passent devant)
+  const px = i => X + 14 + i * 34 + (i > 3 ? 12 : 0) + 15;              // centre des 8 ports
+  const swX = BX + 20, swY = R1 + 118, coreY = R1 - 14;
+  COM_RJ.forEach((d, i) => {
+    const k = "C_P" + (i + 1), x = px(i);
+    trace(F("FC-R" + i, "Câble réseau → " + d[0], "Cat. 6a F/FTP", k, null, "Câble grade 3 TV sous gaine Ø 20", [["Câble", "Grade 3 TV, cat. 6a F/FTP"], ["Arrivée", d[2]]]), `M${x} ${R1 + 44}V${R1 - 92}`, C_RJ, 3.4);
+    const y = R1 + HM + 30 + (5 - i) * 8;
+    trace(F("FC-B" + i, "Cordon de brassage n° " + (i + 1), "Cordon RJ45", k, "C_SW2", "Cordon entre le coffret et la baie", [["Cordon", "RJ45 cat. 6A blindé, 1 à 2 m"], ["Relie", d[0] + " à un port de JimSwitch2"]], "2 cordons sont livrés avec le coffret : en prévoir 4 de plus pour brancher les 6 prises."), `M${x} ${R1 + 92}V${y}H${swX + 11 + (5 - i) * 17}V${swY + 24}`, C_RJ, 2);
+  });
+  const dx = X + 12.2 * U, dw = 3.6 * U;
+  trace(F("FC-FO", "Fibre opérateur, façade → DTIo", "Fibre optique", "C_FACADE", "C_DTIO", "Fibre tirée par l'opérateur", [["Gaine", "ICTA Ø 25 mm avec tire-fil, environ 5 m"]]), `M${dx + dw / 2} 128V${R1 + 24}`, C_FO, 3.4);
+  trace(F("FC-JA", "Jarretière DTIo → JimCore", "Fibre optique", "C_DTIO", "C_CORE", "Jarretière fibre", [["Longueur", "1 à 2 m, à mesurer"], ["Connecteurs", "Selon le DTIo posé et le module SFP+ de JimCore"]]), `M${dx + dw - 14} ${R1 + 96}V${R1 + 116}H${BX - 30}V${coreY + 20}H${BX + 16}`, C_FO, 3, { "stroke-dasharray": "7 4" });
+  const ax = X + 4.6 * U, aw = 5 * U, rx = X + 11 * U, rw = 2.6 * U, tx = X + 14.8 * U, tw = 2.9 * U, cx = X + 9.7 * U;
+  trace(F("FC-CX", "Coaxial du toit → alimentation du SmartKom", "17 VATC", "C_TOIT", "C_ALIM", "Câble coaxial", [["Câble", "Coaxial 17 VATC, classe A, environ 15 m"], ["Transporte", "Le signal TV et DAB+ vers le bas, le 12 V vers le mât"]]), `M${cx} 128V${R2 - 26}H${ax + 40}V${R2 + 16}`, C_CX, 4);
+  trace(F("FC-CR", "Alimentation du SmartKom → répartiteur", "17 VATC", "C_ALIM", "C_REP", "Câble coaxial court", [["Câble", "Coaxial 17 VATC, connecteurs F"]]), `M${ax + aw - 34} ${R2 + 16}V${R2 - 14}H${rx + rw / 2}V${R2 + 20}`, C_CX, 4);
+  [["TV", rx + 22, "C_TV"], ["DAB", rx + rw - 22, "C_DAB"]].forEach(([n, x, k]) => trace(F("FC-" + n, "Répartiteur → " + E[k].nom.toLowerCase().replace("tv", "TV").replace("dab", "DAB"), "17 VATC", "C_REP", k, "Câble coaxial", [["Câble", "Coaxial 17 VATC, environ 15 m, sous gaine Ø 20"]]), `M${x} ${R2 + 100}V${R2 + HM + 104}`, C_CX, 4));
+  const vg = F("FC-230", "Circuit VDI → prise modulaire", "1,5 mm²", "C_VDI", "C_PRISE", "Alimentation 230 V", [["Section", "1,5 mm²"], ["Protection", "Disjoncteur VDI 16 A, différentiel ID1"]]);
+  [[24, BLEU], [38, ROUGE], [52, VERT]].forEach(([d, c]) => trace(vg, `M${X + d} ${R2 + HM + 104}V${R2 + 108}`, c, 2.6));
+  const gt = F("FC-T", "Bornier du coffret → bornier de terre du tableau", "6 mm²", "C_BT", "C_TERRE", "Liaison de terre", [["Section", "6 mm² vert/jaune"], ["Longueur", "La plus courte possible, moins de 50 cm si on peut"]]);
+  const dt = `M${tx + tw / 2} ${R2 + 80}V${R2 + HM + 104}`;
+  trace(gt, dt, VERT, 4); el("path", { d: dt, stroke: "#e2c84a", "stroke-width": 4, fill: "none", "stroke-dasharray": "6 6" }, gt);
+
+  // 2. ports RJ45 et supports
+  [0, 4].forEach(b => { const x = px(b) - 21, g = hitGroup("C_P" + (b + 1)); el("rect", { x, y: R1 + 18, width: 144, height: 92, rx: 5, fill: "#8b8e90", stroke: "#6b6e70" }, g); });
+  for (let i = 0; i < 8; i++) {
+    const g = hitGroup("C_P" + (i + 1)), x = px(i), l = COM_RJ[i];
+    el("rect", { class: "body", x: x - 15, y: R1 + 26, width: 30, height: 76, rx: 3, fill: l ? "url(#gMetal)" : "#d9d7d0", stroke: "#7d7f80", ...(l ? {} : { "stroke-dasharray": "4 3" }) }, g);
+    el("rect", { x: x - 12, y: R1 + 32, width: 24, height: 16, rx: 2, fill: l ? "#f2c530" : "#c6c3ba" }, g);
+    T(g, x, R1 + 44, i + 1, { "font-size": 11, "font-weight": 700 });
+    if (l) { // jack de face
+      el("path", { d: `M${x - 10} ${R1 + 56}H${x + 10}V${R1 + 76}H${x + 5}V${R1 + 81}H${x - 5}V${R1 + 76}H${x - 10}Z`, fill: "#1f1e1c" }, g);
+      for (let j = 0; j < 8; j++) el("rect", { x: x - 7.6 + j * 2, y: R1 + 57, width: 1, height: 6, fill: "#e0b84a" }, g);
+      el("rect", { x: x - 6, y: R1 + 68, width: 12, height: 26, rx: 2, fill: C_RJ }, g);
+      const t = el("text", { class: "titre-rangee", "font-size": 12, "font-weight": 600, transform: `translate(${x + 3},${R1 - 98}) rotate(-45)` }, g, l[1]);
+    } else T(g, x, R1 + 74, "libre", { "font-size": 9, fill: "#6b6a64" });
+  }
+  // 3. DTIo
+  { const g = hitGroup("C_DTIO");
+    el("rect", { class: "body", x: dx, y: R1 + 12, width: dw, height: 96, rx: 7, fill: "url(#gBody)", stroke: "#9a9890", "stroke-width": 1.4, "stroke-dasharray": "6 4" }, g);
+    T(g, dx + dw / 2, R1 + 44, "DTIo", { "font-size": 15, "font-weight": 700 }); T(g, dx + dw / 2, R1 + 59, "posé par l'opérateur", { "font-size": 9.5, fill: "#55534d" });
+    el("rect", { x: dx + dw - 24, y: R1 + 78, width: 20, height: 20, rx: 2, fill: "#3f9a4b", stroke: "#2a6e3b" }, g); el("circle", { cx: dx + dw - 14, cy: R1 + 88, r: 3, fill: "#fff" }, g); }
+  // 4. rail du bas
+  { const g = hitGroup("C_PRISE"), w = 2.5 * U;
+    el("rect", { class: "body", x: X, y: R2 + 6, width: w - 2, height: HM - 12, rx: 4, fill: "url(#gBody)", stroke: "#b9b6ad" }, g);
+    el("circle", { cx: X + w / 2, cy: R2 + 56, r: 29, fill: "#e4e2dc", stroke: "#a3a19a" }, g);
+    el("circle", { cx: X + w / 2 - 11, cy: R2 + 58, r: 4, fill: "#1f1e1c" }, g); el("circle", { cx: X + w / 2 + 11, cy: R2 + 58, r: 4, fill: "#1f1e1c" }, g); el("circle", { cx: X + w / 2, cy: R2 + 41, r: 3.6, fill: "#cfa94a", stroke: "#7d5528" }, g);
+    T(g, X + w / 2, R2 + 104, "0 042 80", { "font-size": 9.5, "font-weight": 700 }); T(g, X + w / 2, R2 + 21, "230 V", { "font-size": 9.5, "font-weight": 700, fill: ROUGE });
+    const gf = F("FC-SEC", "Cordon secteur du SmartKom", "Cordon fourni", "C_PRISE", "C_ALIM", "Cordon de l'alimentation 12 V", [["Tension", "230 V"]]);
+    trace(gf, `M${X + w / 2 + 18} ${R2 + 57}H${ax + 6}`, "#33322f", 5); el("rect", { x: X + w / 2 - 17, y: R2 + 47, width: 38, height: 21, rx: 5, fill: "#33322f", stroke: "#77756f" }, gf); }
+  { const g = hitGroup("C_ALIM");
+    el("rect", { class: "body", x: ax, y: R2 + 16, width: aw, height: 92, rx: 8, fill: "url(#gBody)", stroke: "#8f8d86", "stroke-width": 1.4 }, g);
+    [[ax + 40, "vers le mât"], [ax + aw - 34, "sortie TV"]].forEach(([x, t]) => { el("rect", { x: x - 7, y: R2 + 8, width: 14, height: 13, rx: 2, fill: "url(#gMetal)", stroke: "#7d7f80" }, g); T(g, x, R2 + 34, t, { "font-size": 9.5, fill: "#55534d" }); });
+    T(g, ax + aw / 2, R2 + 60, "Alimentation SmartKom", { "font-size": 13, "font-weight": 700 }); T(g, ax + aw / 2, R2 + 76, "12 V, fournie avec le Televes 531913", { "font-size": 9.5, fill: "#55534d" });
+    el("circle", { cx: ax + aw / 2, cy: R2 + 91, r: 3.6, fill: "#3fae55", stroke: "#2a6e3b" }, g); }
+  { const g = hitGroup("C_REP");
+    el("rect", { class: "body", x: rx, y: R2 + 26, width: rw, height: 68, rx: 5, fill: "url(#gMetal)", stroke: "#7d7f80", "stroke-width": 1.4 }, g);
+    [[rx + rw / 2, R2 + 17], [rx + 22, R2 + 91], [rx + rw - 22, R2 + 91]].forEach(([x, y]) => el("rect", { x: x - 7, y, width: 14, height: 12, rx: 2, fill: "#e8c65a", stroke: "#8a6a1c" }, g));
+    T(g, rx + rw / 2, R2 + 53, "Répartiteur", { "font-size": 12, "font-weight": 700 }); T(g, rx + 22, R2 + 82, "TV", { "font-size": 9.5 }); T(g, rx + rw - 22, R2 + 82, "DAB+", { "font-size": 9.5 }); }
+  { const g = hitGroup("C_BT");
+    el("rect", { class: "body", x: tx, y: R2 + 48, width: tw, height: 32, rx: 4, fill: "#3f9a55", stroke: "#2a6e3b" }, g); el("rect", { x: tx + 6, y: R2 + 60, width: tw - 12, height: 8, rx: 2, fill: "#c9b458" }, g);
+    for (let i = 0; i < 4; i++) visser(g, tx + 17 + i * (tw - 34) / 3, R2 + 64, 6);
+    T(g, tx + tw / 2, R2 + 40, "Terre", { "font-size": 11.5, "font-weight": 700 }); }
+  // 5. extrémités
+  bout("C_TOIT", cx - 74, 88, 124, "Toit : antenne", "SmartKom sur le mât", C_CX); bout("C_FACADE", dx + dw / 2 - 66, 88, 150, "Façade côté rue", "fibre opérateur", C_FO);
+  const yb = R2 + HM + 104;
+  bout("C_VDI", X - 24, yb, 124, "Circuit VDI", "tableau, rangée 2", ROUGE); bout("C_TV", rx - 50, yb, 90, "Prise TV", "salon", C_CX); bout("C_DAB", rx + rw - 40, yb, 90, "Prise DAB+", "salon", C_CX); bout("C_TERRE", tx + tw / 2 - 28, yb, 132, "Terre du tableau", "6 mm²", VERT);
+  // 6. baie réseau
+  { const g = hitGroup("C_CORE"); el("rect", { class: "body", x: BX + 10, y: coreY, width: 160, height: 40, rx: 4, fill: "#4a4f57", stroke: "#7b828c" }, g); el("rect", { x: BX + 14, y: coreY + 13, width: 18, height: 14, rx: 2, fill: "#c9cbcc", stroke: "#1d2024" }, g); T(g, BX + 100, coreY + 25, "JimCore", { fill: "#fff", "font-size": 13, "font-weight": 700 }); }
+  { const g = hitGroup("C_SW2"); el("rect", { class: "body", x: BX + 10, y: swY - 26, width: 160, height: 60, rx: 4, fill: "#4a4f57", stroke: "#7b828c" }, g); T(g, BX + 90, swY - 6, "JimSwitch2", { fill: "#fff", "font-size": 13, "font-weight": 700 }); for (let i = 0; i < 8; i++) el("rect", { x: swX + 5 + i * 17, y: swY + 12, width: 12, height: 14, rx: 1.5, fill: i < 6 ? C_RJ : "#1d2024", stroke: "#a9adb3", "stroke-width": .7 }, g); }
+  T(svg, vbW - 16, vbH + 36, "Schéma de principe, largeurs approximatives", { "text-anchor": "end", class: "titre-rangee", "font-size": 10.5 });
+}
+
 function dessiner(pk) {
   const P = PANELS[pk];
   svg.innerHTML = "";
   if (P.vue === "gtl") { dessinerGTL(P.variante); return; }
+  if (P.vue === "com") { dessinerCom(); return; }
   vbW = RAIL_X + P.modules * U + 90;
   vbH = TOP + (P.rows.length - 1) * PITCH + H + 50 + WAGO_H(P) + (pk === "principal" ? 200 : 110);
   svg.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
@@ -1372,11 +1530,14 @@ document.getElementById("zMoins").onclick = () => { zoom = Math.max(0.3, zoom / 
 document.getElementById("zAjuster").onclick = ajuster;
 window.addEventListener("resize", ajuster);
 
+let LEG_BASE = null;
 function ouvrir(pk) {
   if (pk === panelCourant) return;
   panelCourant = pk;
   onglets.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.panel === pk));
   document.getElementById("resume").textContent = PANELS[pk].resume;
+  const lg = document.getElementById("legende"); LEG_BASE ??= lg.innerHTML;
+  lg.innerHTML = pk === "com" ? [[C_RJ, "Réseau RJ45"], [C_FO, "Fibre"], [C_CX, "Coaxial TV et DAB+"], ["#c0392b", "230 V"], ["#3f9a4b", "Terre"]].map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("") + "<span><b></b>Emplacement réservé ou libre</span>" : LEG_BASE;
   dessiner(pk); ajuster();
   if (selection) marquer(selection);
 }
@@ -1557,6 +1718,11 @@ function afficher(k) {
   const usage = m.usage || (m.kind === "id" ? "Protection différentielle 30 mA des circuits qui le suivent sur le rail." : null);
   if (usage) html += `<h4>Rôle</h4><p style="margin:0">${esc(usage)}</p>`;
   if (m.points && m.points.length) html += `<h4>Points desservis</h4><ul>${m.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`;
+  if (m.voir) html += `<h4>Voir aussi</h4>${chips(m.voir)}`;
+  if (m.kind === "com") {
+    const bouts = [...relies(k)].filter(x => x !== k && E[x] && E[x].kind === "com");
+    if (bouts.length) html += `<h4>Relié à</h4>${chips(bouts)}`;
+  }
   if (m.amont) html += `<h4>${m.kind === "tl" ? "Circuit commandé" : m.kind === "fil" ? "Départ" : "Alimenté par"}</h4>${chips([m.amont])}`;
   if (m.aval && m.aval.length) html += `<h4>${m.kind === "fil" ? "Arrivée" : "Alimente"}</h4>${chips(m.aval)}`;
   if (m.kind === "id" && m.aval && E[m.aval[0]] && E[m.aval[0]].aval) html += `<h4>Circuits protégés</h4>${chips(E[m.aval[0]].aval)}`;
