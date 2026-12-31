@@ -306,7 +306,7 @@ const E = {
     note: "Garder un dégagement libre devant pour ouvrir les portes des coffrets et intervenir. Pas de porte métallique ni d'isolant à feuille alu : le Module Control communique en Wi-Fi." },
   GTL_GOUL: { kind: "gtl", nom: "Goulotte GTL Drivia 18 Premium", type: "Goulotte 65 × 355 mm, hauteur réglable 2,45 à 2,60 m, 3 couvercles",
     ref: "Legrand 0 300 68",
-    infos: [["Largeur", "355 mm : celle des coffrets Drivia 18"], ["Couvercles", "40 mm (courants faibles) + 180 mm (courant fort) + 85 mm (communication)"], ["Pourquoi la 0 300 68", "Même corps que la 0 300 67, mais le couvercle de 40 mm et la cloison de séparation des courants isolent un couloir pour les RJ45, le coaxial TV/DAB+ et la fibre, qu'on ouvre sans découvrir le 230 V. Plus chère (tarif pro 493,10 € HT) : comparer les devis"], ["Fixation des coffrets", "Drivia clip, réglage en hauteur : tous les coffrets font 355 mm de large"]],
+    infos: [["Largeur", "355 mm : celle des coffrets Drivia 18"], ["Couvercles", "40 mm : arrivée Enedis. 180 mm : courant fort. 85 mm : courants faibles (RJ45, coaxial TV/DAB+, fibre)"], ["Pourquoi la 0 300 68", "Ses 3 couvercles et ses cloisons séparent l'arrivée Enedis, le courant fort et les courants faibles : on ouvre un couloir sans découvrir les autres. La 0 300 67 n'a que 2 couvercles"], ["À vérifier", "Position du couloir de 40 mm (dessiné à gauche, côté Linky) et diamètre du câble demandé par Enedis"], ["Fixation des coffrets", "Drivia clip, réglage en hauteur : tous les coffrets font 355 mm de large"]],
     usage: "Reçoit les coffrets et toutes les lignes : arrivée Enedis, départs vers l'étage et les combles par le haut, vers le RDC par le bas.",
     note: "Environ 50 lignes en étoile + attentes : garder ~15 cm libres au-dessus et au-dessous des coffrets pour les courbures. GTL obligatoire en 600 × 200 mm minimum pour un logement de plus de 35 m²." },
   GTL_TERRE: { kind: "gtl", nom: "Terre : barrette de coupure", type: "En pied de GTL", ref: "Legrand 0 984 47",
@@ -1042,23 +1042,23 @@ function dessinerGTL() {
   const gx = X0, gw = larg(355);
   const gg = hitGroup("GTL_GOUL");
   el("rect", { class: "body", x: gx, y: plafond, width: gw, height: sol - plafond, fill: "#f3f2ee", stroke: "#bdbab1" }, gg);
-  el("line", { x1: gx + larg(220), x2: gx + larg(220), y1: plafond, y2: sol, stroke: "#d4d1c8" }, gg);
+  for (const c of [40, 220]) el("line", { x1: gx + larg(c), x2: gx + larg(c), y1: plafond, y2: sol, stroke: "#c4c1b7" }, gg); // couloirs : Enedis 40, courant fort 180, courants faibles 85
   // lignes : haut (étage, combles) et bas (RDC)
-  const gaines = (y1, y2, nb = 9) => { for (let i = 0; i < nb; i++) el("line", { x1: gx + 10 + i * 8, x2: gx + 10 + i * 8, y1, y2, stroke: "#9fb7d6", "stroke-width": 2.2 }, gg); };
-  gaines(plafond, mm(V.haut), 7); gaines(mm(V.bas), sol, 8);
+  const gaines = (y1, y2, nb = 9) => { for (let i = 0; i < nb; i++) el("line", { x1: gx + 20 + i * 7, x2: gx + 20 + i * 7, y1, y2, stroke: "#9fb7d6", "stroke-width": 2.2 }, gg); };
+  gaines(plafond, mm(V.haut), 5); gaines(mm(V.bas), sol, 6);
   el("text", { x: gx + gw + 8, y: plafond + 34, "font-size": 10, fill: "#4a6f9e" }, gg, "↑ lignes étage et combles");
   const gpv = hitGroup("GPV"); // gaine vide vers les combles (photovoltaïque)
-  el("rect", { class: "body", x: gx + 79, y: plafond - 22, width: 10, height: mm(V.haut) - plafond + 22, rx: 3, fill: "#fbe3b0", stroke: "#c98a12", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, gpv);
+  el("rect", { class: "body", x: gx + 67, y: plafond - 22, width: 10, height: mm(V.haut) - plafond + 22, rx: 3, fill: "#fbe3b0", stroke: "#c98a12", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, gpv);
   el("text", { x: gx + gw, y: plafond - 15, "font-size": 10, "font-weight": 600, fill: "#a86f08" }, gpv, "↑ gaine Ø 40 en attente (photovoltaïque)");
   const gcp = hitGroup("GCHALP"); // gaine vide vers le chalet, côté puissance
-  el("rect", { class: "body", x: gx + 65, y: plafond - 61, width: 10, height: mm(V.haut) - plafond + 61, rx: 3, fill: "#f6c9c4", stroke: "#c0392b", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, gcp);
+  el("rect", { class: "body", x: gx + 54, y: plafond - 61, width: 10, height: mm(V.haut) - plafond + 61, rx: 3, fill: "#f6c9c4", stroke: "#c0392b", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, gcp);
   el("text", { x: gx + gw, y: plafond - 53, "font-size": 10, "font-weight": 600, fill: "#c0392b" }, gcp, "↑ gaine Ø 40 en attente (alimentation du chalet)");
   const gch = hitGroup("GCHAL"); // gaine vide courant faible vers le chalet, côté courants faibles
   el("rect", { class: "body", x: gx + gw - 14, y: plafond - 42, width: 7, height: mm(V.haut) - plafond + 42, rx: 3, fill: "#bfe8c6", stroke: "#1f8f3f", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, gch);
   el("text", { x: gx + gw, y: plafond - 34, "font-size": 10, "font-weight": 600, fill: "#1f8f3f" }, gch, "↑ gaine en attente (réseau du chalet)");
   el("text", { x: gx + gw + 8, y: sol - 10, "font-size": 10, fill: "#4a6f9e" }, gg, "↓ lignes RDC, fibre, terre");
   const gbat = hitGroup("GBAT"); // gaines vides vers la cave (batterie)
-  [[79, 12], [106, 6]].forEach(([dx, w]) => el("rect", { class: "body", x: gx + dx, y: mm(V.bas), width: w, height: sol + 24 - mm(V.bas), rx: 3, fill: "#cfe8d4", stroke: "#2f8a4c", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, gbat));
+  [[63, 13], [106, 6]].forEach(([dx, w]) => el("rect", { class: "body", x: gx + dx, y: mm(V.bas), width: w, height: sol + 24 - mm(V.bas), rx: 3, fill: "#cfe8d4", stroke: "#2f8a4c", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, gbat));
   el("text", { x: gx + 118, y: sol + 24, "font-size": 10, "font-weight": 600, fill: "#2f8a4c" }, gbat, "↓ gaines Ø 50 + Ø 25 en attente (batterie en cave)");
   // coffrets
   const bloc = (k, bas, haut, couleur, titre, sous, dessinInterne, l = 355) => {
@@ -1082,7 +1082,7 @@ function dessinerGTL() {
       for (let m = 0; m < mod; m++) el("rect", { x: bx + 13 + m * ((bw - 26) / mod), y: ry + 3, width: (bw - 26) / mod - 1.5, height: (h - 46) / n - 14, rx: 1, fill: "#ffffff", stroke: "#cfccc2", "stroke-width": .6 }, g);
     }
   };
-  el("path", { d: `M${gx + 74} ${sol}V${mm(V.pc[0])}`, stroke: "#2b2a27", "stroke-width": 3, fill: "none" });
+  el("path", { d: `M${gx + 7} ${sol}V${mm(V.pc[0])}`, stroke: "#2b2a27", "stroke-width": 3, fill: "none" });
   bloc("GTL_COM", V.com[0], V.com[1], "#eef3fa", "Communication", "DTIo, 6 RJ45, antenne", rangees(1));
   bloc("GTL_TERRE", 100, 200, "#d7e8c6", "Barrette de terre", "", () => {});
   // support réseau (250 mm) : JimCore et JimSwitch2, à l'échelle
