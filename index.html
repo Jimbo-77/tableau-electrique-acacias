@@ -306,7 +306,7 @@ const E = {
     note: "Garder un dégagement libre devant pour ouvrir les portes des coffrets et intervenir. Pas de porte métallique ni d'isolant à feuille alu : le Module Control communique en Wi-Fi." },
   GTL_GOUL: { kind: "gtl", nom: "Goulotte GTL Drivia 18 Premium", type: "Goulotte 65 × 355 mm, hauteur réglable 2,45 à 2,60 m, 3 couvercles",
     ref: "Legrand 0 300 68",
-    infos: [["Largeur", "355 mm : celle des coffrets Drivia 18"], ["Couvercles", "40 mm (courants faibles) + 180 mm (courant fort) + 85 mm (communication)"], ["Pourquoi la 0 300 68", "Même corps que la 0 300 67, mais le couvercle de 40 mm et la cloison de séparation des courants isolent un couloir pour les RJ45, le coaxial TV/DAB+ et la fibre, qu'on ouvre sans découvrir le 230 V. Plus chère (tarif pro 493,10 € HT) : comparer les devis"], ["Fixation des coffrets", "Drivia clip, réglage en hauteur"]],
+    infos: [["Largeur", "355 mm : celle des coffrets Drivia 18"], ["Couvercles", "40 mm (courants faibles) + 180 mm (courant fort) + 85 mm (communication)"], ["Pourquoi la 0 300 68", "Même corps que la 0 300 67, mais le couvercle de 40 mm et la cloison de séparation des courants isolent un couloir pour les RJ45, le coaxial TV/DAB+ et la fibre, qu'on ouvre sans découvrir le 230 V. Plus chère (tarif pro 493,10 € HT) : comparer les devis"], ["Fixation des coffrets", "Coffrets 18 modules : Drivia clip, réglage en hauteur. Coffret de communication 13 modules : support universel 0 300 82"]],
     usage: "Reçoit les coffrets et toutes les lignes : arrivée Enedis, départs vers l'étage et les combles par le haut, vers le RDC par le bas.",
     note: "Environ 50 lignes en étoile + attentes : garder ~15 cm libres au-dessus et au-dessous des coffrets pour les courbures. GTL obligatoire en 600 × 200 mm minimum pour un logement de plus de 35 m²." },
   GTL_PC: { kind: "gtl", nom: "Panneau de contrôle Enedis", type: "Linky et disjoncteur de branchement côte à côte : platine 225 × 250 mm dans un habillage Drivia 18 de 250 × 355 mm",
@@ -328,7 +328,7 @@ const E = {
     usage: "Accessible sans démonter les coffrets, pour la mesure de la terre." },
   GTL_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 13 basique, 250 × 250 × 103,5 mm, 6 RJ45 grade 3 TV",
     ref: "Legrand 4 132 10 + porte blanche 4 013 31",
-    infos: [["Position", "Bas à 375 mm, haut à 625 mm"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces) + 1 vers le local de la PAC + 1 vers la borne de recharge : les 6 RJ45 sont utilisées"], ["PAC", "Prise RJ45 au local PAC pour la connexion filaire de la Vitocal 250-A (extension LAN Viessmann 7984901, en option ; le Wi-Fi intégré suffit sinon)"]],
+    infos: [["Position", "Bas à 375 mm, haut à 625 mm"], ["Fixation", "Coffret de 250 mm sur une goulotte de 355 mm : support universel Legrand 0 300 82 (lot de 2), prévu pour les GTL 13 et 18 modules. Prévoir la fermeture des ≈ 105 mm restants à côté du coffret"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces) + 1 vers le local de la PAC + 1 vers la borne de recharge : les 6 RJ45 sont utilisées"], ["PAC", "Prise RJ45 au local PAC pour la connexion filaire de la Vitocal 250-A (extension LAN Viessmann 7984901, en option ; le Wi-Fi intégré suffit sinon)"]],
     usage: "Le minimum exigé par la norme en rénovation totale. Ton réseau en fibre LC et ton matériel sont dans la baie à côté.",
     note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière." },
   GTL_BAIE: { kind: "gtl", nom: "Baie réseau 10 pouces (à côté de la GTL)", type: "Baie murale 10 pouces, 9U environ, profondeur 300 mm ou plus, ventilée",
@@ -353,7 +353,7 @@ const E = {
     note: "Plus éloigné du tableau qu'en proposition 1 : les liaisons Wago → télérupteurs passent derrière le panneau Enedis, dans la goulotte (≈ 40 cm de plus). Sous 0,90 m, ajouter la porte Drivia du coffret par précaution, comme le prévoit la norme pour les appareils de protection (référence à confirmer)." },
   GTL2_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 13 basique, 250 × 250 × 103,5 mm, 6 RJ45 grade 3 TV",
     ref: "Legrand 4 132 10 + porte blanche 4 013 31",
-    infos: [["Position", "Bas à 275 mm, haut à 525 mm"], ["Arrivée", "Fibre opérateur (DTIo)"], ["Départs", "4 RJ45 vers les pièces + 1 vers le local de la PAC + 1 vers la borne : les 6 RJ45 sont utilisées"]],
+    infos: [["Position", "Bas à 275 mm, haut à 525 mm"], ["Fixation", "Coffret de 250 mm sur une goulotte de 355 mm : support universel Legrand 0 300 82 (lot de 2), prévu pour les GTL 13 et 18 modules. Prévoir la fermeture des ≈ 105 mm restants à côté du coffret"], ["Arrivée", "Fibre opérateur (DTIo)"], ["Départs", "4 RJ45 vers les pièces + 1 vers le local de la PAC + 1 vers la borne : les 6 RJ45 sont utilisées"]],
     usage: "Identique à la proposition 1, descendu de 10 cm.",
     note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière." },
   GTL3_TAB: { kind: "gtl", nom: "Tableau principal (4 rangées)", type: "Coffret Drivia 18, 625 × 355 mm",
@@ -1035,9 +1035,9 @@ function dessinerGTL(variante) {
   [[79, 12], [106, 6]].forEach(([dx, w]) => el("rect", { class: "body", x: gx + dx, y: mm(V.bas), width: w, height: sol + 24 - mm(V.bas), rx: 3, fill: "#cfe8d4", stroke: "#2f8a4c", "stroke-width": 1.4, "stroke-dasharray": "5 3" }, gbat));
   el("text", { x: gx + 118, y: sol + 24, "font-size": 10, "font-weight": 600, fill: "#2f8a4c" }, gbat, "↓ gaines Ø 50 + Ø 25 en attente (batterie en cave)");
   // coffrets
-  const bloc = (k, bas, haut, couleur, titre, sous, dessinInterne) => {
-    const g = hitGroup(k), y = mm(haut), h = larg(haut - bas);
-    el("rect", { class: "body", x: gx, y, width: gw, height: h, rx: 5, fill: couleur, stroke: "#8f8d86", "stroke-width": 1.4 }, g);
+  const bloc = (k, bas, haut, couleur, titre, sous, dessinInterne, l = 355) => {
+    const g = hitGroup(k), y = mm(haut), h = larg(haut - bas), bw = larg(l), bx = gx + (gw - bw) / 2; // coffret centré sur la goulotte
+    el("rect", { class: "body", x: bx, y, width: bw, height: h, rx: 5, fill: couleur, stroke: "#8f8d86", "stroke-width": 1.4 }, g);
     if (dessinInterne) dessinInterne(g, y, h);
     el("text", { x: gx + gw / 2, y: y + 16, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#2b2a27" }, g, titre);
     if (sous) el("text", { x: gx + gw / 2, y: y + 30, "text-anchor": "middle", "font-size": 9.5, fill: "#55534d" }, g, sous);
@@ -1048,17 +1048,18 @@ function dessinerGTL(variante) {
     });
     return g;
   };
-  const rangees = (n) => (g, y, h) => {
+  const rangees = (n, mod = 18) => (g, y, h) => {
+    const bw = larg(mod === 13 ? 250 : 355), bx = gx + (gw - bw) / 2;
     for (let i = 0; i < n; i++) {
       const ry = y + 38 + i * ((h - 46) / n);
-      el("rect", { x: gx + 10, y: ry, width: gw - 20, height: (h - 46) / n - 8, rx: 2, fill: "#e8e6df" }, g);
-      for (let m = 0; m < 18; m++) el("rect", { x: gx + 13 + m * ((gw - 26) / 18), y: ry + 3, width: (gw - 26) / 18 - 1.5, height: (h - 46) / n - 14, rx: 1, fill: "#ffffff", stroke: "#cfccc2", "stroke-width": .6 }, g);
+      el("rect", { x: bx + 10, y: ry, width: bw - 20, height: (h - 46) / n - 8, rx: 2, fill: "#e8e6df" }, g);
+      for (let m = 0; m < mod; m++) el("rect", { x: bx + 13 + m * ((bw - 26) / mod), y: ry + 3, width: (bw - 26) / mod - 1.5, height: (h - 46) / n - 14, rx: 1, fill: "#ffffff", stroke: "#cfccc2", "stroke-width": .6 }, g);
     }
   };
   if (variante === "B" || variante === "C") {
     el("path", { d: `M${gx + gw - 30} ${sol}V${mm(V.pc[0])}`, stroke: "#2b2a27", "stroke-width": 3, fill: "none" });
   }
-  bloc(V.COM, V.com[0], V.com[1], "#eef3fa", "Communication", "1 rangée · DTIo, 6 RJ45", rangees(1));
+  bloc(V.COM, V.com[0], V.com[1], "#eef3fa", "Communication", "DTIo, 6 RJ45", rangees(1, 13), 250);
   bloc("GTL_TERRE", 100, 200, "#d7e8c6", "Barrette de terre", "", () => {});
   // baie réseau, à côté de l'ETEL
   {
@@ -1074,9 +1075,9 @@ function dessinerGTL(variante) {
     el("text", { x: bx + bw / 2, y: by - 8, "text-anchor": "middle", "font-size": 9.5, fill: "#55534d", class: "gtl-muted" }, g, "hors ETEL, ventilée");
     [[1400, by], [900, by + bh]].forEach(([v, yy]) => el("text", { x: bx + bw + 6, y: yy + 4, "font-size": 10, fill: "#6b6a64" }, svg, v.toLocaleString("fr-FR")));
     // jarretière fibre opérateur : DTIo → JimCore
-    const yc = mm((V.com[0] + V.com[1]) / 2), xc = gx + gw;
+    const yc = mm((V.com[0] + V.com[1]) / 2), xc = gx + (gw + larg(250)) / 2;
     el("path", { d: `M${xc} ${yc}H${bx - 20}V${by + 22}H${bx + 8}`, stroke: "#e0a21b", "stroke-width": 2, fill: "none", "stroke-dasharray": "6 3" });
-    el("text", { x: xc + 10, y: yc - 6, "font-size": 9.5, fill: "#9a6c0b" }, svg, "fibre opérateur → JimCore");
+    el("text", { x: gx + gw + 10, y: yc - 6, "font-size": 9.5, fill: "#9a6c0b" }, svg, "fibre opérateur → JimCore");
   }
   bloc(V.TL, V.tl[0], V.tl[1], "#ffffff", "Télérupteurs connectés", "1 rangée · 4 012 21", rangees(1));
   bloc(V.TAB, V.tab[0], V.tab[1], "#ffffff", "Tableau principal", "4 rangées · 4 012 24", rangees(4));
