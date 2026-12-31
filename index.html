@@ -315,7 +315,7 @@ const E = {
     usage: "Accessible sans démonter les coffrets, pour la mesure de la terre." },
   GTL_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 18 à équiper, 250 × 355 × 103,5 mm, 6 RJ45 grade 3 TV",
     ref: "Legrand 4 180 25 + 2 × 4 131 80 + 6 × 4 131 84",
-    infos: [["Position", "Bas à 625 mm, haut à 875 mm"], ["Équipement", "2 supports 4 131 80 (8 places), 6 connecteurs RJ45 cat. 6A STP 4 131 84, prise modulaire 0 042 80 sur le circuit VDI, bornier de terre fourni. Un rail libre pour le DTIo"], ["Antenne TV et DAB+", "Coaxial du toit → alimentation 12 V du préamplificateur Televes SmartKom 531913 (fournie avec lui) → répartiteur passif 2 sorties → prises TV et DAB+ du salon. Si l'alimentation n'entre pas dans le coffret, elle ira dans le placard à côté"], ["Terre", "Bornier du coffret relié à celui du tableau en 6 mm² vert/jaune"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces) + 1 vers le local de la PAC + 1 vers la borne de recharge : les 6 RJ45 sont utilisées"], ["PAC", "Prise RJ45 au local PAC pour la connexion filaire de la Vitocal 250-A (extension LAN Viessmann 7984901, en option ; le Wi-Fi intégré suffit sinon)"]],
+    infos: [["Position", "Bas à 625 mm, haut à 875 mm"], ["Équipement", "2 supports 4 131 80 (8 places), 6 connecteurs RJ45 cat. 6A STP 4 131 84, prise modulaire 0 042 80 sur le circuit VDI, bornier de terre fourni. Un rail libre pour le DTIo"], ["Antenne TV et DAB+", "Coaxial du toit → alimentation 12 V du préamplificateur Televes SmartKom 531913 (fournie avec lui) → prise CM0388 du salon (sorties TV et DAB+). Si l'alimentation n'entre pas dans le coffret, elle ira dans le placard à côté"], ["Terre", "Bornier du coffret relié à celui du tableau en 6 mm² vert/jaune"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces) + 1 vers le local de la PAC + 1 vers la borne de recharge : les 6 RJ45 sont utilisées"], ["PAC", "Prise RJ45 au local PAC pour la connexion filaire de la Vitocal 250-A (extension LAN Viessmann 7984901, en option ; le Wi-Fi intégré suffit sinon)"]],
     usage: "Le minimum exigé par la norme en rénovation totale. JimCore et JimSwitch2 sont sur le support réseau, collé au coffret. Le NAS et le NUC sont dans le placard à côté.",
     note: "La fibre opérateur part du DTIo vers JimCore, sur le support réseau, par une jarretière. Garder le 230 V de la prise à l'écart des câbles RJ45, coaxial et fibre, et de l'air autour de l'alimentation du SmartKom." },
   GTL_SUP: { kind: "gtl", nom: "Support réseau", type: "Support de box Legrand, 250 × 375 × 90 mm, avec une prise 2P+T et 4 cordons",
@@ -394,8 +394,6 @@ Object.assign(E, {
     infos: [["Sortie", "12 V, 800 mA, envoyés vers le mât par le coaxial"], ["Réglage", "En Bluetooth, avec l'application ASuite"]],
     usage: "Alimente le préamplificateur par le câble d'antenne et laisse passer le signal vers le répartiteur.",
     note: "Dimensions à vérifier avant la pose. Laisser de l'air autour. Si elle n'entre pas, la mettre dans le placard, juste à côté. Suivre la notice Televes pour le sens de branchement." },
-  C_REP: { kind: "com", nom: "Répartiteur coaxial passif, 2 sorties", type: "Répartiteur 5 à 2 400 MHz", ref: "Hors Legrand",
-    usage: "Partage le signal entre la prise TV et la prise DAB+ du salon.", note: "Toujours après l'alimentation du SmartKom, jamais entre elle et le mât." },
   C_PRISE: { kind: "com", nom: "Prise de courant modulaire", type: "Prise 2P+T 16 A sur rail, 2,5 modules", ref: "Legrand 0 042 80",
     infos: [["Circuit", "VDI, disjoncteur 16 A en rangée 2 du tableau"], ["Section", "1,5 mm²"]], voir: ["VDI"],
     usage: "Alimente l'alimentation 12 V du SmartKom.", note: "Placée au bout du rail pour garder le 230 V à l'écart des câbles RJ45, coaxial et fibre." },
@@ -416,8 +414,7 @@ Object.assign(E, {
   C_NUC: { kind: "com", nom: "NUC", type: "Dans le placard, à côté de la GTL", infos: [["Réseau", "Port 8 de JimSwitch2"], ["Alimentation", "Prise du placard, circuit VDI"]] },
   C_BUR: { kind: "com", nom: "JimRouter, au bureau", type: "Relié par la prise fibre LC du bureau", infos: [["Prise", "Legrand Mosaic 0 786 18"], ["Longueur", "Environ 15 m"]] },
   C_MTV: { kind: "com", nom: "JimSwitch, au meuble TV", type: "Relié par la prise fibre LC du meuble TV", infos: [["Prise", "Legrand Mosaic 0 786 18"], ["Longueur", "Environ 5 m"]] },
-  C_TV: { kind: "com", nom: "Prise TV du salon", type: "Céliane CM0388, TV-R-SAT DAB+, au meuble TV", infos: [["Place", "En bout d'un des 3 blocs de 3 du meuble TV, séparée du 230 V par la cloison de la boîte"], ["Sorties", "TV, radio FM/DAB+ et satellite"], ["Câble", "Coaxial 17 VATC, environ 15 m"]] },
-  C_DAB: { kind: "com", nom: "Prise DAB+ du salon", type: "Prise au meuble TV", infos: [["Câble", "Coaxial 17 VATC, environ 15 m"]] },
+  C_TV: { kind: "com", nom: "Prise TV et DAB+ du salon", type: "Céliane CM0388, TV-R-SAT DAB+, au meuble TV", infos: [["Place", "En bout d'un des 3 blocs de 3 du meuble TV, séparée du 230 V par la cloison de la boîte"], ["Sorties", "TV, radio FM/DAB+ et satellite"], ["Câble", "Coaxial 17 VATC, environ 15 m"]] },
   C_CORE: { kind: "com", nom: "JimCore", type: "Switch MikroTik CRS305, sur le support réseau", voir: ["C_SUP"], infos: [["4 ports SFP+", "Fibre opérateur, JimRouter (bureau), JimSwitch (TV), JimSwitch2 : tous pris"], ["Fibres internes", "LC duplex multimode et modules SFP+ déjà possédés, une gaine ICTA Ø 25 par liaison"]], usage: "Premier appareil relié à la fibre de l'opérateur." },
   C_SW2: { kind: "com", nom: "JimSwitch2", type: "Switch MikroTik CSS610, sur le support réseau", voir: ["C_SUP"], infos: [["8 ports RJ45", "6 prises de la maison, le NAS et le NUC : tous pris"], ["2 ports SFP+", "JimCore, et 1 libre (chalet, en option)"]], usage: "Donne le réseau aux prises RJ45 de la maison, par les cordons de brassage." }
 });
@@ -1188,8 +1185,7 @@ function dessinerCom() {
     [[0, BLEU], [7, ROUGE], [14, VERT]].forEach(([d, c]) => trace(v2, `M${BX - 34 + d} ${R2 + HM + 104}V${R1 + 242 - d}H${BX + 16}`, c, 2.4)); }
   const ax = X + 4.6 * U, aw = 5 * U, rx = X + 11 * U, rw = 2.6 * U, tx = X + 14.8 * U, tw = 2.9 * U, cx = X + 9.7 * U;
   trace(F("FC-CX", "Coaxial du toit → alimentation du SmartKom", "17 VATC", "C_TOIT", "C_ALIM", "Câble coaxial", [["Câble", "Coaxial 17 VATC, classe A, environ 15 m"], ["Transporte", "Le signal TV et DAB+ vers le bas, le 12 V vers le mât"]]), `M${cx} 128V${R2 - 26}H${ax + 40}V${R2 + 16}`, C_CX, 4);
-  trace(F("FC-CR", "Alimentation du SmartKom → répartiteur", "17 VATC", "C_ALIM", "C_REP", "Câble coaxial court", [["Câble", "Coaxial 17 VATC, connecteurs F"]]), `M${ax + aw - 34} ${R2 + 16}V${R2 - 14}H${rx + rw / 2}V${R2 + 20}`, C_CX, 4);
-  [["TV", rx + 22, "C_TV"], ["DAB", rx + rw - 22, "C_DAB"]].forEach(([n, x, k]) => trace(F("FC-" + n, "Répartiteur → " + E[k].nom.toLowerCase().replace("tv", "TV").replace("dab", "DAB"), "17 VATC", "C_REP", k, "Câble coaxial", [["Câble", "Coaxial 17 VATC, environ 15 m, sous gaine Ø 20"]]), `M${x} ${R2 + 100}V${R2 + HM + 104}`, C_CX, 4));
+  trace(F("FC-TV", "Alimentation du SmartKom → prise TV et DAB+ du salon", "17 VATC", "C_ALIM", "C_TV", "Câble coaxial", [["Câble", "Coaxial 17 VATC, environ 15 m, sous gaine Ø 20"], ["Transporte", "Le signal TV et DAB+"]]), `M${ax + aw - 34} ${R2 + 16}V${R2 - 14}H${rx + rw / 2}V${R2 + HM + 104}`, C_CX, 4);
   const vg = F("FC-230", "Circuit VDI → prise modulaire", "1,5 mm²", "C_VDI", "C_PRISE", "Alimentation 230 V", [["Section", "1,5 mm²"], ["Protection", "Disjoncteur VDI 16 A, différentiel ID1"]]);
   [[24, BLEU], [38, ROUGE], [52, VERT]].forEach(([d, c]) => trace(vg, `M${X + d} ${R2 + HM + 104}V${R2 + 108}`, c, 2.6));
   const gt = F("FC-T", "Bornier du coffret → bornier de terre du tableau", "6 mm²", "C_BT", "C_TERRE", "Liaison de terre", [["Section", "6 mm² vert/jaune"], ["Longueur", "La plus courte possible, moins de 50 cm si on peut"]]);
@@ -1228,10 +1224,6 @@ function dessinerCom() {
     [[ax + 40, "vers le mât"], [ax + aw - 34, "sortie TV"]].forEach(([x, t]) => { el("rect", { x: x - 7, y: R2 + 8, width: 14, height: 13, rx: 2, fill: "url(#gMetal)", stroke: "#7d7f80" }, g); T(g, x, R2 + 34, t, { "font-size": 9.5, fill: "#55534d" }); });
     T(g, ax + aw / 2, R2 + 60, "Alimentation SmartKom", { "font-size": 13, "font-weight": 700 }); T(g, ax + aw / 2, R2 + 76, "12 V, fournie avec le Televes 531913", { "font-size": 9.5, fill: "#55534d" });
     el("circle", { cx: ax + aw / 2, cy: R2 + 91, r: 3.6, fill: "#3fae55", stroke: "#2a6e3b" }, g); }
-  { const g = hitGroup("C_REP");
-    el("rect", { class: "body", x: rx, y: R2 + 26, width: rw, height: 68, rx: 5, fill: "url(#gMetal)", stroke: "#7d7f80", "stroke-width": 1.4 }, g);
-    [[rx + rw / 2, R2 + 17], [rx + 22, R2 + 91], [rx + rw - 22, R2 + 91]].forEach(([x, y]) => el("rect", { x: x - 7, y, width: 14, height: 12, rx: 2, fill: "#e8c65a", stroke: "#8a6a1c" }, g));
-    T(g, rx + rw / 2, R2 + 53, "Répartiteur", { "font-size": 12, "font-weight": 700 }); T(g, rx + 22, R2 + 82, "TV", { "font-size": 9.5 }); T(g, rx + rw - 22, R2 + 82, "DAB+", { "font-size": 9.5 }); }
   { const g = hitGroup("C_BT");
     el("rect", { class: "body", x: tx, y: R2 + 48, width: tw, height: 32, rx: 4, fill: "#3f9a55", stroke: "#2a6e3b" }, g); el("rect", { x: tx + 6, y: R2 + 60, width: tw - 12, height: 8, rx: 2, fill: "#c9b458" }, g);
     for (let i = 0; i < 4; i++) visser(g, tx + 17 + i * (tw - 34) / 3, R2 + 64, 6);
@@ -1239,7 +1231,7 @@ function dessinerCom() {
   // 5. extrémités
   bout("C_TOIT", cx - 74, 88, 124, "Toit : antenne", "SmartKom sur le mât", C_CX); bout("C_FACADE", dx + dw / 2 - 66, 88, 150, "Façade côté rue", "fibre opérateur", C_FO);
   const yb = R2 + HM + 104;
-  bout("C_VDI", X - 24, yb, 124, "Circuit VDI", "tableau, rangée 2", ROUGE); bout("C_VDI", BX - 64, yb, 124, "Circuit VDI", "tableau, rangée 2", ROUGE); bout("C_BUR", BX + 2, 88, 94, "Bureau", "JimRouter", C_FO); bout("C_MTV", BX + 104, 88, 94, "Meuble TV", "JimSwitch", C_FO); bout("C_TV", rx - 50, yb, 90, "Prise TV", "salon", C_CX); bout("C_DAB", rx + rw - 40, yb, 90, "Prise DAB+", "salon", C_CX); bout("C_TERRE", tx + tw / 2 - 28, yb, 132, "Terre du tableau", "6 mm²", VERT);
+  bout("C_VDI", X - 24, yb, 124, "Circuit VDI", "tableau, rangée 2", ROUGE); bout("C_VDI", BX - 64, yb, 124, "Circuit VDI", "tableau, rangée 2", ROUGE); bout("C_BUR", BX + 2, 88, 94, "Bureau", "JimRouter", C_FO); bout("C_MTV", BX + 104, 88, 94, "Meuble TV", "JimSwitch", C_FO); bout("C_TV", rx + rw / 2 - 58, yb, 116, "Prise TV et DAB+", "salon", C_CX); bout("C_TERRE", tx + tw / 2 - 28, yb, 132, "Terre du tableau", "6 mm²", VERT);
   // 6. appareils du support et du placard
   { const g = hitGroup("C_NAS"); el("rect", { class: "body", x: BX + 84, y: R2 + 44, width: 56, height: 62, rx: 4, fill: "#3c4148", stroke: "#1d2024" }, g); T(g, BX + 112, R2 + 80, "NAS", { fill: "#fff", "font-size": 12, "font-weight": 700 }); }
   { const g = hitGroup("C_NUC"); el("rect", { class: "body", x: BX + 143, y: R2 + 44, width: 33, height: 34, rx: 4, fill: "#3c4148", stroke: "#1d2024" }, g); T(g, BX + 159.5, R2 + 65, "NUC", { fill: "#fff", "font-size": 11, "font-weight": 700 }); }
