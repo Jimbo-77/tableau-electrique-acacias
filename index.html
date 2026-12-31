@@ -307,8 +307,8 @@ const E = {
     note: "Garder un dégagement libre devant pour ouvrir les portes des coffrets et intervenir. Pas de porte métallique ni d'isolant à feuille alu : le Module Control communique en Wi-Fi." },
   GTL_GOUL: { kind: "gtl", nom: "Goulotte GTL Drivia 18 Premium", type: "Goulotte 65 × 355 mm, hauteur réglable 2,45 à 2,60 m, 3 couvercles",
     ref: "Legrand 0 300 68",
-    infos: [["Largeur", "355 mm : celle des coffrets Drivia 18"], ["Couvercles", "40 mm : arrivée Enedis. 180 mm : courant fort. 85 mm : courants faibles (RJ45, coaxial TV/DAB+, fibre)"], ["Pourquoi la 0 300 68", "Ses 3 couvercles et ses cloisons séparent l'arrivée Enedis, le courant fort et les courants faibles : on ouvre un couloir sans découvrir les autres. La 0 300 67 n'a que 2 couvercles"], ["Position des couloirs", "De gauche à droite : Enedis, courant fort, courants faibles. La notice Legrand montre le fond de la goulotte symétrique : les cloisons se clipsent aussi dans l'autre sens"], ["À vérifier", "Diamètre du câble demandé par Enedis, pour le couloir de 40 mm"], ["Fixation des coffrets", "Drivia clip, réglage en hauteur : tous les coffrets font 355 mm de large"]],
-    usage: "Reçoit les coffrets et toutes les lignes : arrivée Enedis, départs vers l'étage et les combles par le haut, vers le RDC par le bas.",
+    infos: [["Largeur", "355 mm : celle des coffrets Drivia 18"], ["Couvercles", "40 mm : arrivée Enedis. 180 mm : courant fort. 85 mm : courants faibles (RJ45, coaxial TV/DAB+, fibre)"], ["Pourquoi la 0 300 68", "Ses 3 couvercles et ses cloisons séparent l'arrivée Enedis, le courant fort et les courants faibles : on ouvre un couloir sans découvrir les autres. La 0 300 67 n'a que 2 couvercles"], ["Position des couloirs", "De gauche à droite : Enedis, courant fort, courants faibles. La notice Legrand montre le fond de la goulotte symétrique : les cloisons se clipsent aussi dans l'autre sens"], ["Couloir Enedis", "Réservé au câble Enedis sur toute sa descente : il ne doit pas croiser les autres lignes. Collier tous les 40 cm (fiche SéQuélec 19)"], ["À vérifier", "Diamètre du câble demandé par Enedis, pour le couloir de 40 mm"], ["Fixation des coffrets", "Drivia clip, réglage en hauteur : tous les coffrets font 355 mm de large"]],
+    usage: "Reçoit les coffrets et toutes les lignes : arrivée Enedis par le haut, départs vers l'étage et les combles par le haut, vers le RDC par le bas.",
     note: "Environ 50 lignes en étoile + attentes : garder ~15 cm libres au-dessus et au-dessous des coffrets pour les courbures. GTL obligatoire en 600 × 200 mm minimum pour un logement de plus de 35 m²." },
   GTL_TERRE: { kind: "gtl", nom: "Terre : barrette de coupure", type: "En pied de GTL", ref: "Legrand 0 984 47",
     aval: ["BARR"], infos: [["Position", "100 à 200 mm du sol"], ["Arrivée", "Câble de terre des piquets, entré sous fourreau"], ["Départ", "16 mm² isolé vers le bornier de terre du tableau (borne principale de terre)"]],
@@ -329,7 +329,7 @@ const E = {
     note: "Ils tournent en continu : prévoir une aération haute et basse, et rester hors du volume réservé à la GTL." },
   GTL_PC: { kind: "gtl", nom: "Panneau de contrôle Enedis", type: "Linky et disjoncteur de branchement côte à côte : platine 225 × 250 mm dans un habillage Drivia 18 de 250 × 355 mm",
     ref: "Platine de branchement 13 modules Legrand 4 011 81 ou 4 011 91 + habillage Drivia 18 4 011 89",
-    infos: [["Position", "Bas à 900 mm, haut à 1 150 mm"], ["Hauteur de la manette", "≈ 1,03 m : dans la plage imposée 0,90 m – 1,80 m, et aussi sous la limite de 1,30 m des logements accessibles"], ["Linky", "Axe de lecture ≈ 1,03 m (plage Enedis : 0,70 à 1,80 m). Il peut aussi être en limite de propriété : seul le disjoncteur est alors dans la GTL"], ["Arrivée", "Par le bas de la GTL : naturel si le câble Enedis arrive en souterrain depuis la limite de propriété"]],
+    infos: [["Position", "Bas à 900 mm, haut à 1 150 mm"], ["Hauteur de la manette", "≈ 1,03 m : dans la plage imposée 0,90 m – 1,80 m, et aussi sous la limite de 1,30 m des logements accessibles"], ["Linky", "Axe de lecture ≈ 1,03 m (plage Enedis : 0,70 à 1,80 m). Il peut aussi être en limite de propriété : seul le disjoncteur est alors dans la GTL"], ["Arrivée", "Par le haut : le câble Enedis arrive par la façade, en hauteur, puis descend dans le couloir de gauche de la goulotte, derrière les coffrets, jusqu'au haut du panneau"], ["À confirmer avec Enedis", "Le point d'entrée en façade, le trajet jusqu'à la GTL et le passage derrière les coffrets"]],
     usage: "Arrivée de l'énergie, aujourd'hui dans le salon, à déplacer dans la GTL de l'entrée.",
     note: "La liaison disjoncteur → répartiteur (rangée 4, juste au-dessus) est très courte. Le déplacement du compteur se fait par Enedis, sur devis." },
   GTL_TAB: { kind: "gtl", nom: "Tableau principal (4 rangées)", type: "Coffret Drivia 18, 625 × 355 mm",
@@ -1080,7 +1080,8 @@ function dessinerGTL() {
       for (let m = 0; m < mod; m++) el("rect", { x: bx + 13 + m * ((bw - 26) / mod), y: ry + 3, width: (bw - 26) / mod - 1.5, height: (h - 46) / n - 14, rx: 1, fill: "#ffffff", stroke: "#cfccc2", "stroke-width": .6 }, g);
     }
   };
-  el("path", { d: `M${gx + 7} ${sol}V${mm(V.pc[0])}`, stroke: "#2b2a27", "stroke-width": 3, fill: "none" });
+  el("path", { d: `M${gx + 7} ${plafond}V${mm(V.haut)}`, stroke: "#2b2a27", "stroke-width": 3, fill: "none" });
+  el("path", { d: `M${gx + 7} ${mm(V.haut)}V${mm(V.pc[1])}`, stroke: "#2b2a27", "stroke-width": 2, "stroke-dasharray": "6 5", fill: "none" }); // derrière les coffrets
   bloc("GTL_COM", V.com[0], V.com[1], "#eef3fa", "Communication", "DTIo, 6 RJ45, antenne", rangees(1));
   bloc("GTL_TERRE", 100, 200, "#d7e8c6", "Barrette de terre", "", () => {});
   // support réseau (250 mm) : JimCore et JimSwitch2, à l'échelle
@@ -1126,8 +1127,8 @@ function dessinerGTL() {
   el("line", { x1: gx + gw * .78 + 10, x2: zx, y1: mm(V.manette), y2: mm(V.manette), stroke: "#d03a2c", "stroke-dasharray": "4 3" });
   el("text", { x: zx + 16, y: mm(V.manette) - 6, "font-size": 10, "font-weight": 700, fill: "#a3392b" }, svg, "≈ " + V.manette.toLocaleString("fr-FR") + " : manette");
   // arrivée Enedis
-  el("text", { x: gx + gw + 8, y: sol - 38, "font-size": 10, fill: "#2b2a27", class: "gtl-ink" }, svg, "↑ arrivée Enedis (limite de propriété");
-  el("text", { x: gx + gw + 8, y: sol - 25, "font-size": 10, fill: "#2b2a27", class: "gtl-ink" }, svg, "ou salon), par le bas");
+  el("text", { x: gx + gw + 8, y: plafond + 52, "font-size": 10, fill: "#2b2a27", class: "gtl-ink" }, svg, "↓ arrivée Enedis par le haut (façade),");
+  el("text", { x: gx + gw + 8, y: plafond + 65, "font-size": 10, fill: "#2b2a27", class: "gtl-ink" }, svg, "derrière les coffrets, couloir de gauche");
   el("text", { x: 44, y: vbH - 14, "font-size": 10.5, fill: "#6b6a64" }, svg, "Vue de face, échelle 1/1000 environ. Clique sur un élément pour sa fiche.");
 }
 
