@@ -200,7 +200,7 @@ const E = {
   P1: dj(16, "P1 – Prises séjour", ["8 prises du séjour"], { note: "Une de ces prises alimente le lampadaire du séjour (3 ampoules Hue, déjà possédé), allumé par la touche III de la commande sans fil CB0419. Laisser l'interrupteur du lampadaire toujours sur marche : sans courant, les ampoules Hue ne répondent plus." }),
   P2: dj(16, "P2 – Prises entrée, WC, cellier", ["Prises de l'entrée, du WC et du cellier"]),
   P4: dj(16, "P4 – Frigo et hotte", ["Réfrigérateur", "Hotte"], { note: "Volontairement sur ID1 et non sur ID2 avec le reste de la cuisine : un défaut sur la plaque, le four, le lave-vaisselle, le lave-linge ou le sèche-linge ne coupe pas le frigo. Ne pas échanger avec P-TV." }),
-  VDI: dj(16, "VDI – Baie réseau et domotique", ["6 prises dans la baie réseau (JimCore, switch, NAS, NUC, alimentation de l'antenne TV/DAB+, réserve)", "Module Control (passerelle Netatmo) et délesteur connecté au tableau"], { note: "16 A en 1,5 mm² : 8 prises au plus, 6 prévues." }),
+  VDI: dj(16, "VDI – Baie réseau et domotique", ["6 prises dans la baie réseau (JimCore, switch, NAS, NUC, 2 de réserve)", "1 prise modulaire 0 042 80 dans le coffret de communication (alimentation du SmartKom, antenne TV/DAB+)", "Module Control (passerelle Netatmo) et délesteur connecté au tableau"], { note: "16 A en 1,5 mm² : 8 prises au plus, 7 prévues." }),
   ID5: id(40, "ID5 – Prises étage et éclairage cuisine, WC, cellier", { infos: [["Choix du calibre", "Règle de l'aval : (3 × 16 + 10) × 50 % = 29 A, donc 40 A"]] }),
   P5: dj(16, "P5 – Prises chambre 01", ["5 prises de la chambre 01"]),
   P6: dj(16, "P6 – Prises bureau", ["6 prises du bureau"]),
@@ -306,7 +306,7 @@ const E = {
     note: "Garder un dégagement libre devant pour ouvrir les portes des coffrets et intervenir. Pas de porte métallique ni d'isolant à feuille alu : le Module Control communique en Wi-Fi." },
   GTL_GOUL: { kind: "gtl", nom: "Goulotte GTL Drivia 18 Premium", type: "Goulotte 65 × 355 mm, hauteur réglable 2,45 à 2,60 m, 3 couvercles",
     ref: "Legrand 0 300 68",
-    infos: [["Largeur", "355 mm : celle des coffrets Drivia 18"], ["Couvercles", "40 mm (courants faibles) + 180 mm (courant fort) + 85 mm (communication)"], ["Pourquoi la 0 300 68", "Même corps que la 0 300 67, mais le couvercle de 40 mm et la cloison de séparation des courants isolent un couloir pour les RJ45, le coaxial TV/DAB+ et la fibre, qu'on ouvre sans découvrir le 230 V. Plus chère (tarif pro 493,10 € HT) : comparer les devis"], ["Fixation des coffrets", "Coffrets 18 modules : Drivia clip, réglage en hauteur. Coffret de communication 13 modules : support universel 0 300 82"]],
+    infos: [["Largeur", "355 mm : celle des coffrets Drivia 18"], ["Couvercles", "40 mm (courants faibles) + 180 mm (courant fort) + 85 mm (communication)"], ["Pourquoi la 0 300 68", "Même corps que la 0 300 67, mais le couvercle de 40 mm et la cloison de séparation des courants isolent un couloir pour les RJ45, le coaxial TV/DAB+ et la fibre, qu'on ouvre sans découvrir le 230 V. Plus chère (tarif pro 493,10 € HT) : comparer les devis"], ["Fixation des coffrets", "Drivia clip, réglage en hauteur : tous les coffrets font 355 mm de large"]],
     usage: "Reçoit les coffrets et toutes les lignes : arrivée Enedis, départs vers l'étage et les combles par le haut, vers le RDC par le bas.",
     note: "Environ 50 lignes en étoile + attentes : garder ~15 cm libres au-dessus et au-dessous des coffrets pour les courbures. GTL obligatoire en 600 × 200 mm minimum pour un logement de plus de 35 m²." },
   GTL_PC: { kind: "gtl", nom: "Panneau de contrôle Enedis", type: "Linky et disjoncteur de branchement côte à côte : platine 225 × 250 mm dans un habillage Drivia 18 de 250 × 355 mm",
@@ -326,16 +326,16 @@ const E = {
   GTL_TERRE: { kind: "gtl", nom: "Terre : barrette de coupure", type: "En pied de GTL", ref: "Legrand 0 984 47",
     aval: ["BARR"], infos: [["Position", "100 à 200 mm du sol"], ["Arrivée", "Câble de terre des piquets, entré sous fourreau"], ["Départ", "16 mm² isolé vers le bornier de terre du tableau (borne principale de terre)"]],
     usage: "Accessible sans démonter les coffrets, pour la mesure de la terre." },
-  GTL_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 13 basique, 250 × 250 × 103,5 mm, 6 RJ45 grade 3 TV",
-    ref: "Legrand 4 132 10 + porte blanche 4 013 31",
-    infos: [["Position", "Bas à 375 mm, haut à 625 mm"], ["Fixation", "Coffret de 250 mm sur une goulotte de 355 mm : support universel Legrand 0 300 82 (lot de 2), prévu pour les GTL 13 et 18 modules. Prévoir la fermeture des ≈ 105 mm restants à côté du coffret"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces) + 1 vers le local de la PAC + 1 vers la borne de recharge : les 6 RJ45 sont utilisées"], ["PAC", "Prise RJ45 au local PAC pour la connexion filaire de la Vitocal 250-A (extension LAN Viessmann 7984901, en option ; le Wi-Fi intégré suffit sinon)"]],
+  GTL_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 18 à équiper, 250 × 355 × 103,5 mm, 6 RJ45 grade 3 TV",
+    ref: "Legrand 4 180 25 + 2 × 4 131 80 + 6 × 4 131 84",
+    infos: [["Position", "Bas à 375 mm, haut à 625 mm"], ["Équipement", "2 supports 4 131 80 (8 places), 6 connecteurs RJ45 cat. 6A STP 4 131 84, prise modulaire 0 042 80 sur le circuit VDI, bornier de terre fourni. Un rail libre pour le DTIo"], ["Antenne TV et DAB+", "Coaxial du toit → alimentation 12 V du préamplificateur Televes SmartKom 531913 (fournie avec lui) → répartiteur passif 2 sorties → prises TV et DAB+ du salon. Si l'alimentation n'entre pas dans le coffret, elle ira dans la baie"], ["Terre", "Bornier du coffret relié à celui du tableau en 6 mm² vert/jaune"], ["Arrivée", "Fibre opérateur (DTIo, place prévue dans le coffret)"], ["Départs", "4 RJ45 minimum vers les pièces (2 juxtaposées au séjour + 2 dans deux autres pièces) + 1 vers le local de la PAC + 1 vers la borne de recharge : les 6 RJ45 sont utilisées"], ["PAC", "Prise RJ45 au local PAC pour la connexion filaire de la Vitocal 250-A (extension LAN Viessmann 7984901, en option ; le Wi-Fi intégré suffit sinon)"]],
     usage: "Le minimum exigé par la norme en rénovation totale. Ton réseau en fibre LC et ton matériel sont dans la baie à côté.",
-    note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière." },
+    note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière. Garder le 230 V de la prise à l'écart des câbles RJ45, coaxial et fibre, et de l'air autour de l'alimentation du SmartKom." },
   GTL_BAIE: { kind: "gtl", nom: "Baie réseau 10 pouces (à côté de la GTL)", type: "Baie murale 10 pouces, 9U environ, profondeur 300 mm ou plus, ventilée",
     ref: "Hors Legrand (modèle à choisir)",
-    infos: [["Position", "À côté de la GTL dans l'entrée (aménagement à prévoir), bas à ≈ 900 mm, haut à ≈ 1 400 mm"], ["Contenu", "JimCore (reçoit la fibre opérateur), JimSwitch2 (CSS610-8G-2S+), NAS Synology, NUC, tiroir de brassage LC"], ["Antenne TV et DAB+", "Arrivée du coaxial du toit, alimentation de l'amplificateur de mât (injecteur 12 ou 24 V selon l'ampli, sur une prise VDI), répartiteur coaxial passif 2 sorties (5 à 2 400 MHz) vers le salon : une prise TV et une prise DAB+"], ["Prises fibre LC", "Deux lignes LC duplex multimode depuis la baie, chacune sous gaine ICTA Ø 25 dédiée : vers JimRouter au bureau et vers JimSwitch (CSS610) au meuble TV, juste de l'autre côté de la cloison. Câbles et modules SFP+ déjà possédés. Prises Legrand Mosaic 0 786 18. Les 4 ports SFP+ de JimCore sont alors pris : fibre opérateur, JimRouter, JimSwitch, JimSwitch2. Le chalet irait sur le 2e port SFP+ de JimSwitch2"], ["Alimentation", "Circuit VDI : 6 prises (ou bandeau)"]],
+    infos: [["Position", "À côté de la GTL dans l'entrée (aménagement à prévoir), bas à ≈ 900 mm, haut à ≈ 1 400 mm"], ["Contenu", "JimCore (reçoit la fibre opérateur), JimSwitch2 (CSS610-8G-2S+), NAS Synology, NUC, tiroir de brassage LC"], ["Prises fibre LC", "Deux lignes LC duplex multimode depuis la baie, chacune sous gaine ICTA Ø 25 dédiée : vers JimRouter au bureau et vers JimSwitch (CSS610) au meuble TV, juste de l'autre côté de la cloison. Câbles et modules SFP+ déjà possédés. Prises Legrand Mosaic 0 786 18. Les 4 ports SFP+ de JimCore sont alors pris : fibre opérateur, JimRouter, JimSwitch, JimSwitch2. Le chalet irait sur le 2e port SFP+ de JimSwitch2"], ["Alimentation", "Circuit VDI : 6 prises (ou bandeau)"]],
     usage: "Ton matériel réseau ne tient pas dans un coffret Drivia (≈ 10 cm de profondeur utile, le NAS en fait ≈ 23).",
-    note: "Distribution TV et DAB+ en coaxial : le DAB+ (bande III, 174 à 240 MHz) passe sans souci dans un répartiteur coaxial, ce qui n'est pas garanti avec un répartiteur TV sur RJ45. Le NAS et le NUC tournent en continu : prévoir une aération haute et basse dans l'aménagement, voire un petit ventilateur." },
+    note: "L'antenne TV et DAB+ arrive dans le coffret de communication, pas dans la baie. Le NAS et le NUC tournent en continu : prévoir une aération haute et basse dans l'aménagement, voire un petit ventilateur." },
   GTL2_PC: { kind: "gtl", nom: "Panneau de contrôle Enedis (en bas)", type: "Linky et disjoncteur de branchement côte à côte : platine 225 × 250 mm dans un habillage Drivia 18 de 250 × 355 mm",
     ref: "Platine de branchement 13 modules Legrand 4 011 81 ou 4 011 91 + habillage Drivia 18 4 011 89",
     infos: [["Position", "Bas à 825 mm, haut à 1 075 mm"], ["Hauteur de la manette", "≈ 0,95 m : dans la plage imposée 0,90 m – 1,80 m, et aussi sous la limite de 1,30 m des logements accessibles"], ["Linky", "Axe de lecture ≈ 0,95 m (plage Enedis : 0,70 à 1,80 m)"], ["Arrivée", "Par le bas de la GTL : naturel si le câble Enedis arrive en souterrain depuis la limite de propriété"]],
@@ -351,11 +351,11 @@ const E = {
     infos: [["Position", "Bas à 550 mm, haut à 800 mm"], ["Manettes", "≈ 0,68 m"]],
     usage: "14 télérupteurs connectés retenus et 4 emplacements en option, sous le panneau Enedis.",
     note: "Plus éloigné du tableau qu'en proposition 1 : les liaisons Wago → télérupteurs passent derrière le panneau Enedis, dans la goulotte (≈ 40 cm de plus). Sous 0,90 m, ajouter la porte Drivia du coffret par précaution, comme le prévoit la norme pour les appareils de protection (référence à confirmer)." },
-  GTL2_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 13 basique, 250 × 250 × 103,5 mm, 6 RJ45 grade 3 TV",
-    ref: "Legrand 4 132 10 + porte blanche 4 013 31",
-    infos: [["Position", "Bas à 275 mm, haut à 525 mm"], ["Fixation", "Coffret de 250 mm sur une goulotte de 355 mm : support universel Legrand 0 300 82 (lot de 2), prévu pour les GTL 13 et 18 modules. Prévoir la fermeture des ≈ 105 mm restants à côté du coffret"], ["Arrivée", "Fibre opérateur (DTIo)"], ["Départs", "4 RJ45 vers les pièces + 1 vers le local de la PAC + 1 vers la borne : les 6 RJ45 sont utilisées"]],
+  GTL2_COM: { kind: "gtl", nom: "Tableau de communication (1 rangée)", type: "Coffret Drivia 18 à équiper, 250 × 355 × 103,5 mm, 6 RJ45 grade 3 TV",
+    ref: "Legrand 4 180 25 + 2 × 4 131 80 + 6 × 4 131 84",
+    infos: [["Position", "Bas à 275 mm, haut à 525 mm"], ["Équipement", "2 supports 4 131 80 (8 places), 6 connecteurs RJ45 cat. 6A STP 4 131 84, prise modulaire 0 042 80 sur le circuit VDI, bornier de terre fourni. Un rail libre pour le DTIo"], ["Antenne TV et DAB+", "Coaxial du toit → alimentation 12 V du préamplificateur Televes SmartKom 531913 (fournie avec lui) → répartiteur passif 2 sorties → prises TV et DAB+ du salon. Si l'alimentation n'entre pas dans le coffret, elle ira dans la baie"], ["Terre", "Bornier du coffret relié à celui du tableau en 6 mm² vert/jaune"], ["Arrivée", "Fibre opérateur (DTIo)"], ["Départs", "4 RJ45 vers les pièces + 1 vers le local de la PAC + 1 vers la borne : les 6 RJ45 sont utilisées"]],
     usage: "Identique à la proposition 1, descendu de 10 cm.",
-    note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière." },
+    note: "La fibre opérateur part du DTIo vers JimCore, dans la baie, par une jarretière. Garder le 230 V de la prise à l'écart des câbles RJ45, coaxial et fibre, et de l'air autour de l'alimentation du SmartKom." },
   GTL3_TAB: { kind: "gtl", nom: "Tableau principal (4 rangées)", type: "Coffret Drivia 18, 625 × 355 mm",
     ref: "Legrand 4 012 24", aval: ["REPART"],
     infos: [["Position", "Bas à 1 100 mm, haut à 1 725 mm"], ["Manettes", "Rangée haute ≈ 1,65 m, rangée basse ≈ 1,18 m"], ["Rangées à inverser", "Éclairage (ID3 avec E1, ID5 avec E2, et E3) et bornes Wago en rangée 1, juste sous les télérupteurs ; répartiteur et parafoudre en rangée 4, au plus près du disjoncteur Enedis"]],
@@ -368,7 +368,7 @@ const E = {
     note: "Hors de portée sans escabeau : sans gêne au quotidien (pilotage par Netatmo et boutons sans fil), moins pratique pour le bouton de test ou un réappairage. Environ 50 cm de goulotte libre au-dessus pour les courbures." },
   BT: { kind: "terre", nom: "Bornier de terre du tableau principal (borne principale de terre)", type: "Borniers de répartition verts isolés IP2X, 26 + 16 départs",
     ref: "Legrand 4 048 39 + 0 048 35 (si non fournis avec le coffret)",
-    infos: [["Arrivée", "Conducteur de terre 16 mm² isolé depuis la barrette de coupure (pied de GTL), sur la borne d'arrivée 6 à 25 mm² du 4 048 39"], ["Départs", "Terres de tous les circuits et du parafoudre, liaison équipotentielle principale (6 mm²), liaisons équipotentielles des salles de bain (2,5 mm²), mât de l'antenne TV/DAB+ (vert/jaune, section selon la notice de l'antenne, 6 mm² prévus)"]],
+    infos: [["Arrivée", "Conducteur de terre 16 mm² isolé depuis la barrette de coupure (pied de GTL), sur la borne d'arrivée 6 à 25 mm² du 4 048 39"], ["Départs", "Terres de tous les circuits et du parafoudre, liaison équipotentielle principale (6 mm²), liaisons équipotentielles des salles de bain (2,5 mm²), coffret de communication (6 mm²)"]],
     usage: "Sert aussi de borne principale de terre : pas de bornier séparé en pied de GTL.",
     note: "Si le bornier est trop chargé le jour J, ajouter un bornier 0 048 35 sur un bout de rail en pied de GTL comme borne principale séparée." },
   BARR: { kind: "terre", nom: "Barrette de coupure de terre (pied de GTL)", type: "Barrette démontable 10 à 35 mm², à l'intérieur",
@@ -1059,7 +1059,7 @@ function dessinerGTL(variante) {
   if (variante === "B" || variante === "C") {
     el("path", { d: `M${gx + gw - 30} ${sol}V${mm(V.pc[0])}`, stroke: "#2b2a27", "stroke-width": 3, fill: "none" });
   }
-  bloc(V.COM, V.com[0], V.com[1], "#eef3fa", "Communication", "DTIo, 6 RJ45", rangees(1, 13), 250);
+  bloc(V.COM, V.com[0], V.com[1], "#eef3fa", "Communication", "DTIo, 6 RJ45, antenne", rangees(1));
   bloc("GTL_TERRE", 100, 200, "#d7e8c6", "Barrette de terre", "", () => {});
   // baie réseau, à côté de l'ETEL
   {
@@ -1075,7 +1075,7 @@ function dessinerGTL(variante) {
     el("text", { x: bx + bw / 2, y: by - 8, "text-anchor": "middle", "font-size": 9.5, fill: "#55534d", class: "gtl-muted" }, g, "hors ETEL, ventilée");
     [[1400, by], [900, by + bh]].forEach(([v, yy]) => el("text", { x: bx + bw + 6, y: yy + 4, "font-size": 10, fill: "#6b6a64" }, svg, v.toLocaleString("fr-FR")));
     // jarretière fibre opérateur : DTIo → JimCore
-    const yc = mm((V.com[0] + V.com[1]) / 2), xc = gx + (gw + larg(250)) / 2;
+    const yc = mm((V.com[0] + V.com[1]) / 2), xc = gx + gw;
     el("path", { d: `M${xc} ${yc}H${bx - 20}V${by + 22}H${bx + 8}`, stroke: "#e0a21b", "stroke-width": 2, fill: "none", "stroke-dasharray": "6 3" });
     el("text", { x: gx + gw + 10, y: yc - 6, "font-size": 9.5, fill: "#9a6c0b" }, svg, "fibre opérateur → JimCore");
   }
@@ -1434,7 +1434,7 @@ const POINTS = [
   ["Salle d'eau", "Lumière de la salle d'eau", "E3", "Salle d'eau"], ["Salle d'eau", "Prises de la salle d'eau (2)", "P7"], ["Salle d'eau", "Sèche-serviettes", "SS"],
   ["Extérieur", "Éclairage façade (rue)", "EEXT", "Façade (rue)"], ["Extérieur", "Éclairage côté jardin", "EEXT", null, "CT20"], ["Extérieur", "Prise extérieure (jardin)", "PEXT"],
   ["Extérieur", "Pompe à chaleur, unité extérieure", "PAC1"], ["Extérieur", "Borne de recharge (mur droit, niveau cellier)", "DJVE"], ["Extérieur", "Chalet (option)", "CHALET"],
-  ["GTL et réseau", "Baie réseau (JimCore, switch, NAS, NUC, antenne)", "VDI"], ["GTL et réseau", "Module Control (passerelle)", "VDI"],
+  ["GTL et réseau", "Baie réseau (JimCore, switch, NAS, NUC)", "VDI"], ["GTL et réseau", "Alimentation de l'antenne (coffret de communication)", "VDI"], ["GTL et réseau", "Module Control (passerelle)", "VDI"],
   ["Toute la maison", "Volets roulants", "VR"], ["Toute la maison", "VMC", "VMC"], ["Combles", "Arrivée en attente des combles", "TDC"],
 ];
 const choixPoint = document.getElementById("choixPoint"), resultat = document.getElementById("resultat");
@@ -1498,7 +1498,10 @@ const LEGRAND_URL = {
   "4 011 91": "https://www.legrand.fr/pro/catalogue/platine-pour-disjoncteur-de-branchement-seul-pour-drivia-13-et-18-225x250x45mm",
   "4 011 89": "https://www.legrand.fr/pro/catalogue/32062-habillage-drivia-18-modules-pour-platine-13-modules/habillage-drivia-18-modules-pour-platine-13-ref-4-011-81-91",
   "0 648 75": "https://www.legrand.fr/pro/catalogue/detecteur-de-mouvement-infrarouge-140deg-sans-fils-connecte-pour-installation-with-netatmo-portee-8m-ip44-blanc",
-  "4 132 10": "https://www.legrand.fr/pro/catalogue/coffret-de-communication-equipe-de-6-connecteurs-rj45-pour-application-grade-3-tv",
+  "4 180 25": "https://www.legrand.fr/pro/catalogue/coffret-basique-drivia-18-modules-a-equiper-250x355mm-avec-2-rails-din",
+  "4 131 80": "https://www.legrand.fr/pro/catalogue/support-pour-4-connecteurs-rj45-lcs3-pour-coffret-de-communication",
+  "4 131 84": "https://www.legrand.fr/pro/catalogue/connecteur-rj45-categorie-6a-stp-lcs3-certifie-poe",
+  "0 042 80": "https://www.legrand.fr/pro/catalogue/prise-de-courant-modulaire-10a-a-16a-250v-2pt-a-eclips-25-modules",
   "4 182 62": "https://www.legrand.fr/pro/catalogue/32094-pret-a-poser-triple-playgigabit-tv-sur-rj-ready/pret-a-poser-coffret-multimedia-triple-play-gigabit-drivia-18-tv-sur-rj-ready",
   "4 067 80": "https://www.legrand.fr/pro/catalogue/31309-uni-neutre-230-v-courbe-c/disjoncteur-dnx3-4500-autoauto-un-230v-2a-45ka-courbe-c-1-mod",
   "4 067 82": "https://www.legrand.fr/pro/catalogue/disjoncteur-phaseneutre-dnx34500-6ka-arrivee-et-sortie-borne-automatique-1pn-230v-10a-courbe-c-1-module",
