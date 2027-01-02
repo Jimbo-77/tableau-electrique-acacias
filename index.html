@@ -342,9 +342,9 @@ const E = {
     infos: [["Position", "Bas à 1 825 mm, haut à 2 075 mm"], ["Manettes", "≈ 1,95 m"], ["Norme", "La plage 0,90 – 1,80 m vise les organes de manœuvre des appareils de protection ; les télérupteurs n'en sont pas. À faire valider par l'électricien ou le Consuel"]],
     usage: "11 télérupteurs connectés retenus, 5 emplacements en option et 2 libres, au-dessus du tableau. Les départs d'éclairage, surtout ceux de l'étage, sortent directement par le haut de la GTL.",
     note: "Hors de portée sans escabeau : sans gêne au quotidien (pilotage par Netatmo et boutons sans fil), moins pratique pour le bouton de test ou un réappairage. Environ 40 cm de goulotte libre au-dessus pour les courbures." },
-  BT: { kind: "terre", nom: "Bornier de terre du tableau principal (borne principale de terre)", type: "Borniers de répartition verts isolés IP2X, 26 + 16 départs",
-    ref: "Legrand 4 048 39 + 0 048 35 (si non fournis avec le coffret)",
-    infos: [["Arrivée", "Conducteur de terre 16 mm² isolé depuis la barrette de coupure (pied de GTL), sur la borne d'arrivée 6 à 25 mm² du 4 048 39"], ["Départs", "Terres de tous les circuits et du parafoudre, liaison équipotentielle principale (6 mm²), liaisons équipotentielles des salles de bain (2,5 mm²), coffret de communication (6 mm²)"]],
+  BT: { kind: "terre", nom: "Bornier de terre du tableau principal (borne principale de terre)", type: "Bornier livré avec le coffret (5 bornes de 6 à 25 mm² et 45 de 1,5 à 4 mm²) et bornier vert IP2X de 16 départs",
+    ref: "Fourni avec le 4 012 24 + Legrand 0 048 35",
+    infos: [["Arrivée", "Conducteur de terre 16 mm² isolé depuis la barrette de coupure (pied de GTL), sur une borne 6 à 25 mm² du bornier livré avec le coffret"], ["Départs", "Terres de tous les circuits et du parafoudre, liaison équipotentielle principale (6 mm²), liaisons équipotentielles des salles de bain (2,5 mm²), coffret de communication (6 mm²)"]],
     usage: "Sert aussi de borne principale de terre : pas de bornier séparé en pied de GTL.",
     note: "Si le bornier est trop chargé le jour J, ajouter un bornier 0 048 35 sur un bout de rail en pied de GTL comme borne principale séparée." },
   BARR: { kind: "terre", nom: "Barrette de coupure de terre (pied de GTL)", type: "Barrette démontable 10 à 35 mm², à l'intérieur",
@@ -1345,7 +1345,7 @@ function dessiner(pk) {
       el("path", { d: `M${cx - 2.6} ${by + 13}H${cx + 2.6}`, stroke: "#4a4945", "stroke-width": 1.1 }, gb);
     }
     el("text", { x: bx + bw / 2, y: by + 42, "text-anchor": "middle", "font-size": 9, fill: "#2a6e3b" }, gb,
-      principal ? "Bornier de terre 26 + 16 départs (4 048 39 + 0 048 35), borne principale de terre" : "Bornier de terre 16 départs (0 048 35)");
+      principal ? "Bornier du coffret + 0 048 35, borne principale de terre" : "Bornier de terre 16 départs (0 048 35)");
     const vj = (grp, d, w) => {
       el("path", { class: "wire-hit", d }, grp);
       el("path", { d, stroke: VERT, "stroke-width": w, fill: "none", "stroke-linejoin": "round" }, grp);
